@@ -1,0 +1,9 @@
+tipo_tecnologia,tecnologia,n_ofertas_con_salario_valido,fuente_url
+Base de datos,PostgreSQL,48,https://www.getonbrd.com
+Cloud,Microsoft Azure,36,https://www.getonbrd.com
+Cloud,AWS,70,https://www.getonbrd.com
+Cloud,Google Cloud,38,https://www.getonbrd.com
+Lenguaje,JavaScript,43,https://www.getonbrd.com
+Lenguaje,TypeScript,56,https://www.getonbrd.com
+Lenguaje,Python,73,https://www.getonbrd.com
+Lenguaje,SQL,69,https://www.getonbrd.com

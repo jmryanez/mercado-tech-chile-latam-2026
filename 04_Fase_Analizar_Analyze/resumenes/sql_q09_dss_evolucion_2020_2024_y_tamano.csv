@@ -1,0 +1,13 @@
+work_year,tamano_es,n_registros,media_mensual_usd,min_mensual_usd,max_mensual_usd
+2020,Grande (Large),18,13004.63,5833.33,34333.33
+2021,Pequeña (Small),15,10586.11,4583.33,34666.67
+2021,Mediana (Medium),19,10372.48,4166.67,16666.67
+2021,Grande (Large),54,13446.76,4833.33,35250.0
+2022,Pequeña (Small),12,9446.67,2860.0,16666.67
+2022,Mediana (Medium),712,12467.06,2000.0,31250.0
+2022,Grande (Large),105,12533.93,3833.33,33750.0
+2023,Pequeña (Small),21,10895.64,2125.0,20000.0
+2023,Mediana (Medium),3701,13315.07,2000.0,62500.0
+2023,Grande (Large),132,13650.01,3366.67,33750.0
+2024,Mediana (Medium),495,13162.01,3451.58,62500.0
+2024,Grande (Large),11,14985.61,6633.33,21666.67

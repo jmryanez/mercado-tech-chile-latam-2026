@@ -1,0 +1,9 @@
+estado_senior_lead,tecnologia,n_total_salarios,mediana_total_usd,pct_senior_lead,n_senior_lead,mediana_senior_lead_usd,fuente_url
+exploratorio (N < 30),Google Cloud,38,2825.0,71.1,27,3750.0,https://www.getonbrd.com
+exploratorio (N < 30),Microsoft Azure,36,2925.0,69.4,25,3750.0,https://www.getonbrd.com
+válido (N ≥ 30),TypeScript,56,2775.0,62.5,35,3600.0,https://www.getonbrd.com
+exploratorio (N < 30),PostgreSQL,48,2375.0,60.4,29,3750.0,https://www.getonbrd.com
+válido (N ≥ 30),AWS,70,2850.0,60.0,42,3750.0,https://www.getonbrd.com
+exploratorio (N < 30),JavaScript,43,2750.0,58.1,25,3600.0,https://www.getonbrd.com
+válido (N ≥ 30),Python,73,2600.0,54.8,40,3775.0,https://www.getonbrd.com
+exploratorio (N < 30),SQL,69,2250.0,40.6,28,3075.0,https://www.getonbrd.com

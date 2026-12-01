@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.tmp
+~$*
+# Privacidad (Curso 3 / Curso 8): excluir CV personal con datos de contacto antes de publicar repositorio
+cv/
+INFORME_*.md
+
+# Herramientas internas de auditoría (no se publican)
+auditoria/
+
+# Get on Board: los términos de su API pública no permiten publicar sus ofertas como dataset. Las filas quedan solo en
+# el computador del autor; la huella sha256 del archivo original está en DATA_LICENSES.md y el script de descarga en
+# 02_Fase_Preparar_Prepare/scripts/02_descargar_getonboard.py.
+02_Fase_Preparar_Prepare/datos_crudos_raw/GetOnBoard_*
+03_Fase_Procesar_Process/datos_limpios_processed/GetOnBoard_*
+
+# Resúmenes internos detallados y cifras no publicadas (regla única de publicación)
+04_Fase_Analizar_Analyze/resumenes_internos/
+03_Fase_Procesar_Process/interno/

@@ -1,0 +1,10 @@
+categoria,total_ofertas_publicadas,n_salarios_validos,estado_regla_n30,fuente_url
+Programming,280,109,Válido N ≥ 30 (Inferencia),https://www.getonbrd.com
+Data Science / Analytics,106,32,Válido N ≥ 30 (Inferencia),https://www.getonbrd.com
+SysAdmin / DevOps / QA,101,24,Exploratorio N < 30 (Limitación muestral),https://www.getonbrd.com
+Machine Learning & AI,45,21,Exploratorio N < 30 (Limitación muestral),https://www.getonbrd.com
+"Product, Innovation & Agile",64,20,Exploratorio N < 30 (Limitación muestral),https://www.getonbrd.com
+Technical Support,19,9,"No se publica (N < 15, regla de privacidad)",https://www.getonbrd.com
+Design / UX,26,9,"No se publica (N < 15, regla de privacidad)",https://www.getonbrd.com
+Cybersecurity,18,6,"No se publica (N < 15, regla de privacidad)",https://www.getonbrd.com
+Mobile Development,20,5,"No se publica (N < 15, regla de privacidad)",https://www.getonbrd.com

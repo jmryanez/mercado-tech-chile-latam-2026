@@ -1,0 +1,913 @@
+{
+  "graficos": [
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png",
+      "usa_get_on_board": true,
+      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow Survey 2024.",
+      "series": [
+        {
+          "nombre": "Demanda GOB",
+          "fuente": "Get on Board 2026",
+          "puntos": [
+            {
+              "x": "PostgreSQL",
+              "n": 97,
+              "estilo": "normal"
+            },
+            {
+              "x": "MongoDB",
+              "n": 56,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft SQL Server",
+              "n": 44,
+              "estilo": "normal"
+            },
+            {
+              "x": "Oracle",
+              "n": 36,
+              "estilo": "normal"
+            },
+            {
+              "x": "MySQL",
+              "n": 35,
+              "estilo": "normal"
+            },
+            {
+              "x": "Redis",
+              "n": 35,
+              "estilo": "normal"
+            },
+            {
+              "x": "BigQuery",
+              "n": 24,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "DynamoDB",
+              "n": 15,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "AWS",
+              "n": 204,
+              "estilo": "normal"
+            },
+            {
+              "x": "Google Cloud",
+              "n": 117,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft Azure",
+              "n": 116,
+              "estilo": "normal"
+            },
+            {
+              "x": "Databricks",
+              "n": 21,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "SQL",
+              "n": 223,
+              "estilo": "normal"
+            },
+            {
+              "x": "Python",
+              "n": 193,
+              "estilo": "normal"
+            },
+            {
+              "x": "TypeScript",
+              "n": 117,
+              "estilo": "normal"
+            },
+            {
+              "x": "JavaScript",
+              "n": 101,
+              "estilo": "normal"
+            },
+            {
+              "x": "Java",
+              "n": 78,
+              "estilo": "normal"
+            },
+            {
+              "x": "HTML/CSS",
+              "n": 52,
+              "estilo": "normal"
+            },
+            {
+              "x": "C#",
+              "n": 37,
+              "estilo": "normal"
+            },
+            {
+              "x": "Go",
+              "n": 19,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "PHP",
+              "n": 17,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Kotlin",
+              "n": 15,
+              "estilo": "exploratorio"
+            }
+          ]
+        },
+        {
+          "nombre": "Uso SO LatAm",
+          "fuente": "Stack Overflow LatAm 2024",
+          "puntos": [
+            {
+              "x": "PostgreSQL",
+              "n": 1532,
+              "estilo": "normal"
+            },
+            {
+              "x": "MongoDB",
+              "n": 789,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft SQL Server",
+              "n": 830,
+              "estilo": "normal"
+            },
+            {
+              "x": "Oracle",
+              "n": 392,
+              "estilo": "normal"
+            },
+            {
+              "x": "MySQL",
+              "n": 1342,
+              "estilo": "normal"
+            },
+            {
+              "x": "Redis",
+              "n": 632,
+              "estilo": "normal"
+            },
+            {
+              "x": "BigQuery",
+              "n": 162,
+              "estilo": "normal"
+            },
+            {
+              "x": "DynamoDB",
+              "n": 310,
+              "estilo": "normal"
+            },
+            {
+              "x": "Elasticsearch",
+              "n": 320,
+              "estilo": "normal"
+            },
+            {
+              "x": "Snowflake",
+              "n": 70,
+              "estilo": "normal"
+            },
+            {
+              "x": "SQLite",
+              "n": 926,
+              "estilo": "normal"
+            },
+            {
+              "x": "MariaDB",
+              "n": 552,
+              "estilo": "normal"
+            },
+            {
+              "x": "AWS",
+              "n": 1396,
+              "estilo": "normal"
+            },
+            {
+              "x": "Google Cloud",
+              "n": 699,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft Azure",
+              "n": 685,
+              "estilo": "normal"
+            },
+            {
+              "x": "Databricks",
+              "n": 72,
+              "estilo": "normal"
+            },
+            {
+              "x": "Firebase",
+              "n": 461,
+              "estilo": "normal"
+            },
+            {
+              "x": "Oracle Cloud (OCI)",
+              "n": 126,
+              "estilo": "normal"
+            },
+            {
+              "x": "Cloudflare",
+              "n": 385,
+              "estilo": "normal"
+            },
+            {
+              "x": "Vercel",
+              "n": 400,
+              "estilo": "normal"
+            },
+            {
+              "x": "DigitalOcean",
+              "n": 345,
+              "estilo": "normal"
+            },
+            {
+              "x": "SQL",
+              "n": 1767,
+              "estilo": "normal"
+            },
+            {
+              "x": "Python",
+              "n": 1439,
+              "estilo": "normal"
+            },
+            {
+              "x": "TypeScript",
+              "n": 1251,
+              "estilo": "normal"
+            },
+            {
+              "x": "JavaScript",
+              "n": 2111,
+              "estilo": "normal"
+            },
+            {
+              "x": "Java",
+              "n": 912,
+              "estilo": "normal"
+            },
+            {
+              "x": "HTML/CSS",
+              "n": 1697,
+              "estilo": "normal"
+            },
+            {
+              "x": "C#",
+              "n": 784,
+              "estilo": "normal"
+            },
+            {
+              "x": "Go",
+              "n": 411,
+              "estilo": "normal"
+            },
+            {
+              "x": "PHP",
+              "n": 684,
+              "estilo": "normal"
+            },
+            {
+              "x": "Kotlin",
+              "n": 284,
+              "estilo": "normal"
+            },
+            {
+              "x": "Bash/Shell",
+              "n": 854,
+              "estilo": "normal"
+            },
+            {
+              "x": "Ruby",
+              "n": 224,
+              "estilo": "normal"
+            },
+            {
+              "x": "Swift",
+              "n": 110,
+              "estilo": "normal"
+            },
+            {
+              "x": "PowerShell",
+              "n": 349,
+              "estilo": "normal"
+            },
+            {
+              "x": "R",
+              "n": 166,
+              "estilo": "normal"
+            },
+            {
+              "x": "C++",
+              "n": 472,
+              "estilo": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png",
+      "usa_get_on_board": true,
+      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow 2024.",
+      "series": [
+        {
+          "nombre": "Salarios GOB",
+          "fuente": "Get on Board 2026",
+          "puntos": [
+            {
+              "x": "PostgreSQL",
+              "n": 48,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft Azure",
+              "n": 36,
+              "estilo": "normal"
+            },
+            {
+              "x": "AWS",
+              "n": 70,
+              "estilo": "normal"
+            },
+            {
+              "x": "Google Cloud",
+              "n": 38,
+              "estilo": "normal"
+            },
+            {
+              "x": "TypeScript",
+              "n": 56,
+              "estilo": "normal"
+            },
+            {
+              "x": "JavaScript",
+              "n": 43,
+              "estilo": "normal"
+            },
+            {
+              "x": "Python",
+              "n": 73,
+              "estilo": "normal"
+            },
+            {
+              "x": "SQL",
+              "n": 69,
+              "estilo": "normal"
+            }
+          ]
+        },
+        {
+          "nombre": "Salarios SO LatAm",
+          "fuente": "Stack Overflow LatAm 2024",
+          "puntos": [
+            {
+              "x": "PostgreSQL",
+              "n": 771,
+              "estilo": "normal"
+            },
+            {
+              "x": "MongoDB",
+              "n": 372,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft SQL Server",
+              "n": 386,
+              "estilo": "normal"
+            },
+            {
+              "x": "MySQL",
+              "n": 601,
+              "estilo": "normal"
+            },
+            {
+              "x": "AWS",
+              "n": 714,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft Azure",
+              "n": 335,
+              "estilo": "normal"
+            },
+            {
+              "x": "Google Cloud",
+              "n": 348,
+              "estilo": "normal"
+            },
+            {
+              "x": "Python",
+              "n": 628,
+              "estilo": "normal"
+            },
+            {
+              "x": "TypeScript",
+              "n": 629,
+              "estilo": "normal"
+            },
+            {
+              "x": "JavaScript",
+              "n": 968,
+              "estilo": "normal"
+            },
+            {
+              "x": "SQL",
+              "n": 825,
+              "estilo": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png",
+      "usa_get_on_board": true,
+      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow Survey 2024.",
+      "series": [
+        {
+          "nombre": "Tecnologías GOB",
+          "fuente": "Get on Board 2026",
+          "puntos": [
+            {
+              "x": "PostgreSQL",
+              "n": 97,
+              "estilo": "normal"
+            },
+            {
+              "x": "MongoDB",
+              "n": 56,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft SQL Server",
+              "n": 44,
+              "estilo": "normal"
+            },
+            {
+              "x": "Oracle",
+              "n": 36,
+              "estilo": "normal"
+            },
+            {
+              "x": "MySQL",
+              "n": 35,
+              "estilo": "normal"
+            },
+            {
+              "x": "Redis",
+              "n": 35,
+              "estilo": "normal"
+            },
+            {
+              "x": "BigQuery",
+              "n": 24,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "DynamoDB",
+              "n": 15,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "AWS",
+              "n": 204,
+              "estilo": "normal"
+            },
+            {
+              "x": "Google Cloud",
+              "n": 117,
+              "estilo": "normal"
+            },
+            {
+              "x": "Microsoft Azure",
+              "n": 116,
+              "estilo": "normal"
+            },
+            {
+              "x": "Databricks",
+              "n": 21,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "SQL",
+              "n": 223,
+              "estilo": "normal"
+            },
+            {
+              "x": "Python",
+              "n": 193,
+              "estilo": "normal"
+            },
+            {
+              "x": "TypeScript",
+              "n": 117,
+              "estilo": "normal"
+            },
+            {
+              "x": "JavaScript",
+              "n": 101,
+              "estilo": "normal"
+            },
+            {
+              "x": "Java",
+              "n": 78,
+              "estilo": "normal"
+            },
+            {
+              "x": "HTML/CSS",
+              "n": 52,
+              "estilo": "normal"
+            },
+            {
+              "x": "C#",
+              "n": 37,
+              "estilo": "normal"
+            },
+            {
+              "x": "Go",
+              "n": 19,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "PHP",
+              "n": 17,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Kotlin",
+              "n": 15,
+              "estilo": "exploratorio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png",
+      "usa_get_on_board": true,
+      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow LatAm 2024.",
+      "series": [
+        {
+          "nombre": "Bandas GOB",
+          "fuente": "Get on Board 2026",
+          "puntos": [
+            {
+              "x": "Junior + Trainee + Semi-Senior",
+              "n": 115,
+              "estilo": "normal"
+            },
+            {
+              "x": "Senior + Lead",
+              "n": 120,
+              "estilo": "normal"
+            }
+          ]
+        },
+        {
+          "nombre": "Bandas SO LatAm",
+          "fuente": "Stack Overflow LatAm 2024",
+          "puntos": [
+            {
+              "x": "0-1 años (<2)",
+              "n": 89,
+              "estilo": "normal"
+            },
+            {
+              "x": "10+ años",
+              "n": 563,
+              "estilo": "normal"
+            },
+            {
+              "x": "2-4 años",
+              "n": 311,
+              "estilo": "normal"
+            },
+            {
+              "x": "5-9 años",
+              "n": 369,
+              "estilo": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png",
+      "usa_get_on_board": true,
+      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com), Stack Overflow 2024 e INE ESI 2025.",
+      "series": [
+        {
+          "nombre": "Modalidades GOB",
+          "fuente": "Get on Board 2026",
+          "puntos": [
+            {
+              "x": "Remoto Local",
+              "n": 45,
+              "estilo": "normal"
+            },
+            {
+              "x": "Remoto Total",
+              "n": 53,
+              "estilo": "normal"
+            },
+            {
+              "x": "Híbrido",
+              "n": 103,
+              "estilo": "normal"
+            },
+            {
+              "x": "Presencial",
+              "n": 34,
+              "estilo": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png",
+      "usa_get_on_board": false,
+      "texto_fuente": "Fuente: Stack Overflow Survey 2024.",
+      "series": [
+        {
+          "nombre": "Países LatAm",
+          "fuente": "Stack Overflow LatAm 2024",
+          "puntos": [
+            {
+              "x": "Brasil",
+              "n": 673,
+              "estilo": "normal"
+            },
+            {
+              "x": "México",
+              "n": 164,
+              "estilo": "normal"
+            },
+            {
+              "x": "Argentina",
+              "n": 124,
+              "estilo": "normal"
+            },
+            {
+              "x": "Colombia",
+              "n": 83,
+              "estilo": "normal"
+            },
+            {
+              "x": "Chile",
+              "n": 46,
+              "estilo": "normal"
+            },
+            {
+              "x": "Uruguay",
+              "n": 36,
+              "estilo": "normal"
+            },
+            {
+              "x": "Perú",
+              "n": 29,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Venezuela",
+              "n": 33,
+              "estilo": "normal"
+            },
+            {
+              "x": "Ecuador",
+              "n": 25,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Costa Rica",
+              "n": 20,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "República Dominicana",
+              "n": 22,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Guatemala",
+              "n": 21,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Paraguay",
+              "n": 12,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Bolivia",
+              "n": 17,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Cuba",
+              "n": 10,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Nicaragua",
+              "n": 7,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "El Salvador",
+              "n": 7,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Panamá",
+              "n": 5,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": "Honduras",
+              "n": 7,
+              "estilo": "exploratorio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
+      "usa_get_on_board": false,
+      "texto_fuente": "Fuente: Data Science Salaries 2020–2024 (ai-jobs.net).",
+      "series": [
+        {
+          "nombre": "Total EE.UU.",
+          "fuente": "Data Science Salaries",
+          "puntos": [
+            {
+              "x": 2020,
+              "y": 9916.67,
+              "n": 28,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2021,
+              "y": 11666.67,
+              "n": 88,
+              "estilo": "normal"
+            },
+            {
+              "x": 2022,
+              "y": 12008.33,
+              "n": 829,
+              "estilo": "normal"
+            },
+            {
+              "x": 2023,
+              "y": 12500.0,
+              "n": 3854,
+              "estilo": "normal"
+            },
+            {
+              "x": 2024,
+              "y": 11673.42,
+              "n": 506,
+              "estilo": "normal"
+            }
+          ]
+        },
+        {
+          "nombre": "Empresas Mediana (Medium)",
+          "fuente": "Data Science Salaries",
+          "puntos": [
+            {
+              "x": 2020,
+              "y": 11529.17,
+              "n": 7,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2021,
+              "y": 9314.58,
+              "n": 19,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2022,
+              "y": 12012.5,
+              "n": 712,
+              "estilo": "normal"
+            },
+            {
+              "x": 2023,
+              "y": 12500.0,
+              "n": 3701,
+              "estilo": "normal"
+            },
+            {
+              "x": 2024,
+              "y": 11669.33,
+              "n": 495,
+              "estilo": "normal"
+            }
+          ]
+        },
+        {
+          "nombre": "Empresas Grande (Large)",
+          "fuente": "Data Science Salaries",
+          "puntos": [
+            {
+              "x": 2020,
+              "y": 9000.0,
+              "n": 18,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2021,
+              "y": 12625.0,
+              "n": 54,
+              "estilo": "normal"
+            },
+            {
+              "x": 2022,
+              "y": 12375.0,
+              "n": 105,
+              "estilo": "normal"
+            },
+            {
+              "x": 2023,
+              "y": 12387.5,
+              "n": 132,
+              "estilo": "normal"
+            },
+            {
+              "x": 2024,
+              "y": 15416.67,
+              "n": 11,
+              "estilo": "exploratorio"
+            }
+          ]
+        },
+        {
+          "nombre": "Empresas Pequeña (Small)",
+          "fuente": "Data Science Salaries",
+          "puntos": [
+            {
+              "x": 2020,
+              "y": 11500.0,
+              "n": 3,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2021,
+              "y": 8333.33,
+              "n": 15,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2022,
+              "y": 9500.0,
+              "n": 12,
+              "estilo": "exploratorio"
+            },
+            {
+              "x": 2023,
+              "y": 10416.67,
+              "n": 21,
+              "estilo": "exploratorio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archivo": "og_image_1200x630.png",
+      "usa_get_on_board": true,
+      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow 2024.",
+      "series": [
+        {
+          "nombre": "Métricas Portada",
+          "fuente": "Get on Board 2026",
+          "puntos": [
+            {
+              "x": "SQL",
+              "n": 223,
+              "estilo": "normal"
+            },
+            {
+              "x": "Senior + Lead",
+              "n": 120,
+              "estilo": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

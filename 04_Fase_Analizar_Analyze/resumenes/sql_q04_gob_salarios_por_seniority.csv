@@ -1,0 +1,3 @@
+seniority_nivel,total_ofertas_publicadas,n_salarios_validos,estado_regla_n30,fuente_url
+Senior + Lead,329,120,Válido N ≥ 30 (Inferencia),https://www.getonbrd.com
+Junior + Trainee + Semi-Senior,350,115,Válido N ≥ 30 (Inferencia),https://www.getonbrd.com

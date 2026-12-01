@@ -1,0 +1,5 @@
+modalidad_grupo,n_salarios_validos,n_chile_local,n_remoto_sin_pais_declarado,fuente_url
+Remoto Local,45,0,45,https://www.getonbrd.com
+Remoto Total,53,0,53,https://www.getonbrd.com
+Híbrido,103,103,0,https://www.getonbrd.com
+Presencial,34,34,0,https://www.getonbrd.com

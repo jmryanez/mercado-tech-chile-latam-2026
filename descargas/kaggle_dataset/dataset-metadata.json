@@ -1,0 +1,803 @@
+{
+  "title": "Mercado Tech Chile y LatAm 2024-2026",
+  "id": "manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026",
+  "licenses": [
+    {
+      "name": "ODbL-1.0"
+    }
+  ],
+  "description": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30 y, para los que la cumplen, mediana, p25, p75 e IC 95% de la mediana.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2020–2024 (ai-jobs.net) — CC0 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
+  "resources": [
+    {
+      "path": "DataScienceSalaries_2020_2024_20261111_v01_clean.csv",
+      "description": "Salarios de roles de análisis y ciencia de datos 2020–2024 (ai-jobs.net, CC0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
+      "schema": {
+        "fields": [
+          {
+            "name": "work_year",
+            "description": "Año de reporte del salario en la encuesta internacional de ciencia de datos (entero). Población: profesionales analíticos globales.",
+            "type": "integer"
+          },
+          {
+            "name": "job_title",
+            "description": "Cargo o rol laboral normalizado en ciencia de datos y analítica (texto). Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "experience_level",
+            "description": "Nivel de experiencia en la escala original: Entry-level, Mid-level, Senior-level o Executive-level (texto). Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "experiencia_es",
+            "description": "Nivel de experiencia homologado en español: Entry-level/Junior, Mid/Semi-Senior, Senior o Executive/Lead (texto). Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "employment_type",
+            "description": "Tipo de jornada o contrato: Full-time, Part-time, Contract o Freelance (texto). Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "work_models",
+            "description": "Modalidad de trabajo en la escala original: On-site, Remote o Hybrid (texto). Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "modalidad_es",
+            "description": "Modalidad de trabajo en español: Remoto, Presencial o Híbrido (texto). Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "employee_residence",
+            "description": "País de residencia de la persona empleada, nombre en inglés (texto). En el estudio se filtra United States. Población: profesionales analíticos globales.",
+            "type": "string"
+          },
+          {
+            "name": "company_location",
+            "description": "País donde está radicada la empresa contratante, nombre en inglés (texto). Población: empresas contratantes globales.",
+            "type": "string"
+          },
+          {
+            "name": "company_size",
+            "description": "Tamaño de la empresa contratante en la escala original: Small, Medium o Large (texto). Población: empresas contratantes globales.",
+            "type": "string"
+          },
+          {
+            "name": "tamano_es",
+            "description": "Tamaño de empresa en español: Pequeña (Small), Mediana (Medium) o Grande (Large) (texto). Población: empresas contratantes globales.",
+            "type": "string"
+          },
+          {
+            "name": "salario_mensual_clp_ref",
+            "description": "Salario mensual equivalente en pesos chilenos con el dólar observado BCCh del 2026-11-10 (CLP mensual, referencial). Población: profesionales analíticos globales.",
+            "type": "number"
+          },
+          {
+            "name": "salary_yearly_usd",
+            "description": "Salario bruto anual en dólares estadounidenses (USD anual). Población: profesionales analíticos globales.",
+            "type": "integer"
+          },
+          {
+            "name": "salario_mensual_usd",
+            "description": "Salario bruto mensual en dólares: salario anual dividido por doce (USD mensual). Población: profesionales analíticos globales.",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "path": "INE_ESI_2025_ReferenciaNacional_20261111_v01_clean.csv",
+      "description": "Ingreso laboral neto mensual de los ocupados en Chile (mediana y media) según la Encuesta Suplementaria de Ingresos 2025 del INE.",
+      "schema": {
+        "fields": [
+          {
+            "name": "fuente",
+            "description": "Institución que publica el dato: Instituto Nacional de Estadísticas de Chile (texto).",
+            "type": "string"
+          },
+          {
+            "name": "edicion",
+            "description": "Año de la edición de la Encuesta Suplementaria de Ingresos (entero).",
+            "type": "integer"
+          },
+          {
+            "name": "fecha_publicacion",
+            "description": "Fecha de publicación oficial de los resultados por el INE (texto).",
+            "type": "string"
+          },
+          {
+            "name": "indicador",
+            "description": "Nombre del indicador de ingreso laboral publicado por el INE (texto). Población: personas ocupadas en Chile.",
+            "type": "string"
+          },
+          {
+            "name": "tipo_ingreso",
+            "description": "Tipo de ingreso medido: neto (líquido) mensual (texto). Si es mediana o media lo dice la columna indicador. Población: personas ocupadas en Chile.",
+            "type": "string"
+          },
+          {
+            "name": "monto_clp_mensual",
+            "description": "Ingreso laboral neto mensual en pesos chilenos según la ESI del INE (CLP mensual). Población: personas ocupadas en Chile.",
+            "type": "integer"
+          },
+          {
+            "name": "url_oficial",
+            "description": "Enlace a la publicación oficial del INE de donde se tomó el dato (texto).",
+            "type": "string"
+          },
+          {
+            "name": "dolar_observado_20261110",
+            "description": "Dólar observado del Banco Central de Chile del 2026-11-10, usado para convertir montos (CLP por USD).",
+            "type": "number"
+          },
+          {
+            "name": "monto_usd_ref_20261110",
+            "description": "Ingreso neto mensual convertido a dólares con el dólar observado del 2026-11-10 (USD mensual, referencial). Población: personas ocupadas en Chile.",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "path": "Matriz_N30_19_Paises_LatAm.csv",
+      "description": "Por país (19 países de Latinoamérica, Stack Overflow 2024): tamaño de muestra, indicador de la regla práctica N ≥ 30 y, solo para los países que la cumplen, mediana, p25, p75 e IC 95% bootstrap de la mediana.",
+      "schema": {
+        "fields": [
+          {
+            "name": "pais",
+            "description": "País de Latinoamérica, nombre en español (texto). Población: encuestados de Stack Overflow 2024 en 19 países.",
+            "type": "string"
+          },
+          {
+            "name": "iso3",
+            "description": "Código ISO de tres letras del país (texto).",
+            "type": "string"
+          },
+          {
+            "name": "n_total",
+            "description": "Cantidad total de encuestados del país en Stack Overflow 2024 (conteo de personas).",
+            "type": "integer"
+          },
+          {
+            "name": "n_sal",
+            "description": "Cantidad de encuestados del país con salario válido (conteo de personas).",
+            "type": "integer"
+          },
+          {
+            "name": "cumple_n30",
+            "description": "Indica si el país tiene al menos 30 salarios válidos, regla práctica usada en el estudio (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "med_usd",
+            "description": "Mediana del salario mensual del país (USD mensual). Población: encuestados con salario válido.",
+            "type": "number"
+          },
+          {
+            "name": "p25_usd",
+            "description": "Percentil 25 del salario mensual del país (USD mensual). Población: encuestados con salario válido.",
+            "type": "number"
+          },
+          {
+            "name": "p75_usd",
+            "description": "Percentil 75 del salario mensual del país (USD mensual). Población: encuestados con salario válido.",
+            "type": "number"
+          },
+          {
+            "name": "iqr_usd",
+            "description": "Rango intercuartílico: percentil 75 menos percentil 25 (USD mensual). Población: encuestados con salario válido.",
+            "type": "number"
+          },
+          {
+            "name": "med_clp",
+            "description": "Mediana del salario mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
+            "type": "integer"
+          },
+          {
+            "name": "ic95_mediana_inf_usd",
+            "description": "Límite inferior del intervalo bootstrap al 95% de la mediana del país (USD mensual). Vacío en los países con menos de 30 salarios válidos (exploratorios): no se calcula intervalo de confianza.",
+            "type": "number"
+          },
+          {
+            "name": "ic95_mediana_sup_usd",
+            "description": "Límite superior del intervalo bootstrap al 95% de la mediana del país (USD mensual). Vacío en los países con menos de 30 salarios válidos (exploratorios): no se calcula intervalo de confianza.",
+            "type": "number"
+          },
+          {
+            "name": "tratamiento",
+            "description": "Tratamiento metodológico del país según su tamaño de muestra (texto).",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "StackOverflow_LatAm_2024_20261111_v01_clean.csv",
+      "description": "Encuestados de 19 países de Latinoamérica (Stack Overflow Developer Survey 2024, ODbL) con salario mensual normalizado en USD y marca de salario válido.",
+      "schema": {
+        "fields": [
+          {
+            "name": "ResponseId",
+            "description": "Identificador de la respuesta en la Stack Overflow Developer Survey 2024 (entero).",
+            "type": "integer"
+          },
+          {
+            "name": "pais",
+            "description": "País de residencia del encuestado, nombre en español (texto). Población: 19 países de Latinoamérica.",
+            "type": "string"
+          },
+          {
+            "name": "pais_raw",
+            "description": "País tal como aparece en la encuesta original, en inglés (texto).",
+            "type": "string"
+          },
+          {
+            "name": "es_chile",
+            "description": "Indica si el encuestado reside en Chile (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "subregion",
+            "description": "Agrupación geográfica: Chile o Resto LatAm (texto).",
+            "type": "string"
+          },
+          {
+            "name": "empleo_raw",
+            "description": "Situación laboral tal como aparece en la encuesta original (texto).",
+            "type": "string"
+          },
+          {
+            "name": "modalidad_raw",
+            "description": "Modalidad de trabajo tal como aparece en la encuesta original (texto).",
+            "type": "string"
+          },
+          {
+            "name": "modalidad_grupo",
+            "description": "Modalidad de trabajo agrupada: Presencial, Remoto, Híbrido o Sin dato (texto).",
+            "type": "string"
+          },
+          {
+            "name": "years_code_pro_num",
+            "description": "Años de experiencia programando profesionalmente, en número (años). Vacío cuando la encuesta no trae años de experiencia profesional (YearsCodePro sin respuesta).",
+            "type": "number"
+          },
+          {
+            "name": "tramo_experiencia",
+            "description": "Tramo de experiencia profesional: 0-1 años (<2), 2-4 años, 5-9 años, 10+ años o Sin dato (texto).",
+            "type": "string"
+          },
+          {
+            "name": "org_size_detalle",
+            "description": "Tamaño de la organización en el rango original de la encuesta (texto).",
+            "type": "string"
+          },
+          {
+            "name": "org_size_grupo",
+            "description": "Tamaño de la organización agrupado: Pequeña (1-99), Mediana (100-999), Grande (1.000+) o Sin dato / NS-NR (texto).",
+            "type": "string"
+          },
+          {
+            "name": "salary_yearly_usd_raw",
+            "description": "Compensación anual en dólares tal como la convierte Stack Overflow, antes de la limpieza (USD anual). Vacío cuando la encuesta no trae la remuneración anual convertida a USD (ConvertedCompYearly): la persona no la declaró o Stack Overflow no la convirtió.",
+            "type": "number"
+          },
+          {
+            "name": "salary_yearly_usd_clean",
+            "description": "Compensación anual en dólares después de quitar valores fuera de rango (USD anual). Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).",
+            "type": "number"
+          },
+          {
+            "name": "salario_mensual_usd",
+            "description": "Compensación mensual en dólares: anual limpia dividida por doce (USD mensual). Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).",
+            "type": "number"
+          },
+          {
+            "name": "salario_mensual_clp_ref",
+            "description": "Compensación mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).",
+            "type": "number"
+          },
+          {
+            "name": "salario_valido_flag",
+            "description": "Indica si el salario pasó los filtros de validez del estudio y se usa en los cálculos (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "motivo_exclusion_salario",
+            "description": "Motivo por el que se anuló el salario y no se usa en los cálculos (texto). Vacío cuando el salario es válido o la remuneración no viene convertida a USD en la encuesta: solo se llena cuando un salario se anuló.",
+            "type": "string"
+          },
+          {
+            "name": "tiene_tecnologia_flag",
+            "description": "Indica si el encuestado declaró al menos una tecnología (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "respondio_lenguaje",
+            "description": "Indica si respondió la pregunta de lenguajes de programación (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "respondio_database",
+            "description": "Indica si respondió la pregunta de bases de datos (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "respondio_platform",
+            "description": "Indica si respondió la pregunta de plataformas cloud (booleano).",
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    {
+      "path": "StackOverflow_Tecnologias_2024_20261111_v01_clean.csv",
+      "description": "Relación 1:N entre cada encuestado de Latinoamérica y las tecnologías con las que declaró haber trabajado el último año (HaveWorkedWith) (Stack Overflow 2024).",
+      "schema": {
+        "fields": [
+          {
+            "name": "ResponseId",
+            "description": "Identificador de la respuesta; se une con StackOverflow_LatAm por esta columna (entero).",
+            "type": "integer"
+          },
+          {
+            "name": "pais",
+            "description": "País de residencia del encuestado, nombre en español (texto).",
+            "type": "string"
+          },
+          {
+            "name": "es_chile",
+            "description": "Indica si el encuestado reside en Chile (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "tipo_tecnologia",
+            "description": "Categoría de la tecnología: Lenguaje, Base de datos o Cloud (texto).",
+            "type": "string"
+          },
+          {
+            "name": "tecnologia",
+            "description": "Nombre normalizado de la tecnología con la que el encuestado declaró haber trabajado (HaveWorkedWith) (texto). Una fila por encuestado y tecnología.",
+            "type": "string"
+          },
+          {
+            "name": "tecnologia_raw",
+            "description": "Nombre de la tecnología tal como aparece en la encuesta original (texto).",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_bandas_chile_local.csv",
+      "description": "Bandas salariales (mediana, p25, p75) por nivel de seniority agrupado (Junior + Trainee, Semi-Senior, Senior + Lead) en ofertas Chile Local de Get on Board 2026. Los grupos con N < 15 publican solo su N; sin mínimos, máximos ni medias.",
+      "schema": {
+        "fields": [
+          {
+            "name": "seniority_nivel",
+            "description": "Nivel de seniority agrupado exigido en la oferta: Junior + Trainee, Semi-Senior o Senior + Lead (texto). Población: ofertas Chile Local de Get on Board 2026.",
+            "type": "string"
+          },
+          {
+            "name": "n",
+            "description": "Cantidad de ofertas con sueldo válido en este nivel (conteo). Solo grupos con al menos cinco ofertas.",
+            "type": "integer"
+          },
+          {
+            "name": "mediana_usd",
+            "description": "Mediana del salario mensual, sobre el punto medio del rango publicado (USD mensual). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
+            "type": "number"
+          },
+          {
+            "name": "p25_usd",
+            "description": "Percentil 25 del salario mensual (USD mensual). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
+            "type": "number"
+          },
+          {
+            "name": "p75_usd",
+            "description": "Percentil 75 del salario mensual (USD mensual). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
+            "type": "number"
+          },
+          {
+            "name": "amplitud_p25_p75_usd",
+            "description": "Percentil 75 menos percentil 25 (USD mensual). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
+            "type": "number"
+          },
+          {
+            "name": "mediana_clp_ref",
+            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
+            "type": "number"
+          },
+          {
+            "name": "cumple_n30",
+            "description": "Indica si el grupo tiene al menos 30 ofertas, regla práctica del estudio (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "fuente",
+            "description": "Fuente de los datos: Get on Board (texto).",
+            "type": "string"
+          },
+          {
+            "name": "nota",
+            "description": "Nota metodológica del agregado (texto).",
+            "type": "string"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_bandas_remoto_sin_pais.csv",
+      "description": "Bandas salariales (mediana, p25, p75) por nivel de seniority agrupado (Junior + Trainee + Semi-Senior, Senior + Lead) en ofertas remotas sin país declarado de Get on Board 2026. Los grupos con N < 15 publican solo su N; sin mínimos, máximos ni medias.",
+      "schema": {
+        "fields": [
+          {
+            "name": "seniority_nivel",
+            "description": "Nivel de seniority agrupado exigido en la oferta: Junior + Trainee + Semi-Senior o Senior + Lead (texto). Población: ofertas remotas sin país declarado de Get on Board 2026.",
+            "type": "string"
+          },
+          {
+            "name": "n",
+            "description": "Cantidad de ofertas con sueldo válido en este nivel (conteo). Solo grupos con al menos cinco ofertas.",
+            "type": "integer"
+          },
+          {
+            "name": "mediana_usd",
+            "description": "Mediana del salario mensual, sobre el punto medio del rango publicado (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "p25_usd",
+            "description": "Percentil 25 del salario mensual (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "p75_usd",
+            "description": "Percentil 75 del salario mensual (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "amplitud_p25_p75_usd",
+            "description": "Percentil 75 menos percentil 25 (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "mediana_clp_ref",
+            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
+            "type": "integer"
+          },
+          {
+            "name": "cumple_n30",
+            "description": "Indica si el grupo tiene al menos 30 ofertas, regla práctica del estudio (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "fuente",
+            "description": "Fuente de los datos: Get on Board (texto).",
+            "type": "string"
+          },
+          {
+            "name": "nota",
+            "description": "Nota metodológica del agregado (texto).",
+            "type": "string"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_control_integridad.csv",
+      "description": "Control de la relación 1:N oferta–tecnología: registros únicos, filas expandidas y efecto de contar duplicados en la media salarial.",
+      "schema": {
+        "fields": [
+          {
+            "name": "poblacion",
+            "description": "Población revisada: Get on Board 2026 (Chile/Remoto), que suma Chile Local y Remoto sin país, o Stack Overflow 2024 (LatAm 19), los 19 países de Latinoamérica (texto).",
+            "type": "string"
+          },
+          {
+            "name": "registros_unicos",
+            "description": "Cantidad de registros únicos de la población, una fila por oferta o por encuestado (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "filas_expandidas_1aN",
+            "description": "Filas que resultan al unir cada registro con sus tecnologías en una relación 1 a N (conteo). Muestra cuánto se multiplica la tabla.",
+            "type": "integer"
+          },
+          {
+            "name": "registros_sin_tecnologia_coalesce",
+            "description": "Registros sin ninguna tecnología declarada, que se conservan en la unión gracias a COALESCE (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "media_con_duplicacion_join_1aN",
+            "description": "Media salarial que resultaría si se calculara sobre las filas expandidas por la unión 1 a N (USD mensual). Se muestra solo para evidenciar el sesgo por duplicación; no es la media válida. Vacía en la fila de Get on Board: sus promedios no se publican en las tablas (combinando promedios se deducen grupos pequeños). El efecto de la duplicación 1:N se muestra en la fila de Stack Overflow; en Get on Board se aplicó el mismo control (cálculo por oferta única) sin publicar sus promedios.",
+            "type": "number"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://survey.stackoverflow.co/ o https://www.getonbrd.com.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_ic_diferencias.csv",
+      "description": "Intervalos bootstrap al 95% para diferencias de medianas salariales entre segmentos, con indicador de si la diferencia es concluyente.",
+      "schema": {
+        "fields": [
+          {
+            "name": "comparacion",
+            "description": "Par de grupos comparados, escrito como grupo A − grupo B; entre paréntesis va la fuente, SO LatAm (Stack Overflow 2024) o GOB (Get on Board 2026), y el nivel de seniority cuando la comparación se hace dentro de un nivel (texto).",
+            "type": "string"
+          },
+          {
+            "name": "diferencia_observada_usd",
+            "description": "Mediana salarial del grupo A menos mediana del grupo B, observada en la muestra (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "ic95_inf_usd",
+            "description": "Límite inferior del intervalo de confianza bootstrap al 95% de la diferencia de medianas (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "ic95_sup_usd",
+            "description": "Límite superior del intervalo de confianza bootstrap al 95% de la diferencia de medianas (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "concluyente",
+            "description": "True si el intervalo al 95% no incluye el cero, es decir, si la diferencia es estadísticamente concluyente (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "n_grupo_a",
+            "description": "Cantidad de casos en el primer grupo de la comparación (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "n_grupo_b",
+            "description": "Cantidad de casos en el segundo grupo de la comparación (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "etiqueta",
+            "description": "Clasificación metodológica del resultado: concluyente, no concluyente o exploratorio (N < 30) (texto).",
+            "type": "string"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://survey.stackoverflow.co/ o https://www.getonbrd.com.",
+            "type": "string"
+          },
+          {
+            "name": "metodo",
+            "description": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado); en «tecnología − SQL» los grupos comparten ofertas y el intervalo es aproximado (texto).",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_modalidad.csv",
+      "description": "Composición por seniority en 2 grupos (Senior + Lead; Junior + Trainee + Semi-Senior) según modalidad de trabajo (presencial, híbrido, remoto) en Get on Board 2026.",
+      "schema": {
+        "fields": [
+          {
+            "name": "modalidad_grupo",
+            "description": "Modalidad de la oferta: Remoto Local, Remoto Total, Híbrido o Presencial (texto). Población: ofertas de Get on Board 2026 con salario válido.",
+            "type": "string"
+          },
+          {
+            "name": "n_salarios_validos",
+            "description": "Cantidad de ofertas de la modalidad con rango salarial válido (conteo). Es la base de los porcentajes de esta fila.",
+            "type": "integer"
+          },
+          {
+            "name": "pct_senior_lead",
+            "description": "Porcentaje de las ofertas de la modalidad que piden nivel Senior o Lead (porcentaje).",
+            "type": "number"
+          },
+          {
+            "name": "pct_junior_trainee_semi_senior",
+            "description": "Porcentaje de las ofertas de la modalidad que piden nivel Junior, Trainee o Semi-Senior (porcentaje). Suma 100 con pct_senior_lead.",
+            "type": "number"
+          },
+          {
+            "name": "pct_alcance_remoto_global",
+            "description": "Porcentaje de las ofertas de la modalidad que pertenecen al alcance Remoto sin país declarado (porcentaje): 100 en Remoto Local y Remoto Total, 0 en Híbrido y Presencial.",
+            "type": "number"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_modalidad_vs_ine.csv",
+      "description": "Medianas salariales por modalidad en Get on Board 2026 comparadas con la mediana nacional del INE ESI 2025 (comparación referencial: el INE es ingreso neto).",
+      "schema": {
+        "fields": [
+          {
+            "name": "segmento",
+            "description": "Segmento comparado: una modalidad o un alcance de Get on Board 2026, o una modalidad de Stack Overflow LatAm 2024 (texto). La columna fuente indica a cuál pertenece.",
+            "type": "string"
+          },
+          {
+            "name": "n",
+            "description": "Cantidad de registros con salario válido en el segmento: ofertas en Get on Board o encuestados en Stack Overflow (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "media_usd",
+            "description": "Media del salario mensual del segmento (USD mensual). En Get on Board se usa el punto medio del rango publicado. Vacío en las filas de Get on Board: los promedios de Get on Board no se publican, porque combinando promedios de grupos que se solapan se deduce el de un grupo pequeño; se publican la mediana y los cuartiles.",
+            "type": "number"
+          },
+          {
+            "name": "mediana_usd",
+            "description": "Mediana del salario mensual del segmento (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "p25_usd",
+            "description": "Percentil 25 del salario mensual del segmento (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "p75_usd",
+            "description": "Percentil 75 del salario mensual del segmento (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "amplitud_p25_p75_usd",
+            "description": "Percentil 75 menos percentil 25 (USD mensual).",
+            "type": "number"
+          },
+          {
+            "name": "mediana_clp_ref",
+            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
+            "type": "integer"
+          },
+          {
+            "name": "media_clp_ref",
+            "description": "Media convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Vacío en las filas de Get on Board: los promedios de Get on Board no se publican, porque combinando promedios de grupos que se solapan se deduce el de un grupo pequeño; se publican la mediana y los cuartiles.",
+            "type": "number"
+          },
+          {
+            "name": "cumple_n30",
+            "description": "Indica si el segmento tiene al menos 30 registros, regla práctica del estudio (booleano).",
+            "type": "boolean"
+          },
+          {
+            "name": "fuente",
+            "description": "Fuente y tipo de corte: Get on Board 2026 (Modalidad o Alcance) o Stack Overflow LatAm 2024 (Modalidad) (texto).",
+            "type": "string"
+          },
+          {
+            "name": "nota",
+            "description": "Nota metodológica del segmento (texto). Vacío en las filas de Stack Overflow, porque la nota se refiere solo a Get on Board.",
+            "type": "string"
+          },
+          {
+            "name": "ratio_mediana_vs_ine_esi_2025",
+            "description": "Mediana del segmento dividida por la mediana nacional de ingresos del INE ESI 2025 expresada en USD (veces). El INE mide ingreso líquido de todos los ocupados, por lo que es una referencia, no un comparable directo.",
+            "type": "number"
+          },
+          {
+            "name": "brecha_pct_vs_ine_esi_2025",
+            "description": "Cuánto supera la mediana del segmento a la mediana del INE ESI 2025, calculado como (razón − 1) × 100 (porcentaje).",
+            "type": "number"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://survey.stackoverflow.co/ o https://www.getonbrd.com.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "gob_agregado_tecnologias.csv",
+      "description": "Por tecnología: porcentaje de ofertas de Get on Board 2026 que la piden y porcentaje de desarrolladores que la usan según Stack Overflow 2024 (Chile y Latinoamérica). Solo grupos con N ≥ 5.",
+      "schema": {
+        "fields": [
+          {
+            "name": "tipo_tecnologia",
+            "description": "Categoría de la tecnología: Lenguaje, Base de datos o Cloud (texto).",
+            "type": "string"
+          },
+          {
+            "name": "tecnologia",
+            "description": "Nombre de la tecnología (texto).",
+            "type": "string"
+          },
+          {
+            "name": "gob_n_ofertas",
+            "description": "Ofertas de Get on Board 2026 que mencionan la tecnología, sumando Chile Local y Remoto sin país (conteo).",
+            "type": "number"
+          },
+          {
+            "name": "pct_demanda_gob_total",
+            "description": "Porcentaje del total de ofertas de Get on Board 2026 que mencionan la tecnología (porcentaje).",
+            "type": "number"
+          },
+          {
+            "name": "n_gob_chile_local",
+            "description": "Ofertas Chile Local de Get on Board 2026 que mencionan la tecnología (conteo). Vacío cuando la tecnología tiene menos de 5 ofertas en Chile Local o en Remoto sin país declarado: esos conteos (y su porcentaje) no se publican, y tampoco el del otro alcance, que permitiría deducirlo restando del total.",
+            "type": "number"
+          },
+          {
+            "name": "n_gob_remoto",
+            "description": "Ofertas remotas sin país declarado de Get on Board 2026 que mencionan la tecnología (conteo). Vacío cuando la tecnología tiene menos de 5 ofertas en Chile Local o en Remoto sin país declarado: esos conteos (y su porcentaje) no se publican, y tampoco el del otro alcance, que permitiría deducirlo restando del total.",
+            "type": "number"
+          },
+          {
+            "name": "so_n_chile",
+            "description": "Encuestados de Chile en Stack Overflow 2024 que declaran usar la tecnología (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "pct_adopcion_chile",
+            "description": "Porcentaje de los encuestados de Chile en Stack Overflow 2024 que declaran usar la tecnología (porcentaje).",
+            "type": "number"
+          },
+          {
+            "name": "so_n_latam",
+            "description": "Encuestados de los 19 países LatAm en Stack Overflow 2024 que declaran usar la tecnología (conteo).",
+            "type": "integer"
+          },
+          {
+            "name": "pct_adopcion_latam",
+            "description": "Porcentaje de los encuestados LatAm en Stack Overflow 2024 que declaran usar la tecnología (porcentaje).",
+            "type": "number"
+          },
+          {
+            "name": "estado_objetivo_metrico_1",
+            "description": "Estado frente a la meta del 20%: si la demanda en Get on Board y la adopción en Stack Overflow LatAm llegan o no al 20% (texto). Sale de la misma consulta SQL que usan el documento 04 y el Excel de Tableau.",
+            "type": "string"
+          },
+          {
+            "name": "pct_gob_chile_local",
+            "description": "Porcentaje de las ofertas Chile Local de Get on Board 2026 que mencionan la tecnología (porcentaje). Vacío cuando la tecnología tiene menos de 5 ofertas en Chile Local o en Remoto sin país declarado: esos conteos (y su porcentaje) no se publican, y tampoco el del otro alcance, que permitiría deducirlo restando del total.",
+            "type": "number"
+          },
+          {
+            "name": "pct_gob_remoto",
+            "description": "Porcentaje de las ofertas remotas sin país declarado de Get on Board 2026 que mencionan la tecnología (porcentaje). Vacío cuando la tecnología tiene menos de 5 ofertas en Chile Local o en Remoto sin país declarado: esos conteos (y su porcentaje) no se publican, y tampoco el del otro alcance, que permitiría deducirlo restando del total.",
+            "type": "number"
+          },
+          {
+            "name": "moe95_pp_chile",
+            "description": "Margen de error al 95% de la adopción en Chile (puntos porcentuales).",
+            "type": "number"
+          },
+          {
+            "name": "moe95_pp_latam",
+            "description": "Margen de error al 95% de la adopción en LatAm (puntos porcentuales).",
+            "type": "number"
+          },
+          {
+            "name": "fuente_url",
+            "description": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com.",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

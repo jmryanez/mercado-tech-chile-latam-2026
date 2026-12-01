@@ -1,0 +1,9 @@
+comparacion,diferencia_observada_usd,ic95_inf_usd,ic95_sup_usd,concluyente,n_grupo_a,n_grupo_b,etiqueta,fuente_url,metodo
+Chile − Argentina (SO LatAm),105.21,-1121.88,1114.25,False,46,124,no concluyente,https://survey.stackoverflow.co/,Bootstrap independiente por grupo
+Chile − México (SO LatAm),431.01,-267.34,1183.83,False,46,164,no concluyente,https://survey.stackoverflow.co/,Bootstrap independiente por grupo
+Chile − Colombia (SO LatAm),563.55,-802.21,1840.67,False,46,83,no concluyente,https://survey.stackoverflow.co/,Bootstrap independiente por grupo
+Senior + Lead Remoto sin país − Senior + Lead Chile Local (GOB),975.0,500.0,1600.0,True,62,58,concluyente,https://www.getonbrd.com,Bootstrap independiente por grupo
+Cloud − sin Cloud (Senior + Lead GOB),625.0,0.0,1100.0,False,59,61,no concluyente,https://www.getonbrd.com,Bootstrap independiente por grupo
+AWS − SQL (Senior + Lead GOB),675.0,-275.0,1275.0,False,42,28,exploratorio (N < 30),https://www.getonbrd.com,"Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
+Microsoft Azure − SQL (Senior + Lead GOB),675.0,-250.0,1400.0,False,25,28,exploratorio (N < 30),https://www.getonbrd.com,"Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
+Google Cloud − SQL (Senior + Lead GOB),675.0,-725.0,1275.0,False,27,28,exploratorio (N < 30),https://www.getonbrd.com,"Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
