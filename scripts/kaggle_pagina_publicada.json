@@ -1,12 +1,12 @@
 {
   "_que_es": "Textos que muestra la página del dataset en Kaggle: la descripción del dataset (en Markdown) y la de cada archivo y cada columna, en el orden del CSV. La API de Kaggle no los devuelve (la descarga de metadatos no trae las columnas) y en la ronda 14 la actualización por API no los cambió en la página: el auditor los cambia y los captura en la página (modo 'Edit file description', con todas las columnas a la vista). La regla R39 del validador exige que descargas/kaggle_dataset/dataset-metadata.json diga exactamente esto; si el diccionario o el registro de celdas vacías cambian, hay que actualizar la página y volver a capturarla.",
-  "capturado": "2026-12-01 (versión 5 del dataset; leído desde los editores de la página de Kaggle, archivo por archivo, y comparado texto a texto con dataset-metadata.json)",
-  "sha256_captura": "d5337130a5b622b101b50d4e73196328931cbaa659892a5bbecbd948cf84d6de",
+  "capturado": "2026-12-01 (versión 6 del dataset; leído desde los editores de la página de Kaggle, archivo por archivo con todas las columnas a la vista, y comparado texto a texto con dataset-metadata.json en la propia página: 0 diferencias en la descripción del dataset, en los 12 archivos y en cada columna)",
+  "sha256_captura": "9c15914bc04d70a1fb435a74a788b25f8c45c68141c939abf0e186c17bf587ab",
   "como_se_calcula_el_sha": "Huella sha256 de json.dumps({'descripcion_dataset': texto, 'archivos': {archivo: {'archivo': texto, 'cols': [textos en orden]}}} con archivos en orden alfabético, ensure_ascii=False, separators=(',', ':'))",
-  "descripcion_dataset": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30 y, para los que la cumplen, mediana, p25, p75 e IC 95% de la mediana.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2020–2024 (ai-jobs.net) — CC0 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
+  "descripcion_dataset": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) e IC 95% de la mediana solo para los que la cumplen.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2020–2024 (aijobs.net, publicado por foorilla: https://github.com/foorilla/ai-jobs-net-salaries) — CC0 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
   "archivos": {
     "DataScienceSalaries_2020_2024_20261111_v01_clean.csv": {
-      "archivo": "Salarios de roles de análisis y ciencia de datos 2020–2024 (ai-jobs.net, CC0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
+      "archivo": "Salarios de roles de análisis y ciencia de datos 2020–2024 (aijobs.net, publicado por foorilla, CC0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
       "columnas": {
         "work_year": "Año de reporte del salario en la encuesta internacional de ciencia de datos (entero). Población: profesionales analíticos globales.",
         "job_title": "Cargo o rol laboral normalizado en ciencia de datos y analítica (texto). Población: profesionales analíticos globales.",
@@ -21,7 +21,8 @@
         "tamano_es": "Tamaño de empresa en español: Pequeña (Small), Mediana (Medium) o Grande (Large) (texto). Población: empresas contratantes globales.",
         "salario_mensual_clp_ref": "Salario mensual equivalente en pesos chilenos con el dólar observado BCCh del 2026-11-10 (CLP mensual, referencial). Población: profesionales analíticos globales.",
         "salary_yearly_usd": "Salario bruto anual en dólares estadounidenses (USD anual). Población: profesionales analíticos globales.",
-        "salario_mensual_usd": "Salario bruto mensual en dólares: salario anual dividido por doce (USD mensual). Población: profesionales analíticos globales."
+        "salario_mensual_usd": "Salario bruto mensual en dólares: salario anual dividido por doce (USD mensual). Población: profesionales analíticos globales.",
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://github.com/foorilla/ai-jobs-net-salaries, https://www.bcentral.cl/."
       }
     },
     "INE_ESI_2025_ReferenciaNacional_20261111_v01_clean.csv": {
@@ -35,11 +36,12 @@
         "monto_clp_mensual": "Ingreso laboral neto mensual en pesos chilenos según la ESI del INE (CLP mensual). Población: personas ocupadas en Chile.",
         "url_oficial": "Enlace a la publicación oficial del INE de donde se tomó el dato (texto).",
         "dolar_observado_20261110": "Dólar observado del Banco Central de Chile del 2026-11-10, usado para convertir montos (CLP por USD).",
-        "monto_usd_ref_20261110": "Ingreso neto mensual convertido a dólares con el dólar observado del 2026-11-10 (USD mensual, referencial). Población: personas ocupadas en Chile."
+        "monto_usd_ref_20261110": "Ingreso neto mensual convertido a dólares con el dólar observado del 2026-11-10 (USD mensual, referencial). Población: personas ocupadas en Chile.",
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.ine.gob.cl/."
       }
     },
     "Matriz_N30_19_Paises_LatAm.csv": {
-      "archivo": "Por país (19 países de Latinoamérica, Stack Overflow 2024): tamaño de muestra, indicador de la regla práctica N ≥ 30 y, solo para los países que la cumplen, mediana, p25, p75 e IC 95% bootstrap de la mediana.",
+      "archivo": "Por país (19 países de Latinoamérica, Stack Overflow 2024): tamaño de muestra, indicador de la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) y, solo para los países que la cumplen, IC 95% bootstrap de la mediana.",
       "columnas": {
         "pais": "País de Latinoamérica, nombre en español (texto). Población: encuestados de Stack Overflow 2024 en 19 países.",
         "iso3": "Código ISO de tres letras del país (texto).",
@@ -53,7 +55,8 @@
         "med_clp": "Mediana del salario mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
         "ic95_mediana_inf_usd": "Límite inferior del intervalo bootstrap al 95% de la mediana del país (USD mensual). Vacío en los países con menos de 30 salarios válidos (exploratorios): no se calcula intervalo de confianza.",
         "ic95_mediana_sup_usd": "Límite superior del intervalo bootstrap al 95% de la mediana del país (USD mensual). Vacío en los países con menos de 30 salarios válidos (exploratorios): no se calcula intervalo de confianza.",
-        "tratamiento": "Tratamiento metodológico del país según su tamaño de muestra (texto)."
+        "tratamiento": "Tratamiento metodológico del país según su tamaño de muestra (texto).",
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.bcentral.cl/."
       }
     },
     "StackOverflow_LatAm_2024_20261111_v01_clean.csv": {
@@ -80,7 +83,8 @@
         "tiene_tecnologia_flag": "Indica si el encuestado declaró al menos una tecnología (booleano).",
         "respondio_lenguaje": "Indica si respondió la pregunta de lenguajes de programación (booleano).",
         "respondio_database": "Indica si respondió la pregunta de bases de datos (booleano).",
-        "respondio_platform": "Indica si respondió la pregunta de plataformas cloud (booleano)."
+        "respondio_platform": "Indica si respondió la pregunta de plataformas cloud (booleano).",
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.bcentral.cl/."
       }
     },
     "StackOverflow_Tecnologias_2024_20261111_v01_clean.csv": {
@@ -91,7 +95,8 @@
         "es_chile": "Indica si el encuestado reside en Chile (booleano).",
         "tipo_tecnologia": "Categoría de la tecnología: Lenguaje, Base de datos o Cloud (texto).",
         "tecnologia": "Nombre normalizado de la tecnología con la que el encuestado declaró haber trabajado (HaveWorkedWith) (texto). Una fila por encuestado y tecnología.",
-        "tecnologia_raw": "Nombre de la tecnología tal como aparece en la encuesta original (texto)."
+        "tecnologia_raw": "Nombre de la tecnología tal como aparece en la encuesta original (texto).",
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/."
       }
     },
     "gob_agregado_bandas_chile_local.csv": {
@@ -107,7 +112,7 @@
         "cumple_n30": "Indica si el grupo tiene al menos 30 ofertas, regla práctica del estudio (booleano).",
         "fuente": "Fuente de los datos: Get on Board (texto).",
         "nota": "Nota metodológica del agregado (texto).",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com."
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.getonbrd.com."
       }
     },
     "gob_agregado_bandas_remoto_sin_pais.csv": {
@@ -123,7 +128,7 @@
         "cumple_n30": "Indica si el grupo tiene al menos 30 ofertas, regla práctica del estudio (booleano).",
         "fuente": "Fuente de los datos: Get on Board (texto).",
         "nota": "Nota metodológica del agregado (texto).",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com."
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.getonbrd.com."
       }
     },
     "gob_agregado_control_integridad.csv": {
@@ -134,7 +139,7 @@
         "filas_expandidas_1aN": "Filas que resultan al unir cada registro con sus tecnologías en una relación 1 a N (conteo). Muestra cuánto se multiplica la tabla.",
         "registros_sin_tecnologia_coalesce": "Registros sin ninguna tecnología declarada, que se conservan en la unión gracias a COALESCE (conteo).",
         "media_con_duplicacion_join_1aN": "Media salarial que resultaría si se calculara sobre las filas expandidas por la unión 1 a N (USD mensual). Se muestra solo para evidenciar el sesgo por duplicación; no es la media válida. Vacía en la fila de Get on Board: sus promedios no se publican en las tablas (combinando promedios se deducen grupos pequeños). El efecto de la duplicación 1:N se muestra en la fila de Stack Overflow; en Get on Board se aplicó el mismo control (cálculo por oferta única) sin publicar sus promedios.",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://survey.stackoverflow.co/ o https://www.getonbrd.com."
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.getonbrd.com."
       }
     },
     "gob_agregado_ic_diferencias.csv": {
@@ -148,8 +153,8 @@
         "n_grupo_a": "Cantidad de casos en el primer grupo de la comparación (conteo).",
         "n_grupo_b": "Cantidad de casos en el segundo grupo de la comparación (conteo).",
         "etiqueta": "Clasificación metodológica del resultado: concluyente, no concluyente o exploratorio (N < 30) (texto).",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://survey.stackoverflow.co/ o https://www.getonbrd.com.",
-        "metodo": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado); en «tecnología − SQL» los grupos comparten ofertas y el intervalo es aproximado (texto)."
+        "metodo": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado); en «tecnología − SQL» los grupos comparten ofertas y el intervalo es aproximado (texto).",
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.getonbrd.com."
       }
     },
     "gob_agregado_modalidad.csv": {
@@ -160,7 +165,7 @@
         "pct_senior_lead": "Porcentaje de las ofertas de la modalidad que piden nivel Senior o Lead (porcentaje).",
         "pct_junior_trainee_semi_senior": "Porcentaje de las ofertas de la modalidad que piden nivel Junior, Trainee o Semi-Senior (porcentaje). Suma 100 con pct_senior_lead.",
         "pct_alcance_remoto_global": "Porcentaje de las ofertas de la modalidad que pertenecen al alcance Remoto sin país declarado (porcentaje): 100 en Remoto Local y Remoto Total, 0 en Híbrido y Presencial.",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com."
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.getonbrd.com."
       }
     },
     "gob_agregado_modalidad_vs_ine.csv": {
@@ -180,7 +185,7 @@
         "nota": "Nota metodológica del segmento (texto). Vacío en las filas de Stack Overflow, porque la nota se refiere solo a Get on Board.",
         "ratio_mediana_vs_ine_esi_2025": "Mediana del segmento dividida por la mediana nacional de ingresos del INE ESI 2025 expresada en USD (veces). El INE mide ingreso líquido de todos los ocupados, por lo que es una referencia, no un comparable directo.",
         "brecha_pct_vs_ine_esi_2025": "Cuánto supera la mediana del segmento a la mediana del INE ESI 2025, calculado como (razón − 1) × 100 (porcentaje).",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://survey.stackoverflow.co/ o https://www.getonbrd.com."
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.bcentral.cl/, https://www.getonbrd.com, https://www.ine.gob.cl/."
       }
     },
     "gob_agregado_tecnologias.csv": {
@@ -201,7 +206,7 @@
         "pct_gob_remoto": "Porcentaje de las ofertas remotas sin país declarado de Get on Board 2026 que mencionan la tecnología (porcentaje). Vacío cuando la tecnología tiene menos de 5 ofertas en Chile Local o en Remoto sin país declarado: esos conteos (y su porcentaje) no se publican, y tampoco el del otro alcance, que permitiría deducirlo restando del total.",
         "moe95_pp_chile": "Margen de error al 95% de la adopción en Chile (puntos porcentuales).",
         "moe95_pp_latam": "Margen de error al 95% de la adopción en LatAm (puntos porcentuales).",
-        "fuente_url": "Enlace a la fuente de origen de cada fila (texto): https://www.getonbrd.com."
+        "fuente_url": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.getonbrd.com."
       }
     }
   }

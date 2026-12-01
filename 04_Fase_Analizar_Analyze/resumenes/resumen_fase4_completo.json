@@ -1,7 +1,7 @@
 {
   "cifras_oficiales_resumen": {
     "meta_fecha_estudio": "2026-12-01",
-    "meta_version": "1.16.0",
+    "meta_version": "1.17.0",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
     "gob_total_scope": "679",
@@ -83,25 +83,25 @@
     "gob_modalidad_presencial_p25": "$1.850",
     "gob_modalidad_presencial_p75": "$2.638",
     "gob_modalidad_presencial_ratio_ine": "3,21x",
-    "gob_modalidad_presencial_brecha_ine_pct": "+221%",
+    "gob_modalidad_presencial_brecha_ine_pct": "+220,9%",
     "gob_modalidad_presencial_mediana_clp": "$2.182.050",
     "gob_modalidad_hibrido_mediana": "$2.300",
     "gob_modalidad_hibrido_p25": "$2.000",
     "gob_modalidad_hibrido_p75": "$2.850",
     "gob_modalidad_hibrido_ratio_ine": "3,28x",
-    "gob_modalidad_hibrido_brecha_ine_pct": "+228%",
+    "gob_modalidad_hibrido_brecha_ine_pct": "+228,0%",
     "gob_modalidad_hibrido_mediana_clp": "$2.230.540",
     "gob_modalidad_remoto_local_mediana": "$3.750",
     "gob_modalidad_remoto_local_p25": "$3.000",
     "gob_modalidad_remoto_local_p75": "$4.750",
     "gob_modalidad_remoto_local_ratio_ine": "5,35x",
-    "gob_modalidad_remoto_local_brecha_ine_pct": "+435%",
+    "gob_modalidad_remoto_local_brecha_ine_pct": "+434,8%",
     "gob_modalidad_remoto_local_mediana_clp": "$3.636.750",
     "gob_modalidad_remoto_total_mediana": "$2.600",
     "gob_modalidad_remoto_total_p25": "$1.750",
     "gob_modalidad_remoto_total_p75": "$3.800",
     "gob_modalidad_remoto_total_ratio_ine": "3,71x",
-    "gob_modalidad_remoto_total_brecha_ine_pct": "+271%",
+    "gob_modalidad_remoto_total_brecha_ine_pct": "+270,8%",
     "gob_modalidad_remoto_total_mediana_clp": "$2.521.480",
     "gob_remoto_local_senior_lead_pct": "68,9%",
     "gob_rem_sin_pais_senior_lead_pct": "63,3%",
@@ -273,16 +273,16 @@
     "archivo_getonboard_habilidades_2026_bytes": "122.247 bytes",
     "archivo_stackoverflow_latam_2024_filas": "3.074",
     "archivo_stackoverflow_latam_2024_columnas": "22",
-    "archivo_stackoverflow_latam_2024_bytes": "609.017 bytes",
+    "archivo_stackoverflow_latam_2024_bytes": "762.047 bytes",
     "archivo_stackoverflow_tecnologias_2024_filas": "31.759",
     "archivo_stackoverflow_tecnologias_2024_columnas": "6",
-    "archivo_stackoverflow_tecnologias_2024_bytes": "1.532.423 bytes",
+    "archivo_stackoverflow_tecnologias_2024_bytes": "2.739.276 bytes",
     "archivo_datasciencesalaries_2020_2024_filas": "6.599",
     "archivo_datasciencesalaries_2020_2024_columnas": "14",
-    "archivo_datasciencesalaries_2020_2024_bytes": "977.184 bytes",
+    "archivo_datasciencesalaries_2020_2024_bytes": "1.478.719 bytes",
     "archivo_ine_esi_2025_referencianacional_filas": "2",
     "archivo_ine_esi_2025_referencianacional_columnas": "9",
-    "archivo_ine_esi_2025_referencianacional_bytes": "625 bytes",
+    "archivo_ine_esi_2025_referencianacional_bytes": "738 bytes",
     "gob_tecnologias_catalogo_n": "37",
     "so_tecnologias_catalogo_n": "110",
     "so_argentina_n": "124",
@@ -334,9 +334,8 @@
       "registros_unicos": 679,
       "filas_expandidas_1aN": 1749,
       "registros_sin_tecnologia_coalesce": 165,
-      "media_con_duplicacion_join_1aN": NaN,
-      "n": 235,
-      "fuente_url": "https://www.getonbrd.com"
+      "media_con_duplicacion_join_1aN": null,
+      "n": 235
     },
     {
       "poblacion": "Stack Overflow 2024 (LatAm 19)",
@@ -344,8 +343,7 @@
       "filas_expandidas_1aN": 31759,
       "registros_sin_tecnologia_coalesce": 72,
       "media_con_duplicacion_join_1aN": 3455.35,
-      "n": 1341,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "n": 1341
     }
   ],
   "pregunta_1_demanda_tecnologias": [
@@ -364,8 +362,7 @@
       "pct_gob_chile_local": 12.2195,
       "pct_gob_remoto": 17.2662,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.8
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -382,8 +379,7 @@
       "pct_gob_chile_local": 6.7332,
       "pct_gob_remoto": 10.4317,
       "moe95_pp_chile": 7.3,
-      "moe95_pp_latam": 1.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.5
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -400,8 +396,7 @@
       "pct_gob_chile_local": 6.9825,
       "pct_gob_remoto": 5.7554,
       "moe95_pp_chile": 7.1,
-      "moe95_pp_latam": 1.6,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.6
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -418,8 +413,7 @@
       "pct_gob_chile_local": 6.7332,
       "pct_gob_remoto": 3.2374,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 1.2,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.2
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -436,8 +430,7 @@
       "pct_gob_chile_local": 4.2394,
       "pct_gob_remoto": 6.4748,
       "moe95_pp_chile": 8.4,
-      "moe95_pp_latam": 1.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.8
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -454,8 +447,7 @@
       "pct_gob_chile_local": 2.7431,
       "pct_gob_remoto": 8.6331,
       "moe95_pp_chile": 6.3,
-      "moe95_pp_latam": 1.4,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.4
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -472,8 +464,7 @@
       "pct_gob_chile_local": 3.4913,
       "pct_gob_remoto": 3.5971,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 0.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.8
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -490,26 +481,24 @@
       "pct_gob_chile_local": 2.4938,
       "pct_gob_remoto": 1.7986,
       "moe95_pp_chile": 5.5,
-      "moe95_pp_latam": 1.1,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.1
     },
     {
       "tipo_tecnologia": "Base de datos",
       "tecnologia": "Elasticsearch",
       "gob_n_ofertas": 11.0,
       "pct_demanda_gob_total": 1.62,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 11,
       "pct_adopcion_chile": 8.27,
       "so_n_latam": 320,
       "pct_adopcion_latam": 10.41,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 4.7,
-      "moe95_pp_latam": 1.1,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.1
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -526,44 +515,41 @@
       "pct_gob_chile_local": 1.2469,
       "pct_gob_remoto": 2.1583,
       "moe95_pp_chile": 2.5,
-      "moe95_pp_latam": 0.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.5
     },
     {
       "tipo_tecnologia": "Base de datos",
       "tecnologia": "SQLite",
       "gob_n_ofertas": 5.0,
       "pct_demanda_gob_total": 0.74,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 41,
       "pct_adopcion_chile": 30.83,
       "so_n_latam": 926,
       "pct_adopcion_latam": 30.12,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board), adopción ≥ 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 7.8,
-      "moe95_pp_latam": 1.6,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.6
     },
     {
       "tipo_tecnologia": "Base de datos",
       "tecnologia": "MariaDB",
-      "gob_n_ofertas": NaN,
-      "pct_demanda_gob_total": NaN,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "gob_n_ofertas": null,
+      "pct_demanda_gob_total": null,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 22,
       "pct_adopcion_chile": 16.54,
       "so_n_latam": 552,
       "pct_adopcion_latam": 17.96,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 6.3,
-      "moe95_pp_latam": 1.4,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.4
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -580,8 +566,7 @@
       "pct_gob_chile_local": 26.6833,
       "pct_gob_remoto": 34.8921,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.8
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -598,8 +583,7 @@
       "pct_gob_chile_local": 17.4564,
       "pct_gob_remoto": 16.9065,
       "moe95_pp_chile": 6.9,
-      "moe95_pp_latam": 1.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.5
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -616,8 +600,7 @@
       "pct_gob_chile_local": 14.2145,
       "pct_gob_remoto": 21.223,
       "moe95_pp_chile": 6.1,
-      "moe95_pp_latam": 1.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.5
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -634,98 +617,92 @@
       "pct_gob_chile_local": 1.995,
       "pct_gob_remoto": 4.6763,
       "moe95_pp_chile": 2.5,
-      "moe95_pp_latam": 0.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.5
     },
     {
       "tipo_tecnologia": "Cloud",
       "tecnologia": "Firebase",
       "gob_n_ofertas": 6.0,
       "pct_demanda_gob_total": 0.88,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 14,
       "pct_adopcion_chile": 10.53,
       "so_n_latam": 461,
       "pct_adopcion_latam": 15.0,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 5.2,
-      "moe95_pp_latam": 1.3,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.3
     },
     {
       "tipo_tecnologia": "Cloud",
       "tecnologia": "Oracle Cloud (OCI)",
       "gob_n_ofertas": 6.0,
       "pct_demanda_gob_total": 0.88,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 4,
       "pct_adopcion_chile": 3.01,
       "so_n_latam": 126,
       "pct_adopcion_latam": 4.1,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 2.9,
-      "moe95_pp_latam": 0.7,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.7
     },
     {
       "tipo_tecnologia": "Cloud",
       "tecnologia": "Cloudflare",
-      "gob_n_ofertas": NaN,
-      "pct_demanda_gob_total": NaN,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "gob_n_ofertas": null,
+      "pct_demanda_gob_total": null,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 23,
       "pct_adopcion_chile": 17.29,
       "so_n_latam": 385,
       "pct_adopcion_latam": 12.52,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 6.4,
-      "moe95_pp_latam": 1.2,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.2
     },
     {
       "tipo_tecnologia": "Cloud",
       "tecnologia": "Vercel",
-      "gob_n_ofertas": NaN,
-      "pct_demanda_gob_total": NaN,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "gob_n_ofertas": null,
+      "pct_demanda_gob_total": null,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 17,
       "pct_adopcion_chile": 12.78,
       "so_n_latam": 400,
       "pct_adopcion_latam": 13.01,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 5.7,
-      "moe95_pp_latam": 1.2,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.2
     },
     {
       "tipo_tecnologia": "Cloud",
       "tecnologia": "DigitalOcean",
-      "gob_n_ofertas": NaN,
-      "pct_demanda_gob_total": NaN,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "gob_n_ofertas": null,
+      "pct_demanda_gob_total": null,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 24,
       "pct_adopcion_chile": 18.05,
       "so_n_latam": 345,
       "pct_adopcion_latam": 11.22,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 6.5,
-      "moe95_pp_latam": 1.1,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.1
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -742,8 +719,7 @@
       "pct_gob_chile_local": 34.9127,
       "pct_gob_remoto": 29.8561,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.7,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.7
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -760,8 +736,7 @@
       "pct_gob_chile_local": 27.9302,
       "pct_gob_remoto": 29.1367,
       "moe95_pp_chile": 8.4,
-      "moe95_pp_latam": 1.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.8
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -778,8 +753,7 @@
       "pct_gob_chile_local": 15.212,
       "pct_gob_remoto": 20.1439,
       "moe95_pp_chile": 8.3,
-      "moe95_pp_latam": 1.7,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.7
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -796,8 +770,7 @@
       "pct_gob_chile_local": 12.4688,
       "pct_gob_remoto": 18.3453,
       "moe95_pp_chile": 8.1,
-      "moe95_pp_latam": 1.6,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.6
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -814,8 +787,7 @@
       "pct_gob_chile_local": 11.9701,
       "pct_gob_remoto": 10.7914,
       "moe95_pp_chile": 7.2,
-      "moe95_pp_latam": 1.6,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.6
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -832,8 +804,7 @@
       "pct_gob_chile_local": 5.7357,
       "pct_gob_remoto": 10.4317,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.8
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -850,8 +821,7 @@
       "pct_gob_chile_local": 3.7406,
       "pct_gob_remoto": 7.9137,
       "moe95_pp_chile": 7.3,
-      "moe95_pp_latam": 1.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.5
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -868,8 +838,7 @@
       "pct_gob_chile_local": 2.4938,
       "pct_gob_remoto": 3.2374,
       "moe95_pp_chile": 5.8,
-      "moe95_pp_latam": 1.2,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.2
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -886,8 +855,7 @@
       "pct_gob_chile_local": 1.7456,
       "pct_gob_remoto": 3.5971,
       "moe95_pp_chile": 6.2,
-      "moe95_pp_latam": 1.5,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.5
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -904,8 +872,7 @@
       "pct_gob_chile_local": 1.4963,
       "pct_gob_remoto": 3.2374,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 1.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.0
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -922,113 +889,106 @@
       "pct_gob_chile_local": 1.995,
       "pct_gob_remoto": 2.1583,
       "moe95_pp_chile": 7.9,
-      "moe95_pp_latam": 1.6,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.6
     },
     {
       "tipo_tecnologia": "Lenguaje",
       "tecnologia": "Ruby",
       "gob_n_ofertas": 11.0,
       "pct_demanda_gob_total": 1.62,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 10,
       "pct_adopcion_chile": 7.52,
       "so_n_latam": 224,
       "pct_adopcion_latam": 7.29,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 4.5,
-      "moe95_pp_latam": 0.9,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.9
     },
     {
       "tipo_tecnologia": "Lenguaje",
       "tecnologia": "Swift",
       "gob_n_ofertas": 10.0,
       "pct_demanda_gob_total": 1.47,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 5,
       "pct_adopcion_chile": 3.76,
       "so_n_latam": 110,
       "pct_adopcion_latam": 3.58,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 3.2,
-      "moe95_pp_latam": 0.7,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.7
     },
     {
       "tipo_tecnologia": "Lenguaje",
       "tecnologia": "PowerShell",
       "gob_n_ofertas": 5.0,
       "pct_demanda_gob_total": 0.74,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 9,
       "pct_adopcion_chile": 6.77,
       "so_n_latam": 349,
       "pct_adopcion_latam": 11.35,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 1.1,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.1
     },
     {
       "tipo_tecnologia": "Lenguaje",
       "tecnologia": "R",
       "gob_n_ofertas": 5.0,
       "pct_demanda_gob_total": 0.74,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 11,
       "pct_adopcion_chile": 8.27,
       "so_n_latam": 166,
       "pct_adopcion_latam": 5.4,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 4.7,
-      "moe95_pp_latam": 0.8,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 0.8
     },
     {
       "tipo_tecnologia": "Lenguaje",
       "tecnologia": "C++",
-      "gob_n_ofertas": NaN,
-      "pct_demanda_gob_total": NaN,
-      "n_gob_chile_local": NaN,
-      "n_gob_remoto": NaN,
+      "gob_n_ofertas": null,
+      "pct_demanda_gob_total": null,
+      "n_gob_chile_local": null,
+      "n_gob_remoto": null,
       "so_n_chile": 19,
       "pct_adopcion_chile": 14.29,
       "so_n_latam": 472,
       "pct_adopcion_latam": 15.35,
       "estado_objetivo_metrico_1": "Demanda < 20% (Get on Board) y adopción < 20% (Stack Overflow LatAm)",
-      "pct_gob_chile_local": NaN,
-      "pct_gob_remoto": NaN,
+      "pct_gob_chile_local": null,
+      "pct_gob_remoto": null,
       "moe95_pp_chile": 5.9,
-      "moe95_pp_latam": 1.3,
-      "fuente_url": "https://www.getonbrd.com"
+      "moe95_pp_latam": 1.3
     }
   ],
   "pregunta_2_bandas_chile_local": [
     {
       "seniority_nivel": "Junior + Trainee",
       "n": 14,
-      "mediana_usd": NaN,
-      "p25_usd": NaN,
-      "p75_usd": NaN,
-      "amplitud_p25_p75_usd": NaN,
-      "mediana_clp_ref": NaN,
+      "mediana_usd": null,
+      "p25_usd": null,
+      "p75_usd": null,
+      "amplitud_p25_p75_usd": null,
+      "mediana_clp_ref": null,
       "cumple_n30": false,
       "fuente": "Get on Board 2026 (Chile Local)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Semi-Senior",
@@ -1040,8 +1000,7 @@
       "mediana_clp_ref": 2182050.0,
       "cumple_n30": true,
       "fuente": "Get on Board 2026 (Chile Local)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -1053,8 +1012,7 @@
       "mediana_clp_ref": 2739685.0,
       "cumple_n30": true,
       "fuente": "Get on Board 2026 (Chile Local)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     }
   ],
   "pregunta_2_bandas_remoto_sin_pais": [
@@ -1068,8 +1026,7 @@
       "mediana_clp_ref": 1866865,
       "cumple_n30": true,
       "fuente": "Get on Board 2026 (Remoto sin país declarado)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -1081,8 +1038,7 @@
       "mediana_clp_ref": 3685240,
       "cumple_n30": true,
       "fuente": "Get on Board 2026 (Remoto sin país declarado)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     }
   ],
   "pregunta_3_comparacion_ine_chile_local": [
@@ -1092,8 +1048,7 @@
       "mediana_clp_ref_gob": 2182050,
       "mediana_clp_ine_esi_2025": 680000,
       "ratio_vs_ine": 3.21,
-      "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile",
-      "fuente_url": "https://www.getonbrd.com"
+      "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile"
     },
     {
       "segmento_gob_chile_local": "Semi-Senior Chile Local (N=65)",
@@ -1101,8 +1056,7 @@
       "mediana_clp_ref_gob": 2182050,
       "mediana_clp_ine_esi_2025": 680000,
       "ratio_vs_ine": 3.21,
-      "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile",
-      "fuente_url": "https://www.getonbrd.com"
+      "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile"
     },
     {
       "segmento_gob_chile_local": "Senior + Lead Chile Local (N=58)",
@@ -1110,8 +1064,7 @@
       "mediana_clp_ref_gob": 2739685,
       "mediana_clp_ine_esi_2025": 680000,
       "ratio_vs_ine": 4.03,
-      "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile",
-      "fuente_url": "https://www.getonbrd.com"
+      "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile"
     }
   ],
   "pregunta_4_dss_eeuu_temporal": [
@@ -1122,7 +1075,7 @@
       "cumple_n30": false,
       "mediana_usd": 9916.67,
       "p25_usd": 8291.67,
-      "p75_usd": 15708.33,
+      "p75_usd": 15708.34,
       "pct_senior": 25.0,
       "fuente": "Data Science Salaries, residentes en EE.UU."
     },
@@ -1166,7 +1119,7 @@
       "cumple_n30": true,
       "mediana_usd": 11673.42,
       "p25_usd": 8333.33,
-      "p75_usd": 16002.08,
+      "p75_usd": 16002.09,
       "pct_senior": 55.7,
       "fuente": "Data Science Salaries, residentes en EE.UU."
     }
@@ -1298,7 +1251,7 @@
       "p75_usd": 4151.56,
       "iqr_usd": 2803.81,
       "med_clp": 2553037,
-      "ic95_mediana_inf_usd": 2282.12,
+      "ic95_mediana_inf_usd": 2282.13,
       "ic95_mediana_sup_usd": 2696.8,
       "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
     },
@@ -1343,7 +1296,7 @@
       "p75_usd": 4264.89,
       "iqr_usd": 2179.81,
       "med_clp": 2971026,
-      "ic95_mediana_inf_usd": 2382.95,
+      "ic95_mediana_inf_usd": 2382.96,
       "ic95_mediana_sup_usd": 3700.75,
       "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
     },
@@ -1353,7 +1306,7 @@
       "n_total": 94,
       "n_sal": 36,
       "cumple_n30": true,
-      "med_usd": 6416.41,
+      "med_usd": 6416.42,
       "p25_usd": 4102.63,
       "p75_usd": 8018.5,
       "iqr_usd": 3915.87,
@@ -1505,8 +1458,8 @@
       "cumple_n30": false,
       "med_usd": 3000.0,
       "p25_usd": 1425.0,
-      "p75_usd": 4691.66,
-      "iqr_usd": 3266.66,
+      "p75_usd": 4691.67,
+      "iqr_usd": 3266.67,
       "med_clp": 2909400,
       "ic95_mediana_inf_usd": "",
       "ic95_mediana_sup_usd": "",
@@ -1520,8 +1473,8 @@
       "cumple_n30": false,
       "med_usd": 4200.0,
       "p25_usd": 2875.0,
-      "p75_usd": 5541.66,
-      "iqr_usd": 2666.66,
+      "p75_usd": 5541.67,
+      "iqr_usd": 2666.67,
       "med_clp": 4073160,
       "ic95_mediana_inf_usd": "",
       "ic95_mediana_sup_usd": "",
@@ -1549,9 +1502,9 @@
       "n_sal": 7,
       "cumple_n30": false,
       "med_usd": 887.17,
-      "p25_usd": 595.16,
+      "p25_usd": 595.17,
       "p75_usd": 1512.25,
-      "iqr_usd": 917.09,
+      "iqr_usd": 917.08,
       "med_clp": 860377,
       "ic95_mediana_inf_usd": "",
       "ic95_mediana_sup_usd": "",
@@ -1566,7 +1519,7 @@
       "so_pct_adopcion_latam_responde_bloque": 59.0,
       "so_pct_adopcion_chile_muestra_total": 53.38,
       "so_pct_adopcion_chile_responde_bloque": 54.2,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1575,7 +1528,7 @@
       "so_pct_adopcion_latam_responde_bloque": 48.05,
       "so_pct_adopcion_chile_muestra_total": 57.14,
       "so_pct_adopcion_chile_responde_bloque": 58.02,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1584,7 +1537,7 @@
       "so_pct_adopcion_latam_responde_bloque": 41.77,
       "so_pct_adopcion_chile_muestra_total": 40.6,
       "so_pct_adopcion_chile_responde_bloque": 41.22,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1593,7 +1546,7 @@
       "so_pct_adopcion_latam_responde_bloque": 70.48,
       "so_pct_adopcion_chile_muestra_total": 65.41,
       "so_pct_adopcion_chile_responde_bloque": 66.41,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1602,7 +1555,7 @@
       "so_pct_adopcion_latam_responde_bloque": 30.45,
       "so_pct_adopcion_chile_muestra_total": 23.31,
       "so_pct_adopcion_chile_responde_bloque": 23.66,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1611,7 +1564,7 @@
       "so_pct_adopcion_latam_responde_bloque": 56.66,
       "so_pct_adopcion_chile_muestra_total": 48.12,
       "so_pct_adopcion_chile_responde_bloque": 48.85,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1620,7 +1573,7 @@
       "so_pct_adopcion_latam_responde_bloque": 26.18,
       "so_pct_adopcion_chile_muestra_total": 24.06,
       "so_pct_adopcion_chile_responde_bloque": 24.43,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1629,7 +1582,7 @@
       "so_pct_adopcion_latam_responde_bloque": 13.72,
       "so_pct_adopcion_chile_muestra_total": 13.53,
       "so_pct_adopcion_chile_responde_bloque": 13.74,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1638,7 +1591,7 @@
       "so_pct_adopcion_latam_responde_bloque": 22.84,
       "so_pct_adopcion_chile_muestra_total": 15.79,
       "so_pct_adopcion_chile_responde_bloque": 16.03,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1647,7 +1600,7 @@
       "so_pct_adopcion_latam_responde_bloque": 9.48,
       "so_pct_adopcion_chile_muestra_total": 6.77,
       "so_pct_adopcion_chile_responde_bloque": 6.87,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1656,7 +1609,7 @@
       "so_pct_adopcion_latam_responde_bloque": 28.51,
       "so_pct_adopcion_chile_muestra_total": 31.58,
       "so_pct_adopcion_chile_responde_bloque": 32.06,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1665,7 +1618,7 @@
       "so_pct_adopcion_latam_responde_bloque": 7.48,
       "so_pct_adopcion_chile_muestra_total": 7.52,
       "so_pct_adopcion_chile_responde_bloque": 7.63,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1674,7 +1627,7 @@
       "so_pct_adopcion_latam_responde_bloque": 3.67,
       "so_pct_adopcion_chile_muestra_total": 3.76,
       "so_pct_adopcion_chile_responde_bloque": 3.82,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1683,7 +1636,7 @@
       "so_pct_adopcion_latam_responde_bloque": 11.65,
       "so_pct_adopcion_chile_muestra_total": 6.77,
       "so_pct_adopcion_chile_responde_bloque": 6.87,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1692,7 +1645,7 @@
       "so_pct_adopcion_latam_responde_bloque": 5.54,
       "so_pct_adopcion_chile_muestra_total": 8.27,
       "so_pct_adopcion_chile_responde_bloque": 8.4,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -1701,7 +1654,7 @@
       "so_pct_adopcion_latam_responde_bloque": 15.76,
       "so_pct_adopcion_chile_muestra_total": 14.29,
       "so_pct_adopcion_chile_responde_bloque": 14.5,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1710,7 +1663,7 @@
       "so_pct_adopcion_latam_responde_bloque": 59.68,
       "so_pct_adopcion_chile_muestra_total": 46.62,
       "so_pct_adopcion_chile_responde_bloque": 62.63,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1719,7 +1672,7 @@
       "so_pct_adopcion_latam_responde_bloque": 29.88,
       "so_pct_adopcion_chile_muestra_total": 21.05,
       "so_pct_adopcion_chile_responde_bloque": 28.28,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1728,7 +1681,7 @@
       "so_pct_adopcion_latam_responde_bloque": 29.29,
       "so_pct_adopcion_chile_muestra_total": 15.04,
       "so_pct_adopcion_chile_responde_bloque": 20.2,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1737,7 +1690,7 @@
       "so_pct_adopcion_latam_responde_bloque": 3.08,
       "so_pct_adopcion_chile_muestra_total": 2.26,
       "so_pct_adopcion_chile_responde_bloque": 3.03,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1746,7 +1699,7 @@
       "so_pct_adopcion_latam_responde_bloque": 19.71,
       "so_pct_adopcion_chile_muestra_total": 10.53,
       "so_pct_adopcion_chile_responde_bloque": 14.14,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1755,7 +1708,7 @@
       "so_pct_adopcion_latam_responde_bloque": 5.39,
       "so_pct_adopcion_chile_muestra_total": 3.01,
       "so_pct_adopcion_chile_responde_bloque": 4.04,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1764,7 +1717,7 @@
       "so_pct_adopcion_latam_responde_bloque": 16.46,
       "so_pct_adopcion_chile_muestra_total": 17.29,
       "so_pct_adopcion_chile_responde_bloque": 23.23,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1773,7 +1726,7 @@
       "so_pct_adopcion_latam_responde_bloque": 17.1,
       "so_pct_adopcion_chile_muestra_total": 12.78,
       "so_pct_adopcion_chile_responde_bloque": 17.17,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -1782,7 +1735,7 @@
       "so_pct_adopcion_latam_responde_bloque": 14.75,
       "so_pct_adopcion_chile_muestra_total": 18.05,
       "so_pct_adopcion_chile_responde_bloque": 24.24,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1791,7 +1744,7 @@
       "so_pct_adopcion_latam_responde_bloque": 56.55,
       "so_pct_adopcion_chile_muestra_total": 50.38,
       "so_pct_adopcion_chile_responde_bloque": 57.26,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1800,7 +1753,7 @@
       "so_pct_adopcion_latam_responde_bloque": 29.13,
       "so_pct_adopcion_chile_muestra_total": 24.06,
       "so_pct_adopcion_chile_responde_bloque": 27.35,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1809,7 +1762,7 @@
       "so_pct_adopcion_latam_responde_bloque": 30.64,
       "so_pct_adopcion_chile_muestra_total": 22.56,
       "so_pct_adopcion_chile_responde_bloque": 25.64,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1818,7 +1771,7 @@
       "so_pct_adopcion_latam_responde_bloque": 14.47,
       "so_pct_adopcion_chile_muestra_total": 6.77,
       "so_pct_adopcion_chile_responde_bloque": 7.69,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1827,7 +1780,7 @@
       "so_pct_adopcion_latam_responde_bloque": 49.54,
       "so_pct_adopcion_chile_muestra_total": 42.11,
       "so_pct_adopcion_chile_responde_bloque": 47.86,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1836,7 +1789,7 @@
       "so_pct_adopcion_latam_responde_bloque": 23.33,
       "so_pct_adopcion_chile_muestra_total": 16.54,
       "so_pct_adopcion_chile_responde_bloque": 18.8,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1845,7 +1798,7 @@
       "so_pct_adopcion_latam_responde_bloque": 5.98,
       "so_pct_adopcion_chile_muestra_total": 6.77,
       "so_pct_adopcion_chile_responde_bloque": 7.69,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1854,7 +1807,7 @@
       "so_pct_adopcion_latam_responde_bloque": 11.44,
       "so_pct_adopcion_chile_muestra_total": 12.03,
       "so_pct_adopcion_chile_responde_bloque": 13.68,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1863,7 +1816,7 @@
       "so_pct_adopcion_latam_responde_bloque": 11.81,
       "so_pct_adopcion_chile_muestra_total": 8.27,
       "so_pct_adopcion_chile_responde_bloque": 9.4,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1872,7 +1825,7 @@
       "so_pct_adopcion_latam_responde_bloque": 2.58,
       "so_pct_adopcion_chile_muestra_total": 2.26,
       "so_pct_adopcion_chile_responde_bloque": 2.56,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1881,7 +1834,7 @@
       "so_pct_adopcion_latam_responde_bloque": 34.18,
       "so_pct_adopcion_chile_muestra_total": 30.83,
       "so_pct_adopcion_chile_responde_bloque": 35.04,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -1890,7 +1843,7 @@
       "so_pct_adopcion_latam_responde_bloque": 20.38,
       "so_pct_adopcion_chile_muestra_total": 16.54,
       "so_pct_adopcion_chile_responde_bloque": 18.8,
-      "fuente_url": "https://survey.stackoverflow.co/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     }
   ],
   "resumen_ic_diferencias": [
@@ -1903,7 +1856,7 @@
       "n_grupo_a": 46,
       "n_grupo_b": 124,
       "etiqueta": "no concluyente",
-      "fuente_url": "https://survey.stackoverflow.co/",
+      "fuente_url": "https://survey.stackoverflow.co/2024/",
       "metodo": "Bootstrap independiente por grupo"
     },
     {
@@ -1915,7 +1868,7 @@
       "n_grupo_a": 46,
       "n_grupo_b": 164,
       "etiqueta": "no concluyente",
-      "fuente_url": "https://survey.stackoverflow.co/",
+      "fuente_url": "https://survey.stackoverflow.co/2024/",
       "metodo": "Bootstrap independiente por grupo"
     },
     {
@@ -1927,7 +1880,7 @@
       "n_grupo_a": 46,
       "n_grupo_b": 83,
       "etiqueta": "no concluyente",
-      "fuente_url": "https://survey.stackoverflow.co/",
+      "fuente_url": "https://survey.stackoverflow.co/2024/",
       "metodo": "Bootstrap independiente por grupo"
     },
     {
@@ -1996,14 +1949,13 @@
       "seniority_nivel": "Junior + Trainee",
       "estrato": "Chile Local",
       "n": 14,
-      "mediana_usd": NaN,
-      "p25_usd": NaN,
-      "p75_usd": NaN,
+      "mediana_usd": null,
+      "p25_usd": null,
+      "p75_usd": null,
       "dimension": "alcance_geo",
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
@@ -2015,8 +1967,7 @@
       "dimension": "alcance_geo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Semi-Senior",
@@ -2028,8 +1979,7 @@
       "dimension": "alcance_geo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -2041,8 +1991,7 @@
       "dimension": "alcance_geo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -2054,8 +2003,7 @@
       "dimension": "alcance_geo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
@@ -2067,8 +2015,7 @@
       "dimension": "modalidad_grupo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
@@ -2080,21 +2027,19 @@
       "dimension": "modalidad_grupo",
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
       "estrato": "Remoto Local",
       "n": 14,
-      "mediana_usd": NaN,
-      "p25_usd": NaN,
-      "p75_usd": NaN,
+      "mediana_usd": null,
+      "p25_usd": null,
+      "p75_usd": null,
       "dimension": "modalidad_grupo",
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
@@ -2106,8 +2051,7 @@
       "dimension": "modalidad_grupo",
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -2119,21 +2063,19 @@
       "dimension": "modalidad_grupo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
       "estrato": "Presencial",
       "n": 13,
-      "mediana_usd": NaN,
-      "p25_usd": NaN,
-      "p75_usd": NaN,
+      "mediana_usd": null,
+      "p25_usd": null,
+      "p75_usd": null,
       "dimension": "modalidad_grupo",
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -2145,8 +2087,7 @@
       "dimension": "modalidad_grupo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     },
     {
       "seniority_nivel": "Senior + Lead",
@@ -2158,8 +2099,7 @@
       "dimension": "modalidad_grupo",
       "cumple_n30": true,
       "rotulo_metodologico": "Inferencia válida (N ≥ 30)",
-      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total."
     }
   ],
   "q15_tecnologias_seniority": [
@@ -2170,8 +2110,7 @@
       "mediana_total_usd": 2825.0,
       "pct_senior_lead": 71.1,
       "n_senior_lead": 27,
-      "mediana_senior_lead_usd": 3750.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3750.0
     },
     {
       "estado_senior_lead": "exploratorio (N < 30)",
@@ -2180,8 +2119,7 @@
       "mediana_total_usd": 2925.0,
       "pct_senior_lead": 69.4,
       "n_senior_lead": 25,
-      "mediana_senior_lead_usd": 3750.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3750.0
     },
     {
       "estado_senior_lead": "válido (N ≥ 30)",
@@ -2190,8 +2128,7 @@
       "mediana_total_usd": 2775.0,
       "pct_senior_lead": 62.5,
       "n_senior_lead": 35,
-      "mediana_senior_lead_usd": 3600.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3600.0
     },
     {
       "estado_senior_lead": "exploratorio (N < 30)",
@@ -2200,8 +2137,7 @@
       "mediana_total_usd": 2375.0,
       "pct_senior_lead": 60.4,
       "n_senior_lead": 29,
-      "mediana_senior_lead_usd": 3750.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3750.0
     },
     {
       "estado_senior_lead": "válido (N ≥ 30)",
@@ -2210,8 +2146,7 @@
       "mediana_total_usd": 2850.0,
       "pct_senior_lead": 60.0,
       "n_senior_lead": 42,
-      "mediana_senior_lead_usd": 3750.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3750.0
     },
     {
       "estado_senior_lead": "exploratorio (N < 30)",
@@ -2220,8 +2155,7 @@
       "mediana_total_usd": 2750.0,
       "pct_senior_lead": 58.1,
       "n_senior_lead": 25,
-      "mediana_senior_lead_usd": 3600.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3600.0
     },
     {
       "estado_senior_lead": "válido (N ≥ 30)",
@@ -2230,8 +2164,7 @@
       "mediana_total_usd": 2600.0,
       "pct_senior_lead": 54.8,
       "n_senior_lead": 40,
-      "mediana_senior_lead_usd": 3775.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3775.0
     },
     {
       "estado_senior_lead": "exploratorio (N < 30)",
@@ -2240,8 +2173,7 @@
       "mediana_total_usd": 2250.0,
       "pct_senior_lead": 40.6,
       "n_senior_lead": 28,
-      "mediana_senior_lead_usd": 3075.0,
-      "fuente_url": "https://www.getonbrd.com"
+      "mediana_senior_lead_usd": 3075.0
     }
   ]
 }

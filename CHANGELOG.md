@@ -4,6 +4,21 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.17.0] - 2026-12-01 — Sexta auditoría independiente
+
+### Corregido
+- **Fuentes con enlace en cada bloque:** el sitio daba cifras de Stack Overflow, INE y Data Science Salaries sin enlazar su fuente, varias tablas públicas no tenían columna `fuente_url` (o ponían Get on Board en filas con datos de otra fuente) y el cuaderno citaba datos sin su enlace. Ahora hay un registro único de fuentes: cada bloque del sitio y cada celda de texto del cuaderno llevan un renglón de fuentes generado a partir de lo que nombran, y cada fila de cada tabla pública y de cada hoja del Excel trae en `fuente_url` los enlaces de todas las fuentes de sus datos. El pipeline se detiene si una tabla no permite saber de qué fuente vienen sus datos.
+- **Data Science Salaries:** la página ai-jobs.net/salaries/ ya no lleva al dataset; el enlace pasa a ser el repositorio oficial de su editor (https://github.com/foorilla/ai-jobs-net-salaries, CC0).
+- **Presentación y figuras:** en la diapositiva 8 el pie de fuentes quedaba bajo el gráfico. Ahora el pie se mide antes de pegar el gráfico, y el control de solapes trata cada gráfico pegado como obstáculo, detiene el pipeline si un texto se sale del borde (el subtítulo de la imagen para redes se cortaba) o si una figura nombra una fuente sin su enlace. En el gráfico 02, la línea guía de Azure pasaba bajo la etiqueta de Google Cloud: las etiquetas ya no pueden quedar más cerca de otra burbuja ni sus líneas cruzar otra burbuja u otra etiqueta, y el pie declara las burbujas superpuestas.
+- **Sitio:** la tarjeta «+60,7%» tenía un enlace dentro de otro y se partía; la respuesta a P3 ahora compara con el INE; el explorador decía «7 Validaciones» (son 6) y atribuía los tipos de validación al Curso 4 (son del Curso 5, Módulo 4); el código ya no usa «tlc» en ningún nombre; se enlaza también la pestaña 2 de Tableau.
+- **Cifras:** un solo redondeo (mitad hacia arriba) en todo el pipeline, para que la misma mediana no aparezca como 3.063,54 en unas tablas y 3.063,55 en otras; las brechas contra el INE llevan siempre 1 decimal; los JSON públicos son JSON estricto (sin `NaN`); los números de 4 o más cifras llevan punto de miles también en las tablas del cuaderno.
+- **Tamaño de empresa (P4):** el gráfico 06 marca los 3 grupos de la respuesta escrita (pequeñas, medianas y grandes) sobre los 9 tramos, y el Excel de Tableau trae la hoja P4_Tamano_Empresa_SO.
+- **Documentos:** el documento 05 nombra las pestañas de Tableau como están publicadas y describe el Visual 06 como es; los documentos 04, 05 y 06 y el README ya no dicen que Argentina, México y Colombia no difieren entre sí (solo se calcularon sus diferencias con Chile); el documento 02 ya no revela a qué hora se publicaron ofertas; cada fase lleva los mismos cursos en el sitio, el SOW, los encabezados y la bitácora, y la bitácora quedó en orden de fechas. La descripción de la matriz en Kaggle dice que la mediana, p25 y p75 se publican para los 19 países y el IC 95% solo para los que cumplen N ≥ 30.
+- **Cuaderno en Kaggle:** los montos escritos con signo de dólar se mostraban como fórmula matemática; ahora se escriben con la moneda en palabras (por ejemplo «680.000 CLP / 701 USD»).
+- **Validador externo:** reglas nuevas R81 a R95 para que nada de esto se repita.
+
+---
+
 ## [1.16.0] - 2026-12-01 — Cuarta y quinta auditoría independiente
 
 ### Corregido

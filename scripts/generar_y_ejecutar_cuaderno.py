@@ -8,6 +8,10 @@ import subprocess
 import nbformat
 from nbformat.v4 import new_notebook, new_markdown_cell, new_code_cell
 from nbclient import NotebookClient
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from politica_publicacion import FUENTES, fuentes_en_texto  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PLANTILLA_PATH = BASE_DIR / "scripts" / "plantillas" / "cuaderno_plantillas.json"
@@ -18,7 +22,13 @@ DESCARGAS_PATH = BASE_DIR / "descargas" / "kaggle_notebook_portafolio.ipynb"
 RX_MARCA = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)\s*\}\}")
 
 
-def render_texto(texto: str, cifras: dict) -> str:
+def miles(v) -> str:
+    """Entero con punto de miles (formato del portafolio)."""
+    return f"{int(v):,}".replace(",", ".")
+
+
+def render_texto(texto: str, cifras: dict, prosa: bool = False) -> str:
+    """prosa=True (celdas de texto): los enteros crudos (.val) de 4 o más cifras llevan punto de miles (regla R86)."""
     def _rep(m):
         clave_completa = m.group(1).strip()
         partes = clave_completa.split(".")
@@ -37,7 +47,10 @@ def render_texto(texto: str, cifras: dict) -> str:
         campo = partes[1]
         if isinstance(obj, dict):
             if campo in obj:
-                return str(obj[campo])
+                v = obj[campo]
+                if prosa and campo == "val" and isinstance(v, (int, float)) and float(v).is_integer() and abs(v) >= 1000:
+                    return miles(v)
+                return str(v)
             raise ValueError(f"Clave {c} no tiene el campo '{campo}' (disponibles: {list(obj.keys())})")
         val_attr = getattr(obj, campo, None)
         if val_attr is not None:
@@ -48,6 +61,32 @@ def render_texto(texto: str, cifras: dict) -> str:
     if "{{" in res or "}}" in res:
         raise ValueError(f"Quedó marcador sin reemplazar en texto: {res[:120]}...")
     return res
+
+
+DETALLE = {"gob": ", API pública (solo agregados)", "dss": " (CC0 1.0)"}
+
+
+def escapar_montos(md: str) -> str:
+    """Regla R95 (ronda 21): en Kaggle el «$» abre una fórmula matemática, y «$680.000 CLP / $701» se mostraba como
+    fórmula. Kaggle ignora el escape «\\$», el «<span>$</span>» y la entidad «&#36;» (los convierte antes de buscar
+    fórmulas), así que en las celdas de texto del cuaderno los montos se escriben con la moneda en palabras:
+    «680.000 CLP», «701 USD» (los montos sin moneda escrita son todos en USD). Las fórmulas («$N \\ge 30$») no se tocan."""
+    def _monto(m):
+        moneda = m.group(3) or "USD"
+        return f"{m.group(1)} {moneda}"
+    return re.sub(r"\$(\d{1,3}(?:\.\d{3})*(?:,\d+)?)(\s*(USD|CLP)\b)?", _monto, md)
+
+
+def con_fuentes(md: str) -> str:
+    """Regla R81 en el cuaderno: toda celda de texto que nombre una fuente lleva su enlace. Si a alguna fuente nombrada
+    le falta el enlace, se agrega al final una línea «Fuentes:» con todas las que nombra la celda (registro único)."""
+    sin_urls = re.sub(r"\(https?://[^)]*\)|https?://\S+", " ", md)
+    claves = fuentes_en_texto(sin_urls)
+    faltan = [c for c, _, u, _, _ in FUENTES if c in claves and u.rstrip("/") not in md]
+    if not faltan:
+        return md
+    partes = [f"[{n}]({u}){DETALLE.get(c, '')}" for c, n, u, _, _ in FUENTES if c in claves]
+    return md.rstrip() + "\n\n*Fuentes: " + " • ".join(partes) + ".*"
 
 
 def build_notebook() -> nbformat.NotebookNode:
@@ -65,11 +104,10 @@ def build_notebook() -> nbformat.NotebookNode:
     for item in cell_templates:
         cell_type = item.get("cell_type", "markdown")
         raw_src = item.get("source", "")
-        src = render_texto(raw_src, cifras)
         if cell_type == "code":
-            cells.append(new_code_cell(src))
+            cells.append(new_code_cell(render_texto(raw_src, cifras)))
         else:
-            cells.append(new_markdown_cell(src))
+            cells.append(new_markdown_cell(escapar_montos(con_fuentes(render_texto(raw_src, cifras, prosa=True)))))
     nb.cells = cells
     return nb
 

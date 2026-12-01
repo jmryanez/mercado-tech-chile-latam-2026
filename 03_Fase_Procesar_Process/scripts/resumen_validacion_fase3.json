@@ -55,25 +55,25 @@
     "StackOverflow_LatAm_2024_20261111_v01_clean.csv": {
       "rows": 3074,
       "cols": 22,
-      "bytes": 609017
+      "bytes": 762047
     },
     "StackOverflow_Tecnologias_2024_20261111_v01_clean.csv": {
       "rows": 31759,
       "cols": 6,
-      "bytes": 1532423
+      "bytes": 2739276
     },
     "DataScienceSalaries_2020_2024_20261111_v01_clean.csv": {
       "rows": 6599,
       "cols": 14,
-      "bytes": 977184
+      "bytes": 1478719
     },
     "INE_ESI_2025_ReferenciaNacional_20261111_v01_clean.csv": {
       "rows": 2,
       "cols": 9,
-      "bytes": 625
+      "bytes": 738
     }
   },
-  "total_clean_bytes": 3393199,
+  "total_clean_bytes": 5254730,
   "validaciones": [
     {
       "tipo": "1. Tipo de datos",

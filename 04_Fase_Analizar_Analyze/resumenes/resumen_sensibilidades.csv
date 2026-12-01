@@ -1,38 +1,38 @@
 tipo_tecnologia,tecnologia,so_pct_adopcion_latam_muestra_total,so_pct_adopcion_latam_responde_bloque,so_pct_adopcion_chile_muestra_total,so_pct_adopcion_chile_responde_bloque,fuente_url
-Lenguaje,SQL,57.48,59.0,53.38,54.2,https://survey.stackoverflow.co/
-Lenguaje,Python,46.81,48.05,57.14,58.02,https://survey.stackoverflow.co/
-Lenguaje,TypeScript,40.7,41.77,40.6,41.22,https://survey.stackoverflow.co/
-Lenguaje,JavaScript,68.67,70.48,65.41,66.41,https://survey.stackoverflow.co/
-Lenguaje,Java,29.67,30.45,23.31,23.66,https://survey.stackoverflow.co/
-Lenguaje,HTML/CSS,55.2,56.66,48.12,48.85,https://survey.stackoverflow.co/
-Lenguaje,C#,25.5,26.18,24.06,24.43,https://survey.stackoverflow.co/
-Lenguaje,Go,13.37,13.72,13.53,13.74,https://survey.stackoverflow.co/
-Lenguaje,PHP,22.25,22.84,15.79,16.03,https://survey.stackoverflow.co/
-Lenguaje,Kotlin,9.24,9.48,6.77,6.87,https://survey.stackoverflow.co/
-Lenguaje,Bash/Shell,27.78,28.51,31.58,32.06,https://survey.stackoverflow.co/
-Lenguaje,Ruby,7.29,7.48,7.52,7.63,https://survey.stackoverflow.co/
-Lenguaje,Swift,3.58,3.67,3.76,3.82,https://survey.stackoverflow.co/
-Lenguaje,PowerShell,11.35,11.65,6.77,6.87,https://survey.stackoverflow.co/
-Lenguaje,R,5.4,5.54,8.27,8.4,https://survey.stackoverflow.co/
-Lenguaje,C++,15.35,15.76,14.29,14.5,https://survey.stackoverflow.co/
-Cloud,AWS,45.41,59.68,46.62,62.63,https://survey.stackoverflow.co/
-Cloud,Google Cloud,22.74,29.88,21.05,28.28,https://survey.stackoverflow.co/
-Cloud,Microsoft Azure,22.28,29.29,15.04,20.2,https://survey.stackoverflow.co/
-Cloud,Databricks,2.34,3.08,2.26,3.03,https://survey.stackoverflow.co/
-Cloud,Firebase,15.0,19.71,10.53,14.14,https://survey.stackoverflow.co/
-Cloud,Oracle Cloud (OCI),4.1,5.39,3.01,4.04,https://survey.stackoverflow.co/
-Cloud,Cloudflare,12.52,16.46,17.29,23.23,https://survey.stackoverflow.co/
-Cloud,Vercel,13.01,17.1,12.78,17.17,https://survey.stackoverflow.co/
-Cloud,DigitalOcean,11.22,14.75,18.05,24.24,https://survey.stackoverflow.co/
-Base de datos,PostgreSQL,49.84,56.55,50.38,57.26,https://survey.stackoverflow.co/
-Base de datos,MongoDB,25.67,29.13,24.06,27.35,https://survey.stackoverflow.co/
-Base de datos,Microsoft SQL Server,27.0,30.64,22.56,25.64,https://survey.stackoverflow.co/
-Base de datos,Oracle,12.75,14.47,6.77,7.69,https://survey.stackoverflow.co/
-Base de datos,MySQL,43.66,49.54,42.11,47.86,https://survey.stackoverflow.co/
-Base de datos,Redis,20.56,23.33,16.54,18.8,https://survey.stackoverflow.co/
-Base de datos,BigQuery,5.27,5.98,6.77,7.69,https://survey.stackoverflow.co/
-Base de datos,DynamoDB,10.08,11.44,12.03,13.68,https://survey.stackoverflow.co/
-Base de datos,Elasticsearch,10.41,11.81,8.27,9.4,https://survey.stackoverflow.co/
-Base de datos,Snowflake,2.28,2.58,2.26,2.56,https://survey.stackoverflow.co/
-Base de datos,SQLite,30.12,34.18,30.83,35.04,https://survey.stackoverflow.co/
-Base de datos,MariaDB,17.96,20.38,16.54,18.8,https://survey.stackoverflow.co/
+Lenguaje,SQL,57.48,59.0,53.38,54.2,https://survey.stackoverflow.co/2024/
+Lenguaje,Python,46.81,48.05,57.14,58.02,https://survey.stackoverflow.co/2024/
+Lenguaje,TypeScript,40.7,41.77,40.6,41.22,https://survey.stackoverflow.co/2024/
+Lenguaje,JavaScript,68.67,70.48,65.41,66.41,https://survey.stackoverflow.co/2024/
+Lenguaje,Java,29.67,30.45,23.31,23.66,https://survey.stackoverflow.co/2024/
+Lenguaje,HTML/CSS,55.2,56.66,48.12,48.85,https://survey.stackoverflow.co/2024/
+Lenguaje,C#,25.5,26.18,24.06,24.43,https://survey.stackoverflow.co/2024/
+Lenguaje,Go,13.37,13.72,13.53,13.74,https://survey.stackoverflow.co/2024/
+Lenguaje,PHP,22.25,22.84,15.79,16.03,https://survey.stackoverflow.co/2024/
+Lenguaje,Kotlin,9.24,9.48,6.77,6.87,https://survey.stackoverflow.co/2024/
+Lenguaje,Bash/Shell,27.78,28.51,31.58,32.06,https://survey.stackoverflow.co/2024/
+Lenguaje,Ruby,7.29,7.48,7.52,7.63,https://survey.stackoverflow.co/2024/
+Lenguaje,Swift,3.58,3.67,3.76,3.82,https://survey.stackoverflow.co/2024/
+Lenguaje,PowerShell,11.35,11.65,6.77,6.87,https://survey.stackoverflow.co/2024/
+Lenguaje,R,5.4,5.54,8.27,8.4,https://survey.stackoverflow.co/2024/
+Lenguaje,C++,15.35,15.76,14.29,14.5,https://survey.stackoverflow.co/2024/
+Cloud,AWS,45.41,59.68,46.62,62.63,https://survey.stackoverflow.co/2024/
+Cloud,Google Cloud,22.74,29.88,21.05,28.28,https://survey.stackoverflow.co/2024/
+Cloud,Microsoft Azure,22.28,29.29,15.04,20.2,https://survey.stackoverflow.co/2024/
+Cloud,Databricks,2.34,3.08,2.26,3.03,https://survey.stackoverflow.co/2024/
+Cloud,Firebase,15.0,19.71,10.53,14.14,https://survey.stackoverflow.co/2024/
+Cloud,Oracle Cloud (OCI),4.1,5.39,3.01,4.04,https://survey.stackoverflow.co/2024/
+Cloud,Cloudflare,12.52,16.46,17.29,23.23,https://survey.stackoverflow.co/2024/
+Cloud,Vercel,13.01,17.1,12.78,17.17,https://survey.stackoverflow.co/2024/
+Cloud,DigitalOcean,11.22,14.75,18.05,24.24,https://survey.stackoverflow.co/2024/
+Base de datos,PostgreSQL,49.84,56.55,50.38,57.26,https://survey.stackoverflow.co/2024/
+Base de datos,MongoDB,25.67,29.13,24.06,27.35,https://survey.stackoverflow.co/2024/
+Base de datos,Microsoft SQL Server,27.0,30.64,22.56,25.64,https://survey.stackoverflow.co/2024/
+Base de datos,Oracle,12.75,14.47,6.77,7.69,https://survey.stackoverflow.co/2024/
+Base de datos,MySQL,43.66,49.54,42.11,47.86,https://survey.stackoverflow.co/2024/
+Base de datos,Redis,20.56,23.33,16.54,18.8,https://survey.stackoverflow.co/2024/
+Base de datos,BigQuery,5.27,5.98,6.77,7.69,https://survey.stackoverflow.co/2024/
+Base de datos,DynamoDB,10.08,11.44,12.03,13.68,https://survey.stackoverflow.co/2024/
+Base de datos,Elasticsearch,10.41,11.81,8.27,9.4,https://survey.stackoverflow.co/2024/
+Base de datos,Snowflake,2.28,2.58,2.26,2.56,https://survey.stackoverflow.co/2024/
+Base de datos,SQLite,30.12,34.18,30.83,35.04,https://survey.stackoverflow.co/2024/
+Base de datos,MariaDB,17.96,20.38,16.54,18.8,https://survey.stackoverflow.co/2024/

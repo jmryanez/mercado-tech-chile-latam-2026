@@ -15,13 +15,15 @@ Reglas:
 2. Grupos con N < 15: solo se publica el N, sin ninguna otra cifra. Ningún grupo de 1 a 4 ofertas.
 3. Sin mínimos ni máximos de Get on Board.
 4. Las tablas de bandas no llevan promedios de grupos.
-5. Cada tabla pública lleva la columna `fuente_url` con la URL de la fuente de cada fila
-   (Get on Board: https://www.getonbrd.com).
+5. Cada tabla pública lleva la columna `fuente_url` con el enlace de todas las fuentes de cada fila
+   (registro único FUENTES; se escribe solo con escribir_csv_publico / sellar_fuentes).
 6. Tablas detalladas y cifras internas residen únicamente en 04_Fase_Analizar_Analyze/resumenes_internos/.
 """
 from __future__ import annotations
 
 import re
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -33,10 +35,72 @@ CHILE_LOCAL = "Chile Local"
 N_MIN_ESTADISTICOS = 15
 PREFIJOS_ESTADISTICOS = ("media", "mediana", "p25", "p75", "min", "max", "amplitud", "ic95")
 
-URL_GOB = "https://www.getonbrd.com"
-URL_SO = "https://survey.stackoverflow.co/"
-URL_DSS = "https://ai-jobs.net/salaries/"
-URL_INE = "https://www.ine.gob.cl/"
+# Registro único de fuentes (ronda 21): nombre y enlace de cada fuente. Todas las piezas (tablas, gráficos, diapositivas,
+# sitio, cuaderno y documentos) toman de aquí el enlace, y cada bloque que use datos de una fuente lleva su enlace.
+# Data Science Salaries: la página ai-jobs.net/salaries/ dejó de existir (redirige a la portada de foorilla.com); el
+# editor del dataset (foorilla) publica la misma serie CC0 en su repositorio oficial de GitHub.
+FUENTES = [
+    # clave, nombre visible, enlace, patrón en el texto, fichas en nombres de columnas o archivos
+    ("gob", "Get on Board", "https://www.getonbrd.com", r"get on board|\bgob\b|getonbrd", ("gob", "getonboard")),
+    ("so", "Stack Overflow Developer Survey 2024", "https://survey.stackoverflow.co/2024/", r"stack overflow|\bso\b", ("so", "stackoverflow")),
+    ("dss", "Data Science Salaries 2020–2024", "https://github.com/foorilla/ai-jobs-net-salaries", r"data science salaries|\bdss\b", ("dss", "datasciencesalaries")),
+    ("ine", "INE, ESI 2025", "https://www.ine.gob.cl/", r"\bine\b|\besi\b", ("ine",)),
+    ("bcch", "Banco Central de Chile, Dólar Observado", "https://www.bcentral.cl/", r"bcch|d[óo]lar observado|banco central", ("bcch", "clp")),
+]
+URL_FUENTE = {c: u for c, _, u, _, _ in FUENTES}
+NOMBRE_FUENTE = {c: n for c, n, _, _, _ in FUENTES}
+URL_GOB = URL_FUENTE["gob"]
+URL_SO = URL_FUENTE["so"]
+URL_DSS = URL_FUENTE["dss"]
+URL_INE = URL_FUENTE["ine"]
+URL_BCCH = URL_FUENTE["bcch"]
+SEP_URLS = " ; "
+
+
+def fuentes_en_texto(texto: str) -> list:
+    """Claves de las fuentes que nombra un texto, en el orden del registro."""
+    t = str(texto).lower()
+    return [c for c, _, _, rx, _ in FUENTES if re.search(rx, t)]
+
+
+def _fuentes_en_nombre(nombre: str) -> set:
+    fichas = set(re.split(r"[^a-z0-9]+", str(nombre).lower()))
+    return {c for c, _, _, _, fs in FUENTES if fichas & set(fs)}
+
+
+def sellar_fuentes(df: pd.DataFrame, nombre: str, fuentes_archivo=None) -> pd.DataFrame:
+    """Regla inmutable (ronda 21): la columna fuente_url de cada fila trae el enlace de TODAS las fuentes de las que
+    vienen sus datos, detectadas en la propia fila: columnas con valor cuyo nombre lleva la ficha de la fuente (so_, gob_,
+    ine_, dss_, clp → Banco Central) y textos de la fila que nombran la fuente. Si la fila no revela ninguna, se usa la
+    fuente que nombra el archivo; si tampoco, el pipeline se detiene (nunca una fuente por defecto)."""
+    out = df.drop(columns=["fuente_url"], errors="ignore").copy()
+    de_archivo = set(fuentes_archivo) if fuentes_archivo else (_fuentes_en_nombre(Path(nombre).stem) if nombre else set())
+    col_fuentes = {c: _fuentes_en_nombre(c) for c in out.columns}
+    txt_cols = [c for c in out.columns if out[c].dtype == object or pd.api.types.is_string_dtype(out[c])]
+    urls = []
+    for idx, r in out.iterrows():
+        claves = set()
+        for c, fs in col_fuentes.items():
+            if fs and not pd.isna(r[c]):
+                claves |= fs
+        texto = " ".join("" if pd.isna(r[c]) else str(r[c]) for c in txt_cols)
+        claves |= set(fuentes_en_texto(re.sub(r"https?://\S+|\b[\w.-]+\.(?:cl|com|co|net)\b", " ", texto)))
+        # el Banco Central solo aporta el tipo de cambio: nunca es la fuente de los datos de la fila
+        if not (claves - {"bcch"}):
+            claves |= set(de_archivo)
+        if not (claves - {"bcch"}):
+            raise ValueError(f"{nombre}: la fila {idx} no permite saber de qué fuente vienen sus datos")
+        urls.append(SEP_URLS.join(u for c, _, u, _, _ in FUENTES if c in claves))
+    out["fuente_url"] = urls
+    return out
+
+
+def escribir_csv_publico(df: pd.DataFrame, ruta, fuentes=None) -> pd.DataFrame:
+    """Única forma de escribir una tabla pública: sella fuente_url y escribe el CSV. `fuentes` declara la fuente de las
+    filas que no la revelan por sí mismas (p. ej. {"gob"} en una tabla de agregados de Get on Board)."""
+    sellado = sellar_fuentes(df, Path(ruta).name, fuentes)
+    sellado.to_csv(ruta, index=False, encoding="utf-8")
+    return sellado
 
 R49_MINMAX = re.compile(r"(^|_)(min|max|minimo|maximo)(_|$)", re.I)
 R49_STATS = re.compile(r"^(mediana|median|p25|p75|amplitud|ic95|media|mean)", re.I)
@@ -89,16 +153,8 @@ def suprimir_n_menor(df: pd.DataFrame, col_n: str = "n") -> pd.DataFrame:
 
 
 def detectar_url_fuente(texto: str) -> str:
-    t = str(texto).lower()
-    if "get on board" in t or "gob" in t or "getonbrd" in t:
-        return URL_GOB
-    if "stack overflow" in t or "so latam" in t or "so chile" in t:
-        return URL_SO
-    if "data science" in t or "dss" in t or "ai-jobs" in t:
-        return URL_DSS
-    if "ine" in t or "esi" in t:
-        return URL_INE
-    return URL_GOB
+    """Enlaces de las fuentes que nombra un texto (registro único); vacío si no nombra ninguna."""
+    return SEP_URLS.join(URL_FUENTE[c] for c in fuentes_en_texto(texto))
 
 
 def hacer_publicable(df: pd.DataFrame, es_mixta: bool = False, alcance: str | None = None) -> pd.DataFrame:
@@ -210,16 +266,29 @@ def hacer_publicable(df: pd.DataFrame, es_mixta: bool = False, alcance: str | No
             if chicos.any():
                 out[c] = out[c].where(~chicos)
 
-    # 4. Agregar fuente_url
-    if "fuente_url" not in out.columns:
-        if not es_mixta:
-            out["fuente_url"] = URL_GOB
-        else:
-            txt_cols = [c for c in cols if out[c].dtype == object or pd.api.types.is_string_dtype(out[c])]
-            urls = []
-            for _, r in out.iterrows():
-                row_txt = " ".join(str(r[c]) for c in txt_cols)
-                urls.append(detectar_url_fuente(row_txt))
-            out["fuente_url"] = urls
-
+    # 4. fuente_url: se sella al escribir (escribir_csv_publico), con todas las fuentes de cada fila
     return out
+
+
+def json_estricto(obj):
+    """Convierte NaN/inf en null en cualquier estructura (regla R88, ronda 21): un archivo JSON público debe ser JSON
+    estricto, que cualquier lector acepte; NaN no existe en el estándar JSON."""
+    import math
+    if isinstance(obj, dict):
+        return {k: json_estricto(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [json_estricto(v) for v in obj]
+    if isinstance(obj, float) and (math.isnan(obj) or math.isinf(obj)):
+        return None
+    if hasattr(obj, "item") and not isinstance(obj, (str, bytes)):
+        try:
+            return json_estricto(obj.item())
+        except (ValueError, AttributeError):
+            return obj
+    return obj
+
+
+def volcar_json(obj, f) -> None:
+    """Única forma de escribir JSON en el pipeline: estricto (sin NaN) y en UTF-8 legible."""
+    import json
+    json.dump(json_estricto(obj), f, ensure_ascii=False, indent=2, allow_nan=False)

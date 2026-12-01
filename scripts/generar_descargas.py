@@ -15,7 +15,8 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 import celdas_vacias
-from politica_publicacion import hacer_publicable
+from formato_dinero import redondear
+from politica_publicacion import volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, escribir_csv_publico, hacer_publicable
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CLEAN_DIR = BASE_DIR / "03_Fase_Procesar_Process" / "datos_limpios_processed"
@@ -48,7 +49,7 @@ def bootstrap_median_ci(series: pd.Series, n_boot: int = 2000, seed: int = 20261
         return None, None
     rng = np.random.default_rng(seed)
     boot_meds = [float(np.median(rng.choice(clean, size=len(clean), replace=True))) for _ in range(n_boot)]
-    return round(float(np.percentile(boot_meds, 2.5)), 2), round(float(np.percentile(boot_meds, 97.5)), 2)
+    return redondear(float(np.percentile(boot_meds, 2.5)), 2), redondear(float(np.percentile(boot_meds, 97.5)), 2)
 
 
 def generar_explorador_y_descargas():
@@ -66,7 +67,7 @@ def generar_explorador_y_descargas():
     
 
     # 1.B Stack Overflow LatAm CSV export
-    so.to_csv(DESC_DIR / "StackOverflow_LatAm_19_Paises_2024.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(so, DESC_DIR / "StackOverflow_LatAm_19_Paises_2024.csv")
 
     # 1.C Matriz de países (regla N ≥ 30)
     paises_matrix = []
@@ -78,13 +79,13 @@ def generar_explorador_y_descargas():
             "n_total": int(r["n_total"]),
             "n_sal": int(r["n_sal"]),
             "cumple_n30": bool(r["cumple_n30"]),
-            "med_usd": round(float(r["med_usd"]), 1) if pd.notna(r["med_usd"]) else None,
-            "p25_usd": round(float(r["p25_usd"]), 1) if pd.notna(r["p25_usd"]) else None,
-            "p75_usd": round(float(r["p75_usd"]), 1) if pd.notna(r["p75_usd"]) else None,
-            "iqr_usd": round(float(r["iqr_usd"]), 1) if pd.notna(r["iqr_usd"]) else None,
-            "med_clp": int(round(r["med_clp"])) if pd.notna(r["med_clp"]) else None,
-            "ic95_mediana_inf_usd": round(float(r["ic95_mediana_inf_usd"]), 1) if pd.notna(r["ic95_mediana_inf_usd"]) else None,
-            "ic95_mediana_sup_usd": round(float(r["ic95_mediana_sup_usd"]), 1) if pd.notna(r["ic95_mediana_sup_usd"]) else None,
+            "med_usd": redondear(float(r["med_usd"]), 1) if pd.notna(r["med_usd"]) else None,
+            "p25_usd": redondear(float(r["p25_usd"]), 1) if pd.notna(r["p25_usd"]) else None,
+            "p75_usd": redondear(float(r["p75_usd"]), 1) if pd.notna(r["p75_usd"]) else None,
+            "iqr_usd": redondear(float(r["iqr_usd"]), 1) if pd.notna(r["iqr_usd"]) else None,
+            "med_clp": int(redondear(r["med_clp"], 0)) if pd.notna(r["med_clp"]) else None,
+            "ic95_mediana_inf_usd": redondear(float(r["ic95_mediana_inf_usd"]), 1) if pd.notna(r["ic95_mediana_inf_usd"]) else None,
+            "ic95_mediana_sup_usd": redondear(float(r["ic95_mediana_sup_usd"]), 1) if pd.notna(r["ic95_mediana_sup_usd"]) else None,
             "tratamiento": str(r["tratamiento"]),
         })
 
@@ -98,7 +99,7 @@ def generar_explorador_y_descargas():
         med_val = float(r["mediana_usd"]) if pd.notna(r.get("mediana_usd")) else None
         p25_val = float(r["p25_usd"]) if pd.notna(r.get("p25_usd")) else None
         p75_val = float(r["p75_usd"]) if pd.notna(r.get("p75_usd")) else None
-        iqr_val = float(r["amplitud_p25_p75_usd"]) if pd.notna(r.get("amplitud_p25_p75_usd")) else (round(p75_val - p25_val, 1) if p25_val and p75_val else None)
+        iqr_val = float(r["amplitud_p25_p75_usd"]) if pd.notna(r.get("amplitud_p25_p75_usd")) else (redondear(p75_val - p25_val, 1) if p25_val and p75_val else None)
         clp_val = float(r["mediana_clp_ref"]) if pd.notna(r.get("mediana_clp_ref")) else None
         salto_txt = "Base Inicial"
         if med_val is not None:
@@ -116,16 +117,16 @@ def generar_explorador_y_descargas():
             "nivel": lvl,
             "fuente": "Get on Board 2026",
             "n": n_val,
-            "p25": round(float(p25_val), 1) if p25_val is not None else None,
-            "mediana": round(float(med_val), 1) if med_val is not None else None,
-            "p75": round(float(p75_val), 1) if p75_val is not None else None,
-            "iqr": round(float(iqr_val), 1) if iqr_val is not None else None,
+            "p25": redondear(float(p25_val), 1) if p25_val is not None else None,
+            "mediana": redondear(float(med_val), 1) if med_val is not None else None,
+            "p75": redondear(float(p75_val), 1) if p75_val is not None else None,
+            "iqr": redondear(float(iqr_val), 1) if iqr_val is not None else None,
             "salto": salto_txt,
-            "clp": int(round(clp_val)) if clp_val is not None else None,
+            "clp": int(redondear(clp_val, 0)) if clp_val is not None else None,
             "regla_n30": "✓ Válido (N ≥ 30)" if n_val >= 30 else "Exploratorio (N < 30)",
             "ic95_mediana_inf_usd": None,
             "ic95_mediana_sup_usd": None,
-            "fuente_url": "https://www.getonbrd.com",
+            "fuente_url": URL_GOB,
         })
 
     # Remoto sin país declarado
@@ -136,7 +137,7 @@ def generar_explorador_y_descargas():
         med_val = float(r["mediana_usd"]) if pd.notna(r.get("mediana_usd")) else None
         p25_val = float(r["p25_usd"]) if pd.notna(r.get("p25_usd")) else None
         p75_val = float(r["p75_usd"]) if pd.notna(r.get("p75_usd")) else None
-        iqr_val = float(r["amplitud_p25_p75_usd"]) if pd.notna(r.get("amplitud_p25_p75_usd")) else (round(p75_val - p25_val, 1) if p25_val and p75_val else None)
+        iqr_val = float(r["amplitud_p25_p75_usd"]) if pd.notna(r.get("amplitud_p25_p75_usd")) else (redondear(p75_val - p25_val, 1) if p25_val and p75_val else None)
         clp_val = float(r["mediana_clp_ref"]) if pd.notna(r.get("mediana_clp_ref")) else None
         salto_txt = "Base Inicial"
         if med_val is not None:
@@ -154,16 +155,16 @@ def generar_explorador_y_descargas():
             "nivel": lvl,
             "fuente": "Get on Board 2026",
             "n": n_val,
-            "p25": round(float(p25_val), 1) if p25_val is not None else None,
-            "mediana": round(float(med_val), 1) if med_val is not None else None,
-            "p75": round(float(p75_val), 1) if p75_val is not None else None,
-            "iqr": round(float(iqr_val), 1) if iqr_val is not None else None,
+            "p25": redondear(float(p25_val), 1) if p25_val is not None else None,
+            "mediana": redondear(float(med_val), 1) if med_val is not None else None,
+            "p75": redondear(float(p75_val), 1) if p75_val is not None else None,
+            "iqr": redondear(float(iqr_val), 1) if iqr_val is not None else None,
             "salto": salto_txt,
-            "clp": int(round(clp_val)) if clp_val is not None else None,
+            "clp": int(redondear(clp_val, 0)) if clp_val is not None else None,
             "regla_n30": "✓ Válido (N ≥ 30)" if n_val >= 30 else "Exploratorio (N < 30)",
             "ic95_mediana_inf_usd": None,
             "ic95_mediana_sup_usd": None,
-            "fuente_url": "https://www.getonbrd.com",
+            "fuente_url": URL_GOB,
         })
     # Stack Overflow LatAm 2024
     so_sal = so[(so["salario_valido_flag"] == 1) | (so["salario_valido_flag"] == True)]
@@ -191,16 +192,16 @@ def generar_explorador_y_descargas():
                 "nivel": tramo_label,
                 "fuente": "Stack Overflow LatAm 2024",
                 "n": int(len(sub)),
-                "p25": round(float(p25), 1),
-                "mediana": round(float(med), 1),
-                "p75": round(float(p75), 1),
-                "iqr": round(float(p75 - p25), 1),
+                "p25": redondear(float(p25), 1),
+                "mediana": redondear(float(med), 1),
+                "p75": redondear(float(p75), 1),
+                "iqr": redondear(float(p75 - p25), 1),
                 "salto": salto_txt,
-                "clp": int(round(med * float(_c("dolar_observado_bcch", "val")))),
+                "clp": int(redondear(med * float(_c("dolar_observado_bcch", "val")), 0)),
                 "regla_n30": "✓ Válido (N ≥ 30)" if len(sub) >= 30 else "Exploratorio (N < 30)",
                 "ic95_mediana_inf_usd": inf,
                 "ic95_mediana_sup_usd": sup,
-                "fuente_url": "https://survey.stackoverflow.co/2024",
+                "fuente_url": URL_SO,
             })
 
     # Data Science Salaries (residentes en EE.UU.)
@@ -232,20 +233,20 @@ def generar_explorador_y_descargas():
                 "nivel": label,
                 "fuente": "Data Science Salaries, residentes en EE.UU.",
                 "n": int(len(sub)),
-                "p25": round(float(p25), 1),
-                "mediana": round(float(med), 1),
-                "p75": round(float(p75), 1),
-                "iqr": round(float(p75 - p25), 1),
+                "p25": redondear(float(p25), 1),
+                "mediana": redondear(float(med), 1),
+                "p75": redondear(float(p75), 1),
+                "iqr": redondear(float(p75 - p25), 1),
                 "salto": salto_real,
-                "clp": int(round(med * float(_c("dolar_observado_bcch", "val")))),
+                "clp": int(redondear(med * float(_c("dolar_observado_bcch", "val")), 0)),
                 "regla_n30": "✓ Válido (N ≥ 30)" if len(sub) >= 30 else "Exploratorio (N < 30)",
                 "ic95_mediana_inf_usd": inf,
                 "ic95_mediana_sup_usd": sup,
-                "fuente_url": "https://ai-jobs.net/salaries/",
+                "fuente_url": URL_DSS,
             })
 
     df_saltos = pd.DataFrame(salarios_saltos)
-    df_saltos.to_csv(DESC_DIR / "Bandas_Salariales_y_Saltos_Seniority.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_saltos, DESC_DIR / "Bandas_Salariales_y_Saltos_Seniority.csv")
 
     # 1.E Matriz de Validación de Integridad y Calidad
     n_so_sal_raw = int(so["salary_yearly_usd_raw"].notna().sum())
@@ -254,6 +255,7 @@ def generar_explorador_y_descargas():
     validacion_matrix = [
         {
             "tipo": "1. Tipo de datos (Data type)",
+            "fuentes_validadas": "Get on Board, Stack Overflow, Data Science Salaries e INE",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": "Salarios convertidos a numérico, fechas a AAAA-MM-DD (America/Santiago), identificadores a entero y banderas booleanas estrictas.",
             "poblacion": f"{_c('total_registros_crudos')} registros crudos",
@@ -263,6 +265,7 @@ def generar_explorador_y_descargas():
         },
         {
             "tipo": "2. Rango de datos (Data range)",
+            "fuentes_validadas": "Get on Board y Stack Overflow",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": f"Ventana de publicación 2026-01-01 a 2026-11-10; piso salarial propio de {_c('salario_min_filtro_usd')} USD mensuales en GOB; salarios anuales entre {_c('so_filtro_anual_min_usd')} y {_c('so_filtro_anual_max_usd')} USD en SO LatAm.",
             "poblacion": f"{_c('so_latam_total')} SO LatAm / {_c('gob_total_scope')} GOB",
@@ -272,6 +275,7 @@ def generar_explorador_y_descargas():
         },
         {
             "tipo": "3. Restricción de datos (Data constraints)",
+            "fuentes_validadas": "Get on Board y Stack Overflow",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": "Claves únicas (job_id y ResponseId), categorías permitidas de modalidad y seniority, y exactamente los países LatAm definidos.",
             "poblacion": f"{_c('gob_total_scope')} vacantes / {_c('so_latam_total')} encuestados",
@@ -281,6 +285,7 @@ def generar_explorador_y_descargas():
         },
         {
             "tipo": "4. Coherencia de datos (Data consistency)",
+            "fuentes_validadas": "Get on Board y Stack Overflow",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": f"Salario mínimo ≤ salario máximo en cada oferta e integridad referencial de las tablas 1:N; tipo de cambio único de referencia ({_c('dolar_observado_bcch')} CLP/USD).",
             "poblacion": f"{_c('gob_salarios_validos')} vacantes con salario GOB",
@@ -290,6 +295,7 @@ def generar_explorador_y_descargas():
         },
         {
             "tipo": "5. Estructura de datos (Data structure)",
+            "fuentes_validadas": "Get on Board y Stack Overflow",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": "Limpieza de etiquetas y entidades HTML, nombres de columna en snake_case y separación de multivalores en tablas largas 1:N.",
             "poblacion": f"{_c('gob_total_scope')} vacantes ({_c('gob_habilidades_rows')} filas 1:N) / {_c('so_latam_total')} encuestados ({_c('so_tecnologias_rows')} filas 1:N)",
@@ -299,6 +305,7 @@ def generar_explorador_y_descargas():
         },
         {
             "tipo": "6. Validación del código (Code validation)",
+            "fuentes_validadas": "Get on Board y Stack Overflow",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": "Revisión de lo que los formularios y la API de origen aceptaron sin validar: salarios bajo el piso en GOB y valores horarios o fuera de escala en SO.",
             "poblacion": f"{_c('so_latam_total')} SO LatAm / {_c('gob_total_scope')} GOB",
@@ -308,7 +315,7 @@ def generar_explorador_y_descargas():
         },
     ]
     df_val = hacer_publicable(pd.DataFrame(validacion_matrix), es_mixta=True)
-    df_val.to_csv(DESC_DIR / "Matriz_Validacion_Integridad_Calidad.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_val, DESC_DIR / "Matriz_Validacion_Integridad_Calidad.csv")
 
     # 1.F Datasets complementarios
     df_q14 = pd.read_csv(RES_DIR / "resumen_q14_modalidad_x_seniority.csv")
@@ -343,9 +350,9 @@ def generar_explorador_y_descargas():
 
     # Guardar en raíz y en descargas (idénticos)
     with open(BASE_DIR / "explorador_datasets.json", "w", encoding="utf-8") as f:
-        json.dump(explorador_dict, f, ensure_ascii=False, indent=2)
+        volcar_json(explorador_dict, f)
     with open(DESC_DIR / "Explorador_Datasets_Consolidados.json", "w", encoding="utf-8") as f:
-        json.dump(explorador_dict, f, ensure_ascii=False, indent=2)
+        volcar_json(explorador_dict, f)
 
     # 1.G Empaquetar Datos_Limpios_Completos_GitHub.zip (solo para GitHub; no es un dataset de Kaggle)
     zip_path = DESC_DIR / "Datos_Limpios_Completos_GitHub.zip"
@@ -425,14 +432,11 @@ def generar_paquete_kaggle():
             drop_cols += [c for c in df.columns if c.lower() in {"media_usd", "media_clp_ref"}]
         if drop_cols:
             df = df.drop(columns=[c for c in drop_cols if c in df.columns])
-        # Asegurar fuente_url
-        if "fuente_url" not in df.columns:
-            df["fuente_url"] = "https://www.getonbrd.com"
         # Filtrar grupos con N < 5
         n_cols = [c for c in df.columns if c.lower() in {"n", "n_salarios_validos", "n_ofertas", "gob_n_ofertas", "n_total_salarios", "n_ofertas_con_salario_valido"}]
         for nc in n_cols:
             df = df[pd.to_numeric(df[nc], errors="coerce") >= 5]
-        df.to_csv(kaggle_dir / dst_name, index=False, encoding="utf-8")
+        escribir_csv_publico(df, kaggle_dir / dst_name)
         descriptions[dst_name] = desc
 
     # 3. dataset-metadata.json generado desde la lista real de archivos con descriptores y tipos
@@ -472,8 +476,9 @@ def generar_paquete_kaggle():
                     raise ValueError(f"Columna '{col}' de {f.name} no se encuentra en {dict_path.name}")
                 desc_col = col_dict[f.name][col]
                 if col == "fuente_url":  # la descripción nombra los enlaces que de verdad trae el archivo (regla R77)
-                    _urls = sorted(df_sample[col].dropna().astype(str).unique())
-                    desc_col = "Enlace a la fuente de origen de cada fila (texto): " + " o ".join(_urls) + "."
+                    _urls = sorted({u for v in df_sample[col].dropna().astype(str) for u in v.split(SEP_URLS)})
+                    desc_col = ("Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): "
+                                + ", ".join(_urls) + ".")
                 if col in vac_arch:  # la explicación de sus celdas vacías (scripts/celdas_vacias.json)
                     desc_col = f"{desc_col} {vac_arch[col]['texto']}"
                 type_col = map_dtype(df_sample[col].dtype)
@@ -500,7 +505,7 @@ def generar_paquete_kaggle():
     }
 
     with open(kaggle_dir / "dataset-metadata.json", "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
+        volcar_json(meta, f)
 
     print(f"Paquete para Kaggle generado con éxito en {kaggle_dir} ({len(resources)} archivos CSV + metadata).")
 

@@ -3,7 +3,7 @@
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow Survey 2024.",
+      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Demanda GOB",
@@ -312,12 +312,16 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "gob",
+        "so"
       ]
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow 2024.",
+      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Salarios GOB",
@@ -426,12 +430,16 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "gob",
+        "so"
       ]
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow Survey 2024.",
+      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Tecnologías GOB",
@@ -549,12 +557,16 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "gob",
+        "so"
       ]
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow LatAm 2024.",
+      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Bandas GOB",
@@ -598,12 +610,16 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "gob",
+        "so"
       ]
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com), Stack Overflow 2024 e INE ESI 2025.",
+      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/) • INE, ESI 2025 (https://www.ine.gob.cl/) • Banco Central de Chile, Dólar Observado (https://www.bcentral.cl/).",
       "series": [
         {
           "nombre": "Modalidades GOB",
@@ -631,12 +647,18 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "gob",
+        "so",
+        "ine",
+        "bcch"
       ]
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png",
       "usa_get_on_board": false,
-      "texto_fuente": "Fuente: Stack Overflow Survey 2024.",
+      "texto_fuente": "Fuentes: Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Países LatAm",
@@ -739,12 +761,15 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "so"
       ]
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
       "usa_get_on_board": false,
-      "texto_fuente": "Fuente: Data Science Salaries 2020–2024 (ai-jobs.net).",
+      "texto_fuente": "Fuentes: Data Science Salaries 2020–2024 (https://github.com/foorilla/ai-jobs-net-salaries).",
       "series": [
         {
           "nombre": "Total EE.UU.",
@@ -884,12 +909,15 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "dss"
       ]
     },
     {
       "archivo": "og_image_1200x630.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow 2024.",
+      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Métricas Portada",
@@ -907,6 +935,10 @@
             }
           ]
         }
+      ],
+      "fuentes": [
+        "gob",
+        "so"
       ]
     }
   ]

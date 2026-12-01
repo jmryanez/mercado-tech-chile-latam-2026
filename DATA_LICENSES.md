@@ -13,7 +13,8 @@ Este proyecto de análisis utiliza y procesa datos provenientes de 4 fuentes ind
    - Cualquier derecho en contenidos individuales de la base de datos está licenciado bajo la **Database Contents License (DbCL) v1.0**.
    - Atribución: © Stack Exchange Inc., Annual Developer Survey 2024.
 
-3. **Data Science Salaries 2020–2024 (ai-jobs.net)**:
+3. **Data Science Salaries 2020–2024 (aijobs.net, publicado por foorilla)**:
+   - Fuente: https://github.com/foorilla/ai-jobs-net-salaries (repositorio oficial del editor; la página ai-jobs.net/salaries/ ya no lleva al dataset).
    - Datos abiertos cedidos al dominio público mediante la licencia **Creative Commons CC0 1.0 Universal (CC0 1.0 Public Domain Dedication)**.
    - Libre de derechos de autor y restricciones patrimoniales a nivel mundial.
 

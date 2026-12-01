@@ -32,7 +32,7 @@ import pandas as pd
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from politica_publicacion import SENIOR_LEAD, RESTO, URL_DSS, URL_GOB, URL_SO, detectar_url_fuente, suprimir_n_menor  # noqa: E402
+from politica_publicacion import volcar_json, FUENTES, NOMBRE_FUENTE, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
 import celdas_vacias  # noqa: E402
 from formato_dinero import dinero  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages
@@ -184,11 +184,18 @@ def _cajas_texto(fig):
         if ax.axison:
             _agregar("título del eje X", ax.xaxis.label)
             _agregar("título del eje Y", ax.yaxis.label)
+        if not ax.axison:
+            # imagen incrustada (un gráfico PNG pegado en una diapositiva): ningún texto puede montarse sobre ella
+            # (regla R82, ronda 21: el pie de la diapositiva 8 quedaba bajo el Visual 5 y el control no lo veía)
+            for im in ax.images:
+                cajas.append(("imagen incrustada", "imagen", im.get_window_extent(rend)))
         leg = ax.get_legend()
         if leg is not None and leg.get_visible():
             cajas.append(("leyenda", "leyenda", leg.get_window_extent(rend)))
         for eje, nombre in (((ax.xaxis, "rótulos del eje X"), (ax.yaxis, "rótulos del eje Y")) if ax.axison else ()):
-            bbs = [tl.get_window_extent(rend) for tl in eje.get_ticklabels() if tl.get_visible() and tl.get_text().strip()]
+            v0, v1 = sorted(eje.get_view_interval())
+            bbs = [tl.get_window_extent(rend) for loc, tl in zip(eje.get_ticklocs(), eje.get_ticklabels())
+                   if tl.get_visible() and tl.get_text().strip() and v0 - 1e-9 <= loc <= v1 + 1e-9]  # solo los rótulos dibujados
             if bbs:
                 from matplotlib.transforms import Bbox
                 cajas.append((nombre, nombre, Bbox.union(bbs)))
@@ -200,7 +207,7 @@ def _cajas_texto(fig):
 _FUENTES_DIAPO = [
     ("gob", r"Get on Board|\bGOB\b", "Get on Board (https://www.getonbrd.com), API pública"),
     ("so", r"Stack Overflow|\bSO\b", "Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/)"),
-    ("dss", r"Data Science Salaries|\bDSS\b", "Data Science Salaries 2020–2024 (https://ai-jobs.net/salaries/, CC0 1.0)"),
+    ("dss", r"Data Science Salaries|\bDSS\b", f"Data Science Salaries 2020–2024 ({URL_DSS}, CC0 1.0)"),
     ("ine", r"\bINE\b", "INE, ESI 2025 (https://www.ine.gob.cl/)"),
     ("bcch", r"BCCh|Dólar Observado", "Banco Central de Chile, Dólar Observado (https://www.bcentral.cl/)"),
 ]
@@ -230,8 +237,45 @@ def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
             alto = min(a.y1, b.y1) - max(a.y0, b.y0) - 2 * margen
             if ancho > 0 and alto > 0:
                 choques.append(f"{n1} «{t1}» se monta sobre {n2} «{t2}»")
+    # ningún texto puede salirse del borde de la figura (regla R83, ronda 21: el subtítulo de og_image quedaba cortado)
+    fb = fig.bbox
+    for n1, t1, a in cajas:
+        if n1 != "imagen incrustada" and (a.x0 < fb.x0 - 0.5 or a.x1 > fb.x1 + 0.5 or a.y0 < fb.y0 - 0.5 or a.y1 > fb.y1 + 0.5):
+            choques.append(f"{n1} «{t1}» se sale del borde de la figura")
+    # toda fuente que nombre la figura lleva su enlace en la misma figura (regla R84, ronda 21)
+    todo = " ".join(t.get_text() for a in [fig] + fig.axes for t in a.texts)
+    faltan = [c for c in fuentes_en_texto(fig) if URL_FUENTE[c].rstrip("/") not in todo]
+    if faltan:
+        choques.append("nombra la fuente sin su enlace: " + ", ".join(NOMBRE_FUENTE[c] for c in faltan))
     if choques:
-        raise RuntimeError(f"{nombre}: textos superpuestos: " + " | ".join(choques[:6]))
+        raise RuntimeError(f"{nombre}: textos superpuestos o incompletos: " + " | ".join(choques[:6]))
+
+
+def burbujas_superpuestas(paneles) -> str:
+    """Grupos de tecnologías con casi la misma posición (≤ 0,5 pp en el eje X y ≤ 5% en la mediana): sus burbujas se
+    superponen; el pie lo dice una vez por grupo, con los valores, y el centro de cada una lleva un punto (regla R85)."""
+    frases = []
+    for df, xcol, panel in paneles:
+        filas = list(df[["tecnologia", xcol, "mediana_usd"]].itertuples(index=False))
+        grupo = list(range(len(filas)))
+        def raiz(k):
+            while grupo[k] != k:
+                k = grupo[k]
+            return k
+        for a in range(len(filas)):
+            for b in range(a + 1, len(filas)):
+                (_, x1, y1), (_, x2, y2) = filas[a], filas[b]
+                if abs(x1 - x2) <= 0.5 and abs(y1 - y2) <= 0.05 * max(y1, y2):
+                    grupo[raiz(b)] = raiz(a)
+        comps = {}
+        for k in range(len(filas)):
+            comps.setdefault(raiz(k), []).append(k)
+        for miembros in comps.values():
+            if len(miembros) > 1:
+                nombres = [f"{filas[k][0]} ({fmt_es_pct(filas[k][1], 2)})" for k in miembros]
+                lista = ", ".join(nombres[:-1]) + " y " + nombres[-1]
+                frases.append(f"Panel {panel}: {lista} se superponen (el punto marca el centro de cada burbuja).")
+    return (" " + " ".join(frases)) if frases else ""
 
 
 def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), lineas=(), estilo=None) -> None:
@@ -254,6 +298,46 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
             for k in range(31):
                 burbujas.append((x0 + (x1 - x0) * k / 30, y0 + (y1 - y0) * k / 30, 3.0))
     estilo = estilo or dict(fontsize=7.6, fontweight="bold", color=GRAY_DARK)
+    n_pts = len(puntos)
+    # burbujas que se superponen entre sí (centros más cerca que el radio mayor): se declaran en el pie del gráfico
+    pegadas = {i: {j for j in range(n_pts) if j != i and (burbujas[i][0] - burbujas[j][0]) ** 2 + (burbujas[i][1] - burbujas[j][1]) ** 2
+                   < max(burbujas[i][2], burbujas[j][2]) ** 2} for i in range(n_pts)}
+
+    # en las burbujas superpuestas se marca el centro exacto con un punto: la línea guía termina en ese punto
+    for i in range(n_pts):
+        if pegadas[i]:
+            ax.scatter([puntos[i][0]], [puntos[i][1]], s=7, color=GRAY_DARK, zorder=7, linewidths=0)
+
+    def _dist_caja(b, px, py):
+        cx, cy = min(max(px, b.x0), b.x1), min(max(py, b.y0), b.y1)
+        return ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
+
+    def ambigua(b, i, con_linea):
+        """Regla R85 (ronda 21): una etiqueta nunca puede parecer de la burbuja vecina. Sin línea guía, su burbuja debe
+        ser la más cercana; con línea guía, la línea no puede cruzar otra burbuja; y frente a una burbuja superpuesta a la
+        suya, la etiqueta siempre queda del lado de su propia burbuja."""
+        px, py, r = burbujas[i]
+        propia = _dist_caja(b, px, py) - r
+        lx, ly = min(max(px, b.x0), b.x1), min(max(py, b.y0), b.y1)
+        for j in pegadas[i]:
+            qx, qy, rj = burbujas[j]
+            if _dist_caja(b, qx, qy) < _dist_caja(b, px, py) - 1:
+                return True
+        for j in range(n_pts):
+            if j == i or j in pegadas[i]:
+                continue
+            qx, qy, rj = burbujas[j]
+            if not con_linea and _dist_caja(b, qx, qy) - rj <= propia:
+                return True
+            if not con_linea:
+                continue
+            dx, dy = px - lx, py - ly
+            L2 = dx * dx + dy * dy
+            if L2 > 0:
+                u = max(0.0, min(1.0, ((qx - lx) * dx + (qy - ly) * dy) / L2))
+                if (lx + u * dx - qx) ** 2 + (ly + u * dy - qy) ** 2 < rj ** 2:
+                    return True
+        return False
 
     def choca(b):
         if b.x0 < caja_ax.x0 + 2 or b.x1 > caja_ax.x1 - 2 or b.y0 < caja_ax.y0 + 2 or b.y1 > caja_ax.y1 - 2:
@@ -267,6 +351,7 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
         return False
 
     direcciones = [(1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1)]
+    lineas_guia = []
     orden = sorted(range(len(textos)), key=lambda i: -tam_burbuja[i])
     for i in orden:
         (x, y), txt, (px, py, r) = puntos[i], textos[i], burbujas[i]
@@ -280,10 +365,17 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
                 t = ax.text(tx, ty, txt, ha=ha, va=va, zorder=6, **estilo,
                             bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.9))
                 b = t.get_window_extent(rend).expanded(1.04, 1.08)
-                if choca(b):
+                ax_px, ay_px = px + dx * dist, py + dy * dist
+                tramo = [(ax_px + (px - ax_px) * k / 40, ay_px + (py - ay_px) * k / 40) for k in range(41)] if paso > 1 else []
+                # la línea guía no puede cruzar otra etiqueta (regla R85: la línea de Azure pasaba bajo la etiqueta de
+                # Google Cloud y parecía ser suya), y la etiqueta no puede quedar sobre una línea ya dibujada
+                cruza = any(o.contains(qx, qy) for o in ocupadas for qx, qy in tramo[1:-1])
+                sobre_linea = any(b.contains(qx, qy) for qx, qy in lineas_guia)
+                if choca(b) or ambigua(b, i, paso > 1) or cruza or sobre_linea:
                     t.remove()
                     continue
                 ocupadas.append(b)
+                lineas_guia.extend(tramo)
                 if paso > 1:
                     ax.annotate("", xy=(x, y), xytext=(tx, ty), zorder=5, arrowprops=dict(arrowstyle="-", color=GRAY_MID, lw=0.7))
                 colocada = True
@@ -459,7 +551,8 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
         ha="left",
         y=0.97,
     )
-    pie_fuente(fig, "Tamaño de burbuja proporcional a N de salarios válidos (Q11A/B). Regla N ≥ 30 cumplida en todos los puntos. Líneas punteadas indican medianas calculadas de referencia.", gob=True, so=True)
+    nota_sup = burbujas_superpuestas([(gob, "pct_demanda_gob_total", "A"), (so, "pct_adopcion_latam", "B")])
+    pie_fuente(fig, "Tamaño de burbuja proporcional a N de salarios válidos (Q11A/B). Regla N ≥ 30 cumplida en todos los puntos. Líneas punteadas indican medianas calculadas de referencia." + nota_sup, gob=True, so=True)
     ajustar_con_pie(fig, 0.91)
     leg_a, leg_b = ax.get_legend(), ax2.get_legend()
     colocar_etiquetas(fig, ax, list(zip(gob["pct_demanda_gob_total"], gob["mediana_usd"])),
@@ -791,7 +884,24 @@ def fig_06_latam_y_tamano_empresa() -> Path:
         )
     ax2.set_xticks(x)
     ax2.set_xticklabels([short_org[s] for s in org["segmento"]], fontsize=8.0, color=GRAY_DARK, fontweight="bold", rotation=20, ha="right")
-    ax2.set_ylim(0, ax2.dataLim.y1 * 1.2)
+    # Los 3 grupos que usa la respuesta escrita a P4 (pequeñas, medianas, grandes) se marcan sobre los tramos que los
+    # forman, con su mediana y N; así el texto y el gráfico muestran lo mismo (hallazgo 12, ronda 21)
+    grupos_tam = p4_tam[p4_tam["fuente"] == "Stack Overflow LatAm 2024 (Grupo)"].set_index("segmento")
+    miembros = {"Pequeña (1-99)": ["Freelancer", "2–9", "10–19", "20–99"], "Mediana (100-999)": ["100–499", "500–999"],
+                "Grande (1.000+)": ["1k–4,9k", "5k–9,9k", "10k+"]}
+    nombre_grupo = {"Pequeña (1-99)": "Pequeñas (1–99)", "Mediana (100-999)": "Medianas (100–999)", "Grande (1.000+)": "Grandes (1.000+)"}
+    cortos = [short_org[s] for s in org["segmento"]]
+    techo = float(org["mediana_usd"].max()) * 1.2
+    for g, ms in miembros.items():
+        idx = [cortos.index(m) for m in ms if m in cortos]
+        if not idx or g not in grupos_tam.index:
+            continue
+        x0, x1 = min(idx) - 0.36, max(idx) + 0.36
+        ax2.plot([x0, x0, x1, x1], [techo * 0.985, techo, techo, techo * 0.985], color=GRAY_MID, lw=0.9, zorder=2)
+        rg = grupos_tam.loc[g]
+        ax2.text((x0 + x1) / 2, techo * 1.012, f"{nombre_grupo[g]}\n{dinero(rg['mediana_usd'])} (N={int(rg['n'])})",
+                 ha="center", va="bottom", fontsize=7.0, color=NAVY, fontweight="bold")
+    ax2.set_ylim(0, techo * 1.17)
     ax2.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
     ax2.set_title("B. Mediana por Tamaño de Empresa en LatAm (desde $0 USD)", fontsize=9.8, fontweight="bold", color=NAVY, loc="left")
     ax2.set_xlabel("Dotación de Empleados (Stack Overflow LatAm 2024)", fontsize=8.8)
@@ -882,7 +992,7 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     ax.legend(loc="lower right", frameon=False, fontsize=8.6)
     pie_fuente(
         fig,
-        f"Fuente: Data Science Salaries 2020–2024 (https://ai-jobs.net/salaries/, CC0 1.0; solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}).\n" +
+        f"Fuente: Data Science Salaries 2020–2024 ({URL_DSS}, CC0 1.0; solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}).\n" +
         "Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado, como exploratorios.",
     )
     ajustar_con_pie(fig, 0.92)
@@ -915,7 +1025,7 @@ def generar_og_image() -> Path:
     ax.text(95, 480, "ESTUDIO DE CASO  •  CERTIFICADO DE ANÁLISIS DE DATOS DE GOOGLE", fontsize=15, fontweight="bold", color=AMBER)
     ax.text(95, 390, "Mercado Laboral & Salarios Tech", fontsize=38, fontweight="bold", color="white")
     ax.text(95, 330, "Chile & Latinoamérica (2024–2026)", fontsize=32, fontweight="bold", color="#93C5FD")
-    ax.text(95, 255, "Habilidades Críticas • Bandas Salariales p25–p75 • Remoto y Chile Local • Regla N ≥ 30", fontsize=18, color="#E2E8F0")
+    ax.text(95, 255, "Habilidades Críticas • Bandas Salariales p25–p75 • Remoto y Chile Local • Regla N ≥ 30", fontsize=16, color="#E2E8F0")
 
     # Tarjetas métricas
     kpis = [
@@ -930,7 +1040,8 @@ def generar_og_image() -> Path:
         ax.text(x + 117, 168, val, ha="center", fontsize=22, fontweight="bold", color=AMBER)
         ax.text(x + 117, 132, lbl, ha="center", fontsize=12, color="#CBD5E1")
 
-    ax.text(95, 55, "Manuel Yáñez Orellana  •  Fuente: https://www.getonbrd.com y Stack Overflow  •  jmryanez.github.io", fontsize=13, color=GRAY_MID)
+    ax.text(95, 62, "Manuel Yáñez Orellana  •  jmryanez.github.io", fontsize=13, color=GRAY_MID)
+    ax.text(95, 34, f"Fuentes: Get on Board ({URL_GOB}) y Stack Overflow Developer Survey 2024 ({URL_SO})", fontsize=11, color=GRAY_MID)
 
     out = BASE_DIR / "og_image_1200x630.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
@@ -1047,6 +1158,9 @@ def exportar_excel_tableau() -> Path:
         "P3_Modalidad_INE": pd.read_csv(RES_DIR / "resumen_pub_p3_comparacion_ine_chile_local.csv"),
         "DSS_Anio_Tamano": df_dss_anio_tam,
         "P4_Tamano_DSS": pd.read_csv(RES_DIR / "resumen_p4_dss_eeuu_temporal.csv"),
+        # tamaño de empresa en Stack Overflow LatAm: los 3 grupos de la respuesta a P4 y los 9 tramos del gráfico 06
+        "P4_Tamano_Empresa_SO": pd.read_csv(RES_DIR / "resumen_p4_tamano_empresa_y_dss_temporal.csv")
+                                  .query("fuente.str.startswith('Stack Overflow')", engine="python").reset_index(drop=True),
         "SO_Paises_LatAm_N30": pd.read_csv(RES_DIR / "resumen_paises_so_latam_n30.csv"),
         "Q11_Tech_vs_Salario": pd.read_csv(RES_DIR / "resumen_q11_tecnologia_vs_salario.csv"),
         "Q12_Seniority_Largo": df_q12_long,
@@ -1057,18 +1171,10 @@ def exportar_excel_tableau() -> Path:
     for _nombre in list(sheets):
         sheets[_nombre] = _gob_solo_agregado(sheets[_nombre], _nombre in _HOJAS_SOLO_GOB)
         _d = sheets[_nombre]
-        if _nombre != "LEEME_Poblaciones" and ("fuente_url" not in _d.columns or _d["fuente_url"].isna().any()):
-            # la fuente con enlace va en cada fila (regla de atribución de Get on Board y de las demás fuentes)
-            if _nombre in _HOJAS_SOLO_GOB:
-                _d["fuente_url"] = URL_GOB
-            elif _nombre.startswith(("SO_", "Mapa_LatAm")):
-                _d["fuente_url"] = URL_SO  # hojas solo de Stack Overflow
-            elif "DSS" in _nombre:
-                _d["fuente_url"] = URL_DSS  # hojas solo de Data Science Salaries
-            else:
-                _txt = _d.drop(columns=["fuente_url"], errors="ignore").apply(lambda _r: " ".join("" if pd.isna(_v) else str(_v) for _v in _r), axis=1) + " " + _nombre  # sin depender de cómo convierte NaN cada versión de pandas
-                _det = pd.Series([detectar_url_fuente(t) for t in _txt], index=_d.index)
-                _d["fuente_url"] = _d["fuente_url"].fillna(_det) if "fuente_url" in _d.columns else _det
+        if _nombre != "LEEME_Poblaciones":
+            # la fuente con enlace va en cada fila, con todas las fuentes de sus datos (registro único, regla R81)
+            _de_hoja = {"gob"} if _nombre in _HOJAS_SOLO_GOB else ({"so"} if _nombre.startswith(("SO_", "Mapa_LatAm")) else ({"dss"} if "DSS" in _nombre else None))
+            _d = sheets[_nombre] = sellar_fuentes(_d, _nombre, _de_hoja)
         if "fuente_url" in _d.columns:
             _d["fuente_url"] = _d.pop("fuente_url")  # siempre la última columna
     # Celdas vacías: cada hoja se comprueba contra scripts/celdas_vacias.json y la explicación va a LEEME_Poblaciones
@@ -1111,12 +1217,20 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         ax.axis("off")
         return fig, ax
 
-    def guardar_diapo(pdf, fig, ax, fuentes_img=()):
-        claves = fuentes_en_texto(fig) | set(fuentes_img)
+    def poner_pie(fig, ax, claves) -> float:
+        """Pie de fuentes de la diapositiva; devuelve su borde superior medido (fracción de la figura)."""
         usadas = [nombre for clave, rx, nombre in _FUENTES_DIAPO if clave in claves]
-        if usadas:
-            pie = "Fuentes: " + " • ".join(usadas) + "."
-            ax.text(3.2, 4.3, "\n".join(textwrap.wrap(pie, 175)), ha="left", va="bottom", fontsize=7.4, color=GRAY_MID)
+        fig._pie_diapo = True
+        if not usadas:
+            return 0.04
+        pie = "Fuentes: " + " • ".join(usadas) + "."
+        txt = ax.text(3.2, 4.3, "\n".join(textwrap.wrap(pie, 175)), ha="left", va="bottom", fontsize=7.4, color=GRAY_MID)
+        fig.canvas.draw()
+        return txt.get_window_extent(fig.canvas.get_renderer()).y1 / fig.bbox.height
+
+    def guardar_diapo(pdf, fig, ax, fuentes_img=()):
+        if not getattr(fig, "_pie_diapo", False):
+            poner_pie(fig, ax, fuentes_en_texto(fig) | set(fuentes_img))
         verificar_sin_solapes(fig, f"diapositiva {pdf.get_pagecount() + 1}")
         pdf.savefig(fig)
         plt.close(fig)
@@ -1128,8 +1242,9 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         ax.plot([3.2, 96.8], [85.0, 85.0], color=GRAY_LIGHT, linewidth=1.2)
         ax.text(96.8, 2.0, f"Diapositiva {page_num} / 14  •  Manuel Yáñez Orellana  •  {CIFRAS['meta_fecha_estudio']['str']}", ha="right", fontsize=9.0, color=GRAY_MID)
 
-    def embed_img(fig, img_path: Path, rect=(0.03, 0.06, 0.94, 0.77)):
-        iax = fig.add_axes(rect)
+    def embed_img(fig, img_path: Path, piso: float = 0.06, techo: float = 0.83):
+        """Pega el gráfico entre el pie de fuentes medido (piso) y la línea del título (techo)."""
+        iax = fig.add_axes((0.03, piso + 0.008, 0.94, techo - piso - 0.008))
         iax.imshow(plt.imread(img_path))
         iax.axis("off")
 
@@ -1201,8 +1316,9 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         for kick, tit, pg, vpath, fuentes_img in slide_specs:
             f, ax = new_slide()
             header(ax, kick, tit, pg)
-            embed_img(f, vpath)
-            guardar_diapo(pdf, f, ax, set(fuentes_img) | FUENTES_PNG[Path(vpath).name])
+            claves = fuentes_en_texto(f) | set(fuentes_img) | FUENTES_PNG[Path(vpath).name]
+            embed_img(f, vpath, piso=poner_pie(f, ax, claves))
+            guardar_diapo(pdf, f, ax)
 
         # Slide 11: Limitaciones de Datos y Control de Sesgos (ANTES de recomendaciones)
         f, ax = new_slide()
@@ -1427,7 +1543,7 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
                 "usa_get_on_board": False,
-                "texto_fuente": "Fuente: Data Science Salaries 2020–2024 (ai-jobs.net).",
+                "texto_fuente": f"Fuente: Data Science Salaries 2020–2024 ({URL_DSS}).",
                 "series": g7_series,
             },
             {
@@ -1440,9 +1556,15 @@ def generar_manifiesto_graficos() -> Path:
             }
         ]
     }
+    # fuentes de cada gráfico: las que nombra el propio PNG (no un texto tecleado aparte), con su enlace (regla R81)
+    for g in manifiesto["graficos"]:
+        claves = [c for c, *_ in FUENTES if c in FUENTES_PNG[Path(g["archivo"]).name]]
+        g["fuentes"] = claves
+        g["usa_get_on_board"] = "gob" in claves
+        g["texto_fuente"] = "Fuentes: " + " • ".join(f"{NOMBRE_FUENTE[c]} ({URL_FUENTE[c]})" for c in claves) + "."
     man_path = VIZ_DIR / "manifiesto_graficos.json"
     with open(man_path, "w", encoding="utf-8") as f:
-        json.dump(manifiesto, f, ensure_ascii=False, indent=2)
+        volcar_json(manifiesto, f)
     return man_path
 
 

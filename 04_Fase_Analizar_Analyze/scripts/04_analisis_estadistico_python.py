@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from politica_publicacion import (  # noqa: E402
+    volcar_json,
     CHILE_LOCAL,
     SEMI_SENIOR,
     SENIOR_LEAD,
@@ -29,12 +30,13 @@ from politica_publicacion import (  # noqa: E402
     agregar_niveles,
     suprimir_n_menor,
     hacer_publicable,
+    escribir_csv_publico,
     R49_COLS_GRUPO_OK,
     URL_GOB,
     URL_SO,
     URL_DSS,
 )
-from formato_dinero import dinero  # noqa: E402
+from formato_dinero import dinero, redondear  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 CLEAN_DIR = BASE_DIR / "03_Fase_Procesar_Process" / "datos_limpios_processed"
@@ -81,11 +83,11 @@ def resumen_salarios(
     )
     out = agg.copy()
     for c in ["media_usd", "mediana_usd", "p25_usd", "p75_usd", "min_usd", "max_usd"]:
-        out[c] = out[c].round(2)
-    out["amplitud_p25_p75_usd"] = (out["p75_usd"] - out["p25_usd"]).round(2)
+        out[c] = redondear(out[c], 2)
+    out["amplitud_p25_p75_usd"] = redondear((out["p75_usd"] - out["p25_usd"]), 2)
     # pesos desde la mediana sin redondear (redondear dos veces daba montos distintos en el sitio y en el Excel)
-    out["mediana_clp_ref"] = (agg["mediana_usd"] * DOLAR_OBSERVADO_BCCH).round(0).astype(int)
-    out["media_clp_ref"] = (agg["media_usd"] * DOLAR_OBSERVADO_BCCH).round(0).astype(int)
+    out["mediana_clp_ref"] = redondear((agg["mediana_usd"] * DOLAR_OBSERVADO_BCCH), 0).astype(int)
+    out["media_clp_ref"] = redondear((agg["media_usd"] * DOLAR_OBSERVADO_BCCH), 0).astype(int)
     out["cumple_n30"] = out["n"] >= 30
     return out
 
@@ -102,9 +104,9 @@ def diff_median_ci(s1: pd.Series | np.ndarray, s2: pd.Series | np.ndarray, n_boo
     m1 = np.median(b1, axis=1)
     m2 = np.median(b2, axis=1)
     diffs = m1 - m2
-    ci_low = round(float(np.percentile(diffs, 2.5)), 2)
-    ci_high = round(float(np.percentile(diffs, 97.5)), 2)
-    obs_diff = round(float(np.median(a1) - np.median(a2)), 2)
+    ci_low = redondear(float(np.percentile(diffs, 2.5)), 2)
+    ci_high = redondear(float(np.percentile(diffs, 97.5)), 2)
+    obs_diff = redondear(float(np.median(a1) - np.median(a2)), 2)
     concluyente = bool(not (ci_low <= 0 <= ci_high))
     return obs_diff, ci_low, ci_high, concluyente
 
@@ -158,9 +160,9 @@ def ejecutar_sql_oficial(
                 if qname in ("q14_gob_salarios_estratificados_seniority_alcance", "q14b_gob_salarios_estratificados_seniority_modalidad"):
                     df_pub["media_mensual_usd"] = np.nan
 
-                df_pub.to_csv(RES_DIR / f"sql_{qname}.csv", index=False, encoding="utf-8")
+                escribir_csv_publico(df_pub, RES_DIR / f"sql_{qname}.csv")
             else:
-                df_q.to_csv(RES_DIR / f"sql_{qname}.csv", index=False, encoding="utf-8")
+                escribir_csv_publico(df_q, RES_DIR / f"sql_{qname}.csv")
 
     conn.close()
     return resultados_sql
@@ -178,7 +180,7 @@ def main() -> None:
     ine_mediana_clp = float(ine.loc[ine["indicador"].str.contains("Mediano"), "monto_clp_mensual"].iloc[0])
     ine_mediana_usd = float(ine.loc[ine["indicador"].str.contains("Mediano"), "monto_usd_ref_20261110"].iloc[0])
     ine_media_clp = float(ine.loc[ine["indicador"].str.contains("Medio"), "monto_clp_mensual"].iloc[0])
-    ine_media_usd = round(ine_media_clp / DOLAR_OBSERVADO_BCCH, 2)
+    ine_media_usd = redondear(ine_media_clp / DOLAR_OBSERVADO_BCCH, 2)
 
     # =========================================================================
     # 1. PREGUNTA 1: DEMANDA VS ADOPCIÓN TECNOLÓGICA
@@ -186,15 +188,15 @@ def main() -> None:
     df_p1 = sql_res["q02_tecnologias_cruce_demanda_vs_adopcion"].copy()
     n_chile_local = int((vac["alcance_geo"] == "Chile Local").sum())
     n_remoto = int((vac["alcance_geo"] == "Remoto sin país declarado").sum())
-    df_p1["pct_gob_chile_local"] = (100.0 * df_p1["n_gob_chile_local"] / n_chile_local).round(4)  # sin doble redondeo al mostrar con 1 decimal
-    df_p1["pct_gob_remoto"] = (100.0 * df_p1["n_gob_remoto"] / n_remoto).round(4)  # sin doble redondeo al mostrar con 1 decimal
+    df_p1["pct_gob_chile_local"] = redondear((100.0 * df_p1["n_gob_chile_local"] / n_chile_local), 4)  # sin doble redondeo al mostrar con 1 decimal
+    df_p1["pct_gob_remoto"] = redondear((100.0 * df_p1["n_gob_remoto"] / n_remoto), 4)  # sin doble redondeo al mostrar con 1 decimal
     p_cl = df_p1["pct_adopcion_chile"] / 100.0
-    df_p1["moe95_pp_chile"] = (1.96 * np.sqrt(p_cl * (1.0 - p_cl) / float(so['es_chile'].sum())) * 100.0).round(1)
+    df_p1["moe95_pp_chile"] = redondear((1.96 * np.sqrt(p_cl * (1.0 - p_cl) / float(so['es_chile'].sum())) * 100.0), 1)
     p_lat = df_p1["pct_adopcion_latam"] / 100.0
-    df_p1["moe95_pp_latam"] = (1.96 * np.sqrt(p_lat * (1.0 - p_lat) / float(len(so))) * 100.0).round(1)
+    df_p1["moe95_pp_latam"] = redondear((1.96 * np.sqrt(p_lat * (1.0 - p_lat) / float(len(so))) * 100.0), 1)
     df_p1.to_csv(RES_INT_DIR / "resumen_p1_tecnologias_gob_vs_so.csv", index=False, encoding="utf-8")
     df_p1_pub = hacer_publicable(df_p1, es_mixta=True)
-    df_p1_pub.to_csv(RES_DIR / "resumen_p1_tecnologias_gob_vs_so.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_p1_pub, RES_DIR / "resumen_p1_tecnologias_gob_vs_so.csv")
 
     # =========================================================================
     # 2. PREGUNTA 2: BANDAS SALARIALES POR SENIORITY (CHILE LOCAL Y REMOTO)
@@ -249,29 +251,29 @@ def main() -> None:
         {
             "segmento_gob_chile_local": f"Total Chile Local (N={len(gob_sal_cl)})",
             "mediana_usd_gob": med_cl_tot_gob,
-            "mediana_clp_ref_gob": int(round(med_cl_tot_gob * DOLAR_OBSERVADO_BCCH)),
+            "mediana_clp_ref_gob": int(redondear(med_cl_tot_gob * DOLAR_OBSERVADO_BCCH, 0)),
             "mediana_clp_ine_esi_2025": int(ine_mediana_clp),
-            "ratio_vs_ine": round((med_cl_tot_gob * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2),
+            "ratio_vs_ine": redondear((med_cl_tot_gob * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2),
             "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile",
         },
         {
             "segmento_gob_chile_local": f"Semi-Senior Chile Local (N={int(p2_bandas_cl.loc[p2_bandas_cl['seniority_nivel'] == 'Semi-Senior', 'n'].iloc[0])})",
             "mediana_usd_gob": med_cl_semi_gob,
-            "mediana_clp_ref_gob": int(round(med_cl_semi_gob * DOLAR_OBSERVADO_BCCH)),
+            "mediana_clp_ref_gob": int(redondear(med_cl_semi_gob * DOLAR_OBSERVADO_BCCH, 0)),
             "mediana_clp_ine_esi_2025": int(ine_mediana_clp),
-            "ratio_vs_ine": round((med_cl_semi_gob * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2),
+            "ratio_vs_ine": redondear((med_cl_semi_gob * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2),
             "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile",
         },
         {
             "segmento_gob_chile_local": f"Senior Chile Local (N={int(p2_bandas_cl.loc[p2_bandas_cl['seniority_nivel'] == 'Senior', 'n'].iloc[0])})",
             "mediana_usd_gob": med_cl_senior_gob,
-            "mediana_clp_ref_gob": int(round(med_cl_senior_gob * DOLAR_OBSERVADO_BCCH)),
+            "mediana_clp_ref_gob": int(redondear(med_cl_senior_gob * DOLAR_OBSERVADO_BCCH, 0)),
             "mediana_clp_ine_esi_2025": int(ine_mediana_clp),
-            "ratio_vs_ine": round((med_cl_senior_gob * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2),
+            "ratio_vs_ine": redondear((med_cl_senior_gob * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2),
             "etiqueta_metodologica": "referencial: oferta publicada (bruto/líquido no informado) vs ingreso líquido mediano de todos los ocupados de Chile",
         },
     ])
-    df_ine_comp.to_csv(RES_DIR / "resumen_p3_comparacion_ine_chile_local.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_ine_comp, RES_DIR / "resumen_p3_comparacion_ine_chile_local.csv")
 
     # Resumen explícito P3 Modalidad vs INE (huérfano requerido)
     p3_gob_mod_df = p3_gob_mod.copy()
@@ -283,12 +285,12 @@ def main() -> None:
     p3_so_mod.rename(columns={"modalidad_grupo": "segmento"}, inplace=True)
 
     df_p3_modalidad_vs_ine = pd.concat([p3_gob_mod_df, p3_gob_geo_df, p3_so_mod], ignore_index=True)
-    df_p3_modalidad_vs_ine["ratio_mediana_vs_ine_esi_2025"] = (df_p3_modalidad_vs_ine["mediana_usd"] / ine_mediana_usd).round(2)
+    df_p3_modalidad_vs_ine["ratio_mediana_vs_ine_esi_2025"] = redondear((df_p3_modalidad_vs_ine["mediana_usd"] / ine_mediana_usd), 2)
     # La brecha se calcula desde el cociente sin redondear (redondear dos veces cambia el último decimal)
-    df_p3_modalidad_vs_ine["brecha_pct_vs_ine_esi_2025"] = ((df_p3_modalidad_vs_ine["mediana_usd"] / ine_mediana_usd - 1.0) * 100.0).round(1)
+    df_p3_modalidad_vs_ine["brecha_pct_vs_ine_esi_2025"] = redondear(((df_p3_modalidad_vs_ine["mediana_usd"] / ine_mediana_usd - 1.0) * 100.0), 1)
     df_p3_modalidad_vs_ine = df_p3_modalidad_vs_ine.drop(columns=[c for c in ("min_usd", "max_usd") if c in df_p3_modalidad_vs_ine.columns])
     df_p3_modalidad_vs_ine = hacer_publicable(df_p3_modalidad_vs_ine, es_mixta=True)
-    df_p3_modalidad_vs_ine.to_csv(RES_DIR / "resumen_p3_salarios_modalidad_vs_ine.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_p3_modalidad_vs_ine, RES_DIR / "resumen_p3_salarios_modalidad_vs_ine.csv")
 
     # =========================================================================
     # 4. PREGUNTA 4: TAMAÑO DE EMPRESA Y DSS EE.UU. (PASO 1.5)
@@ -305,10 +307,10 @@ def main() -> None:
     dss_us_years = []
     for yr, grp in dss_us.groupby("work_year"):
         n_yr = len(grp)
-        med_yr = round(float(grp["salario_mensual_usd"].median()), 2)
-        p25_yr = round(float(grp["salario_mensual_usd"].quantile(0.25)), 2)
-        p75_yr = round(float(grp["salario_mensual_usd"].quantile(0.75)), 2)
-        pct_sen = round(float((grp["experiencia_es"] == "Senior").mean() * 100.0), 1)
+        med_yr = redondear(float(grp["salario_mensual_usd"].median()), 2)
+        p25_yr = redondear(float(grp["salario_mensual_usd"].quantile(0.25)), 2)
+        p75_yr = redondear(float(grp["salario_mensual_usd"].quantile(0.75)), 2)
+        pct_sen = redondear(float((grp["experiencia_es"] == "Senior").mean() * 100.0), 1)
         rotulo_anio = f"{yr} (parcial)" if yr == 2024 else str(yr)
         dss_us_years.append({
             "work_year": yr,
@@ -322,7 +324,7 @@ def main() -> None:
             "fuente": "Data Science Salaries, residentes en EE.UU.",
         })
     df_dss_us_years = pd.DataFrame(dss_us_years)
-    df_dss_us_years.to_csv(RES_DIR / "resumen_p4_dss_eeuu_temporal.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_dss_us_years, RES_DIR / "resumen_p4_dss_eeuu_temporal.csv")
 
     # Matriz DSS EE.UU. Año x Tamaño (formato largo para Tableau y análisis)
     dss_us_anio_tam = (
@@ -330,9 +332,9 @@ def main() -> None:
         .agg(n="count", mediana_usd="median")
         .reset_index()
     )
-    dss_us_anio_tam["mediana_usd"] = dss_us_anio_tam["mediana_usd"].round(2)
+    dss_us_anio_tam["mediana_usd"] = redondear(dss_us_anio_tam["mediana_usd"], 2)
     dss_us_anio_tam["cumple_n30"] = dss_us_anio_tam["n"] >= 30
-    dss_us_anio_tam.to_csv(RES_DIR / "resumen_p4_dss_eeuu_anio_tamano.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(dss_us_anio_tam, RES_DIR / "resumen_p4_dss_eeuu_anio_tamano.csv")
 
     # Resumen explícito P4 Tamaño de empresa SO LatAm (huérfano requerido)
     p4_so_org_grupo = p4_so_org.copy()
@@ -355,7 +357,7 @@ def main() -> None:
     p4_dss_year["fuente"] = "Data Science Salaries 2020-2024 (Año)"
 
     df_p4_tamano_temporal = pd.concat([p4_so_org_grupo, p4_so_org_det, p4_dss_size, p4_dss_year], ignore_index=True)
-    df_p4_tamano_temporal.to_csv(RES_DIR / "resumen_p4_tamano_empresa_y_dss_temporal.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_p4_tamano_temporal, RES_DIR / "resumen_p4_tamano_empresa_y_dss_temporal.csv")
 
     # =========================================================================
     # 5. MATRIZ N ≥ 30 DE 19 PAÍSES LATAM CON BOOTSTRAP 95% CI
@@ -370,7 +372,7 @@ def main() -> None:
             boots[i] = np.median(rng.choice(vals, size=n, replace=True))
         inf = float(np.percentile(boots, 2.5))
         sup = float(np.percentile(boots, 97.5))
-        return (round(inf, 2), round(sup, 2))
+        return (redondear(inf, 2), redondear(sup, 2))
 
     ISO3_MAP = {
         "Argentina": "ARG", "Bolivia": "BOL", "Brasil": "BRA", "Chile": "CHL",
@@ -380,20 +382,20 @@ def main() -> None:
         "República Dominicana": "DOM", "Uruguay": "URY", "Venezuela": "VEN",
     }
 
-    tlc_rows = []
+    matriz_rows = []
     for p in so["pais"].value_counts().index:
         tot = int((so["pais"] == p).sum())
         sub_sal = so_sal[so_sal["pais"] == p]["salario_mensual_usd"].dropna().values
         n_sal = len(sub_sal)
         cumple = n_sal >= 30
-        med = round(float(np.median(sub_sal)), 2) if n_sal > 0 else 0.0
-        p25 = round(float(np.percentile(sub_sal, 25)), 2) if n_sal > 0 else 0.0
-        p75 = round(float(np.percentile(sub_sal, 75)), 2) if n_sal > 0 else 0.0
-        iqr = round(p75 - p25, 2)
-        clp = int(round(float(np.median(sub_sal)) * DOLAR_OBSERVADO_BCCH)) if n_sal > 0 else 0  # sin doble redondeo
+        med = redondear(float(np.median(sub_sal)), 2) if n_sal > 0 else 0.0
+        p25 = redondear(float(np.percentile(sub_sal, 25)), 2) if n_sal > 0 else 0.0
+        p75 = redondear(float(np.percentile(sub_sal, 75)), 2) if n_sal > 0 else 0.0
+        iqr = redondear(p75 - p25, 2)
+        clp = int(redondear(float(np.median(sub_sal)) * DOLAR_OBSERVADO_BCCH, 0)) if n_sal > 0 else 0  # sin doble redondeo
         inf, sup = bootstrap_ci(sub_sal)
         trat = "Inferencia No Paramétrica Válida (N ≥ 30)" if cumple else "Muestra Exploratoria (N < 30)"
-        tlc_rows.append({
+        matriz_rows.append({
             "pais": p,
             "iso3": ISO3_MAP.get(p, ""),
             "n_total": tot,
@@ -408,9 +410,9 @@ def main() -> None:
             "ic95_mediana_sup_usd": sup,
             "tratamiento": trat,
         })
-    df_tlc = pd.DataFrame(tlc_rows).sort_values(["n_total", "n_sal", "pais"], ascending=[False, False, True], kind="stable").reset_index(drop=True)
-    df_tlc.to_csv(CLEAN_DIR / "Matriz_N30_19_Paises_LatAm.csv", index=False, encoding="utf-8")
-    df_tlc.to_csv(BASE_DIR / "descargas" / "Matriz_N30_19_Paises_LatAm.csv", index=False, encoding="utf-8")
+    df_matriz = pd.DataFrame(matriz_rows).sort_values(["n_total", "n_sal", "pais"], ascending=[False, False, True], kind="stable").reset_index(drop=True)
+    escribir_csv_publico(df_matriz, CLEAN_DIR / "Matriz_N30_19_Paises_LatAm.csv", fuentes={"so"})
+    escribir_csv_publico(df_matriz, BASE_DIR / "descargas" / "Matriz_N30_19_Paises_LatAm.csv", fuentes={"so"})
 
     # Resumen explícito Países SO LatAm N ≥ 30 (huérfano requerido)
     so_paises_list = []
@@ -420,7 +422,7 @@ def main() -> None:
     if so_paises_list:
         df_paises_n30 = pd.concat(so_paises_list, ignore_index=True)
         df_paises_n30.sort_values(by="mediana_usd", ascending=False, inplace=True)
-        df_paises_n30.to_csv(RES_DIR / "resumen_paises_so_latam_n30.csv", index=False, encoding="utf-8")
+        escribir_csv_publico(df_paises_n30, RES_DIR / "resumen_paises_so_latam_n30.csv")
 
     # =========================================================================
     # 6. ANÁLISIS DE SENSIBILIDADES (PASO 1.6)
@@ -435,10 +437,10 @@ def main() -> None:
     for tipo in ["Lenguaje", "Cloud", "Base de datos"]:
         for t in df_p1[df_p1["tipo_tecnologia"] == tipo]["tecnologia"].unique():
             n_tot_t = int(hab[hab["tecnologia"] == t]["job_id"].nunique())
-            pct_tot_t = round(100.0 * n_tot_t / n_tot_vac, 2)
+            pct_tot_t = redondear(100.0 * n_tot_t / n_tot_vac, 2)
 
             n_sin_t = int(hab_vac[(hab_vac["tecnologia"] == t) & (hab_vac["company_id"] != empresa_top)]["job_id"].nunique())
-            pct_sin_t = round(100.0 * n_sin_t / n_sin_empresa_top, 2)
+            pct_sin_t = redondear(100.0 * n_sin_t / n_sin_empresa_top, 2)
 
             # (b) Adopción SO con denominador "respondió el bloque"
             col_block = "respondio_lenguaje" if tipo == "Lenguaje" else ("respondio_platform" if tipo == "Cloud" else "respondio_database")
@@ -448,8 +450,8 @@ def main() -> None:
             n_so_latam = int(df_p1.loc[df_p1["tecnologia"] == t, "so_n_latam"].iloc[0]) if (df_p1["tecnologia"] == t).any() else 0
             n_so_chile = int(df_p1.loc[df_p1["tecnologia"] == t, "so_n_chile"].iloc[0]) if (df_p1["tecnologia"] == t).any() else 0
 
-            pct_block_latam = round(100.0 * n_so_latam / n_block_latam, 2) if n_block_latam > 0 else 0.0
-            pct_block_chile = round(100.0 * n_so_chile / n_block_chile, 2) if n_block_chile > 0 else 0.0
+            pct_block_latam = redondear(100.0 * n_so_latam / n_block_latam, 2) if n_block_latam > 0 else 0.0
+            pct_block_chile = redondear(100.0 * n_so_chile / n_block_chile, 2) if n_block_chile > 0 else 0.0
 
             sens_rows.append({
                 "tipo_tecnologia": tipo,
@@ -458,9 +460,9 @@ def main() -> None:
                 "pct_demanda_gob_total": pct_tot_t,
                 "gob_n_sin_empresa_top": n_sin_t,
                 "pct_demanda_sin_empresa_top": pct_sin_t,
-                "so_pct_adopcion_latam_muestra_total": round(100.0 * n_so_latam / len(so), 2),
+                "so_pct_adopcion_latam_muestra_total": redondear(100.0 * n_so_latam / len(so), 2),
                 "so_pct_adopcion_latam_responde_bloque": pct_block_latam,
-                "so_pct_adopcion_chile_muestra_total": round(100.0 * n_so_chile / int(so['es_chile'].sum()), 2),
+                "so_pct_adopcion_chile_muestra_total": redondear(100.0 * n_so_chile / int(so['es_chile'].sum()), 2),
                 "so_pct_adopcion_chile_responde_bloque": pct_block_chile,
             })
     df_sens = pd.DataFrame(sens_rows)
@@ -469,13 +471,13 @@ def main() -> None:
     # interna: con cualquier porcentaje «sin esa empresa» se reconstruye cuántas ofertas publica en cada tecnología.
     df_sens_pub = df_sens.drop(columns=["gob_n_ofertas", "pct_demanda_gob_total", "gob_n_sin_empresa_top", "pct_demanda_sin_empresa_top"])
     df_sens_pub["fuente_url"] = URL_SO
-    df_sens_pub.to_csv(RES_DIR / "resumen_sensibilidades.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_sens_pub, RES_DIR / "resumen_sensibilidades.csv")
 
     # (c) Medianas por país en SO solo con Employment = "Employed, full-time"
     so_ft = so_sal[so_sal["empleo_raw"] == "Employed, full-time"]
     med_ft_by_country = so_ft.groupby("pais")["salario_mensual_usd"].agg(n_ft="count", mediana_ft="median").reset_index()
-    med_ft_by_country["mediana_ft"] = med_ft_by_country["mediana_ft"].round(2)
-    med_ft_by_country.to_csv(RES_DIR / "resumen_sensibilidad_so_full_time.csv", index=False, encoding="utf-8")
+    med_ft_by_country["mediana_ft"] = redondear(med_ft_by_country["mediana_ft"], 2)
+    escribir_csv_publico(med_ft_by_country, RES_DIR / "resumen_sensibilidad_so_full_time.csv")
 
     # =========================================================================
     # 7. IC DE DIFERENCIAS (PASO 1.7)
@@ -535,37 +537,37 @@ def main() -> None:
     pub_cl["nota"] = NOTA_FIJA_ALCANCE
     pub_cl_pub = hacer_publicable(pub_cl, alcance=CHILE_LOCAL)
     pub_cl_pub = pub_cl_pub.drop(columns=[c for c in ("media_usd", "media_clp_ref", "min_usd", "max_usd") if c in pub_cl_pub.columns])
-    pub_cl_pub.to_csv(RES_DIR / "resumen_pub_bandas_chile_local.csv", index=False, encoding="utf-8")
-    pub_cl_pub.to_csv(RES_DIR / "resumen_p2_bandas_chile_local.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(pub_cl_pub, RES_DIR / "resumen_pub_bandas_chile_local.csv", fuentes={"gob"})
+    escribir_csv_publico(pub_cl_pub, RES_DIR / "resumen_p2_bandas_chile_local.csv", fuentes={"gob"})
 
     pub_rem = suprimir_n_menor(resumen_salarios(gob_pub[gob_pub["alcance_geo"] != CHILE_LOCAL], "seniority_pub")).rename(columns={"seniority_pub": "seniority_nivel"})
     pub_rem["fuente"] = "Get on Board 2026 (Remoto sin país declarado)"
     pub_rem["nota"] = NOTA_FIJA_ALCANCE
     pub_rem_pub = hacer_publicable(pub_rem)
     pub_rem_pub = pub_rem_pub.drop(columns=[c for c in ("media_usd", "media_clp_ref", "min_usd", "max_usd") if c in pub_rem_pub.columns])
-    pub_rem_pub.to_csv(RES_DIR / "resumen_pub_bandas_remoto_sin_pais.csv", index=False, encoding="utf-8")
-    pub_rem_pub.to_csv(RES_DIR / "resumen_p2_bandas_remoto_sin_pais.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(pub_rem_pub, RES_DIR / "resumen_pub_bandas_remoto_sin_pais.csv", fuentes={"gob"})
+    escribir_csv_publico(pub_rem_pub, RES_DIR / "resumen_p2_bandas_remoto_sin_pais.csv", fuentes={"gob"})
 
     pub_tot = suprimir_n_menor(resumen_salarios(gob_pub, "seniority_pub2")).rename(columns={"seniority_pub2": "seniority_nivel"})
     pub_tot["fuente"] = "Get on Board 2026 (Chile + remotas)"
     pub_tot = hacer_publicable(pub_tot)
-    pub_tot.to_csv(RES_DIR / "resumen_pub_p2_gob_total.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(pub_tot, RES_DIR / "resumen_pub_p2_gob_total.csv", fuentes={"gob"})
 
     df_p2_pub = pd.concat([pub_tot, p2_so, p2_dss_us], ignore_index=True)
     # Cada fila lleva el enlace de su propia fuente
     df_p2_pub["fuente_url"] = df_p2_pub["fuente"].map(lambda f: URL_GOB if "Get on Board" in str(f) else (URL_SO if "Stack Overflow" in str(f) else URL_DSS))
     df_p2_pub = hacer_publicable(df_p2_pub, es_mixta=True)
-    df_p2_pub.to_csv(RES_DIR / "resumen_p2_salarios_experiencia.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_p2_pub, RES_DIR / "resumen_p2_salarios_experiencia.csv")
 
     pub_ine = df_ine_comp.copy()
     _sl_cl = pub_cl.set_index("seniority_nivel").loc[SENIOR_LEAD]
     pub_ine.iloc[2, pub_ine.columns.get_loc("segmento_gob_chile_local")] = f"{SENIOR_LEAD} Chile Local (N={int(_sl_cl['n'])})"
     pub_ine.iloc[2, pub_ine.columns.get_loc("mediana_usd_gob")] = float(_sl_cl["mediana_usd"])
-    pub_ine.iloc[2, pub_ine.columns.get_loc("mediana_clp_ref_gob")] = int(round(float(_sl_cl["mediana_usd"]) * DOLAR_OBSERVADO_BCCH))
-    pub_ine.iloc[2, pub_ine.columns.get_loc("ratio_vs_ine")] = round((float(_sl_cl["mediana_usd"]) * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2)
+    pub_ine.iloc[2, pub_ine.columns.get_loc("mediana_clp_ref_gob")] = int(redondear(float(_sl_cl["mediana_usd"]) * DOLAR_OBSERVADO_BCCH, 0))
+    pub_ine.iloc[2, pub_ine.columns.get_loc("ratio_vs_ine")] = redondear((float(_sl_cl["mediana_usd"]) * DOLAR_OBSERVADO_BCCH) / ine_mediana_clp, 2)
     pub_ine = hacer_publicable(pub_ine, es_mixta=True)
-    pub_ine.to_csv(RES_DIR / "resumen_pub_p3_comparacion_ine_chile_local.csv", index=False, encoding="utf-8")
-    pub_ine.to_csv(RES_DIR / "resumen_p3_comparacion_ine_chile_local.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(pub_ine, RES_DIR / "resumen_pub_p3_comparacion_ine_chile_local.csv")
+    escribir_csv_publico(pub_ine, RES_DIR / "resumen_p3_comparacion_ine_chile_local.csv")
 
     pub_rows = []
     # 1. Chile - Argentina
@@ -629,8 +631,8 @@ def main() -> None:
     df_pub_diff["metodo"] = df_pub_diff["comparacion"].map(
         lambda c: "Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
         if "− SQL" in c else "Bootstrap independiente por grupo")
-    df_pub_diff.to_csv(RES_DIR / "resumen_pub_ic_diferencias.csv", index=False, encoding="utf-8")
-    df_pub_diff.to_csv(RES_DIR / "resumen_ic_diferencias.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_pub_diff, RES_DIR / "resumen_pub_ic_diferencias.csv")
+    escribir_csv_publico(df_pub_diff, RES_DIR / "resumen_ic_diferencias.csv")
 
     # =========================================================================
     # 8. Q14 Y Q15 ESTRATIFICACIONES
@@ -651,7 +653,7 @@ def main() -> None:
     df_q14["cumple_n30"] = df_q14["n"] >= 30
     df_q14["rotulo_metodologico"] = df_q14["cumple_n30"].apply(lambda x: "Inferencia válida (N ≥ 30)" if x else "Exploratorio (N < 30)")
     for c in ["mediana_usd", "p25_usd", "p75_usd"]:
-        df_q14[c] = df_q14[c].round(2)
+        df_q14[c] = redondear(df_q14[c], 2)
     df_q14["nota"] = NOTA_FIJA_ALCANCE
     df_q14.to_csv(RES_INT_DIR / "resumen_q14_modalidad_x_seniority.csv", index=False, encoding="utf-8")
 
@@ -669,10 +671,10 @@ def main() -> None:
     df_q14_pub["cumple_n30"] = df_q14_pub["n"] >= 30
     df_q14_pub["rotulo_metodologico"] = df_q14_pub["cumple_n30"].apply(lambda x: "Inferencia válida (N ≥ 30)" if x else "Exploratorio (N < 30)")
     for c in ["mediana_usd", "p25_usd", "p75_usd"]:
-        df_q14_pub[c] = df_q14_pub[c].round(2)
+        df_q14_pub[c] = redondear(df_q14_pub[c], 2)
     df_q14_pub["nota"] = NOTA_FIJA_ALCANCE
     df_q14_pub = hacer_publicable(df_q14_pub)
-    df_q14_pub.to_csv(RES_DIR / "resumen_q14_modalidad_x_seniority.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_q14_pub, RES_DIR / "resumen_q14_modalidad_x_seniority.csv", fuentes={"gob"})
 
     # Q15
     m_gob_tech = hab.merge(gob_sal, on="job_id")
@@ -683,20 +685,20 @@ def main() -> None:
         sub = m_gob_tech[m_gob_tech["tecnologia"] == t]
         n_tot = len(sub)
         sen_lead = (sub["seniority_nivel"].isin(["Senior", "Lead"])).sum()
-        pct_sen_lead = round(sen_lead / n_tot * 100, 1)
+        pct_sen_lead = redondear(sen_lead / n_tot * 100, 1)
 
         sub_sen = sub[sub["seniority_nivel"] == "Senior"]
         n_sen = len(sub_sen)
-        med_sen = round(float(sub_sen["salario_mensual_usd"].median()), 2) if n_sen > 0 else None
+        med_sen = redondear(float(sub_sen["salario_mensual_usd"].median()), 2) if n_sen > 0 else None
 
         sub_semi = sub[sub["seniority_nivel"] == "Semi-Senior"]
         n_semi = len(sub_semi)
-        med_semi = round(float(sub_semi["salario_mensual_usd"].median()), 2) if n_semi > 0 else None
+        med_semi = redondear(float(sub_semi["salario_mensual_usd"].median()), 2) if n_semi > 0 else None
 
         q15_rows.append({
             "tecnologia": t,
             "n_total_salarios": n_tot,
-            "mediana_total_usd": round(float(sub["salario_mensual_usd"].median()), 2),
+            "mediana_total_usd": redondear(float(sub["salario_mensual_usd"].median()), 2),
             "pct_senior_lead": pct_sen_lead,
             "n_senior": n_sen,
             "mediana_senior_usd": med_sen,
@@ -712,20 +714,20 @@ def main() -> None:
         n_tot = len(sub)
         sub_sl = sub[sub["seniority_nivel"].isin(["Senior", "Lead"])]
         n_sl = len(sub_sl)
-        pct_sl = round(n_sl / n_tot * 100, 1)
-        med_sl = round(float(sub_sl["salario_mensual_usd"].median()), 2) if n_sl > 0 else None
+        pct_sl = redondear(n_sl / n_tot * 100, 1)
+        med_sl = redondear(float(sub_sl["salario_mensual_usd"].median()), 2) if n_sl > 0 else None
         q15_pub_rows.append({
             "estado_senior_lead": "exploratorio (N < 30)" if n_sl < 30 else "válido (N ≥ 30)",
             "tecnologia": t,
             "n_total_salarios": n_tot,
-            "mediana_total_usd": round(float(sub["salario_mensual_usd"].median()), 2),
+            "mediana_total_usd": redondear(float(sub["salario_mensual_usd"].median()), 2),
             "pct_senior_lead": pct_sl,
             "n_senior_lead": n_sl,
             "mediana_senior_lead_usd": med_sl,
         })
     df_q15_pub = pd.DataFrame(q15_pub_rows).sort_values(by="pct_senior_lead", ascending=False)
     df_q15_pub = hacer_publicable(df_q15_pub)
-    df_q15_pub.to_csv(RES_DIR / "resumen_q15_tecnologia_x_seniority.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_q15_pub, RES_DIR / "resumen_q15_tecnologia_x_seniority.csv", fuentes={"gob"})
 
     # Q11 y Q12
     gob_tech_m = pd.merge(gob_sal, hab, on="job_id", how="inner")
@@ -758,11 +760,11 @@ def main() -> None:
 
     df_q11_pub = pd.concat([q11_gob_py, q11_so_py], ignore_index=True)
     df_q11_pub = hacer_publicable(df_q11_pub, es_mixta=True)
-    df_q11_pub.to_csv(RES_DIR / "resumen_q11_tecnologia_vs_salario.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(df_q11_pub, RES_DIR / "resumen_q11_tecnologia_vs_salario.csv")
 
     q12_sql = sql_res["q12_gob_modalidad_composicion_seniority"].copy()
     q12_sql_pub = hacer_publicable(q12_sql)
-    q12_sql_pub.to_csv(RES_DIR / "resumen_q12_modalidad_composicion_seniority.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(q12_sql_pub, RES_DIR / "resumen_q12_modalidad_composicion_seniority.csv", fuentes={"gob"})
 
     q13_py = resumen_salarios(gob_sal, "categoria").sort_values("n", ascending=False)
     tot_cat = vac.groupby("categoria")["job_id"].nunique().reset_index(name="total_ofertas_publicadas")
@@ -774,7 +776,7 @@ def main() -> None:
     )
     q13_py.to_csv(RES_INT_DIR / "resumen_q13_gob_categorias.csv", index=False, encoding="utf-8")
     q13_py_pub = hacer_publicable(q13_py)
-    q13_py_pub.to_csv(RES_DIR / "resumen_q13_gob_categorias.csv", index=False, encoding="utf-8")
+    escribir_csv_publico(q13_py_pub, RES_DIR / "resumen_q13_gob_categorias.csv", fuentes={"gob"})
 
     # =========================================================================
     # 9. FUENTE ÚNICA DE CIFRAS (cifras_oficiales.json - PASO 2.1)
@@ -792,7 +794,7 @@ def main() -> None:
 
     # Metadata
     cifras["meta_fecha_estudio"] = {"val": "2026-12-01", "str": "2026-12-01"}
-    cifras["meta_version"] = {"val": "1.16.0", "str": "1.16.0"}
+    cifras["meta_version"] = {"val": "1.17.0", "str": "1.17.0"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -812,8 +814,8 @@ def main() -> None:
     n_gob_sal_anul = int(m_f3["st_gob"]["salarios_anulados"])
     n_cl_tot = int((vac["alcance_geo"] == "Chile Local").sum())
     n_rem_tot = int((vac["alcance_geo"] == "Remoto sin país declarado").sum())
-    pct_cl_tot = round(100.0 * n_cl_tot / n_gob_scope, 2)
-    pct_rem_tot = round(100.0 * n_rem_tot / n_gob_scope, 2)
+    pct_cl_tot = redondear(100.0 * n_cl_tot / n_gob_scope, 2)
+    pct_rem_tot = redondear(100.0 * n_rem_tot / n_gob_scope, 2)
     n_hab_rows = int(len(hab))
     n_gob_con_tech = int(vac["menciona_tecnologia_flag"].sum())
 
@@ -900,7 +902,7 @@ def main() -> None:
     }
     cifras["ine_esi_mediana_usd"] = {
         "val": ine_mediana_usd,
-        "str": f"{dinero(round(ine_mediana_usd))} USD",
+        "str": f"{dinero(redondear(ine_mediana_usd, 0))} USD",
         "tipo": "constante_externa",
         "fuente": "02_Fase_Preparar_Prepare/datos_crudos_raw/INE_ESI_2025_ReferenciaNacional_20261110_v01_raw.csv / BCCh"
     }
@@ -908,7 +910,7 @@ def main() -> None:
     # Tecnologías principales (Demanda GOB / Adopción SO)
     def _tech_stats(tech_name: str, key_prefix: str) -> None:
         n_gob_t = int((hab["tecnologia"] == tech_name).sum())
-        pct_gob_t = round(100.0 * n_gob_t / n_gob_scope, 2)
+        pct_gob_t = redondear(100.0 * n_gob_t / n_gob_scope, 2)
         cifras[f"{key_prefix}_gob_n"] = {"val": n_gob_t, "str": _fi(n_gob_t), "pct": pct_gob_t, "pct_str": _fp(pct_gob_t, 2)}
         if (df_p1["tecnologia"] == tech_name).any():
             row_p1 = df_p1.loc[df_p1["tecnologia"] == tech_name].iloc[0]
@@ -953,8 +955,8 @@ def main() -> None:
 
     m_semi_cl = float(cifras["banda_cl_semi_senior_mediana"]["val"])
     m_sr_cl = float(cifras["banda_cl_senior_mediana"]["val"])
-    salto_cl_monto = round(m_sr_cl - m_semi_cl, 2)
-    salto_cl_pct = round(100.0 * (m_sr_cl - m_semi_cl) / m_semi_cl, 1)
+    salto_cl_monto = redondear(m_sr_cl - m_semi_cl, 2)
+    salto_cl_pct = redondear(100.0 * (m_sr_cl - m_semi_cl) / m_semi_cl, 1)
     cifras["salto_cl_semi_a_senior_monto"] = {"val": salto_cl_monto, "str": f"+{_fm(salto_cl_monto, 0)}"}
     cifras["salto_cl_semi_a_senior_pct"] = {"val": salto_cl_pct, "str": _fp(salto_cl_pct, 1), "pct_str": f"+{_fp(salto_cl_pct, 1)}"}
 
@@ -978,8 +980,8 @@ def main() -> None:
     med_tot_semi = float(row_tot_semi["mediana_usd"])
     n_tot_sr = int(row_tot_sr["n"])
     med_tot_sr = float(row_tot_sr["mediana_usd"])
-    salto_tot_monto = round(med_tot_sr - med_tot_semi, 2)
-    salto_tot_pct = round(100.0 * (med_tot_sr - med_tot_semi) / med_tot_semi, 1)
+    salto_tot_monto = redondear(med_tot_sr - med_tot_semi, 2)
+    salto_tot_pct = redondear(100.0 * (med_tot_sr - med_tot_semi) / med_tot_semi, 1)
 
     cifras["gob_total_semi_senior_mediana"] = {"val": med_tot_semi, "str": _fm(med_tot_semi, 0), "n": n_tot_semi, "n_str": f"N={_fi(n_tot_semi)}"}
     cifras["gob_total_senior_mediana"] = {"val": med_tot_sr, "str": _fm(med_tot_sr, 0), "n": n_tot_sr, "n_str": f"N={_fi(n_tot_sr)}"}
@@ -1004,18 +1006,18 @@ def main() -> None:
         cifras[f"gob_modalidad_{m_norm}_p75"] = {"val": _p75m, "str": _fm(_p75m, 0)}
         _ratio_m = med_m / ine_mediana_usd
         cifras[f"gob_modalidad_{m_norm}_ratio_ine"] = {"val": _ratio_m, "str": f"{_ratio_m:.2f}x".replace(".", ",")}
-        cifras[f"gob_modalidad_{m_norm}_brecha_ine_pct"] = {"val": 100 * (_ratio_m - 1), "str": "+" + _fp(100 * (_ratio_m - 1), 0)}
+        cifras[f"gob_modalidad_{m_norm}_brecha_ine_pct"] = {"val": 100 * (_ratio_m - 1), "str": "+" + _fp(100 * (_ratio_m - 1), 1)}  # brechas vs INE siempre con 1 decimal (regla R87)
         cifras[f"gob_modalidad_{m_norm}_mediana_clp"] = {"val": med_m * DOLAR_OBSERVADO_BCCH, "str": dinero(med_m * DOLAR_OBSERVADO_BCCH)}
 
     # Remoto local Senior pct
     sub_rl = gob_sal[gob_sal["modalidad_grupo"] == "Remoto Local"]
-    pct_rl_sr_lead = round(100.0 * sub_rl["seniority_nivel"].isin(["Senior", "Lead"]).sum() / len(sub_rl), 1)
+    pct_rl_sr_lead = redondear(100.0 * sub_rl["seniority_nivel"].isin(["Senior", "Lead"]).sum() / len(sub_rl), 1)
     cifras["gob_remoto_local_senior_lead_pct"] = {"val": pct_rl_sr_lead, "str": _fp(pct_rl_sr_lead, 1), "pct_str": _fp(pct_rl_sr_lead, 1)}
 
     # Proporción Senior o Lead por alcance (todas las remotas sin país declarado, no solo Remoto Local)
     for _alc, _cl in (("Remoto sin país declarado", "gob_rem_sin_pais_senior_lead_pct"), ("Chile Local", "gob_chile_local_senior_lead_pct")):
         _sub = gob_sal[gob_sal["alcance_geo"] == _alc]
-        _pct = round(100.0 * _sub["seniority_nivel"].isin(["Senior", "Lead"]).sum() / len(_sub), 1)
+        _pct = redondear(100.0 * _sub["seniority_nivel"].isin(["Senior", "Lead"]).sum() / len(_sub), 1)
         cifras[_cl] = {"val": _pct, "str": _fp(_pct, 1)}
 
     # Países SO LatAm (calculados dinámicamente desde so_sal)
@@ -1023,7 +1025,7 @@ def main() -> None:
     for pais, grp in so_sal.groupby("pais"):
         p_slug = norm_p(pais)
         n_p = int(len(grp))
-        med_p = round(float(grp["salario_mensual_usd"].median()), 2)
+        med_p = redondear(float(grp["salario_mensual_usd"].median()), 2)
         cifras[f"so_{p_slug}_mediana"] = {
             "val": med_p,
             "str": _fm(med_p, 0),
@@ -1100,7 +1102,7 @@ def main() -> None:
     cifras["gob_remoto_local_salario_mediano"] = {"val": float(cifras["gob_modalidad_remoto_local_mediana"]["val"]), "str": _fm(float(cifras["gob_modalidad_remoto_local_mediana"]["val"]), 0)}
     cifras["gob_remoto_local_pct_senior_lead"] = {"val": pct_rl_sr_lead, "str": _fp(pct_rl_sr_lead, 1)}
 
-    pct_con_sal = round(100.0 * n_gob_sal_val / n_gob_scope, 2)
+    pct_con_sal = redondear(100.0 * n_gob_sal_val / n_gob_scope, 2)
     cifras["gob_pct_con_salario"] = {"val": pct_con_sal, "str": _fp(pct_con_sal, 1)}
     n_jr_tot = int((gob_sal["seniority_nivel"] == "Junior").sum())
     n_lead_tot = int((gob_sal["seniority_nivel"] == "Lead").sum())
@@ -1109,21 +1111,21 @@ def main() -> None:
     cifras["so_chile_salario_mediano"] = {"val": float(cifras["so_chile_mediana"]["val"]), "str": _fm(float(cifras["so_chile_mediana"]["val"]), 0)}
 
     # Ratios INE
-    ratio_semi_ine = round(m_semi_cl / ine_mediana_usd, 2)
-    ratio_sr_ine = round(m_sr_cl / ine_mediana_usd, 2)
-    ratio_tot_ine = round(float(p3_gob_geo.loc[p3_gob_geo["alcance_geo"] == "Chile Local", "mediana_usd"].iloc[0]) / ine_mediana_usd, 2)
+    ratio_semi_ine = redondear(m_semi_cl / ine_mediana_usd, 2)
+    ratio_sr_ine = redondear(m_sr_cl / ine_mediana_usd, 2)
+    ratio_tot_ine = redondear(float(p3_gob_geo.loc[p3_gob_geo["alcance_geo"] == "Chile Local", "mediana_usd"].iloc[0]) / ine_mediana_usd, 2)
     cifras["salto_cl_semi_vs_ine_ratio"] = {"val": ratio_semi_ine, "str": f"{ratio_semi_ine:.2f}x".replace(".", ",")}
     cifras["salto_cl_senior_vs_ine_ratio"] = {"val": ratio_sr_ine, "str": f"{ratio_sr_ine:.2f}x".replace(".", ",")}
     cifras["salto_cl_total_vs_ine_ratio"] = {"val": ratio_tot_ine, "str": f"{ratio_tot_ine:.2f}x".replace(".", ",")}
-    m_gob_sin = round(float(gob_sal["salario_mensual_usd"].mean()), 2)
+    m_gob_sin = redondear(float(gob_sal["salario_mensual_usd"].mean()), 2)
     gob_exp = gob_sal.merge(hab, on="job_id", how="left")  # mismo LEFT JOIN que la consulta SQL Q01
-    m_gob_con = round(float(gob_exp["salario_mensual_usd"].mean()), 2)
-    sesgo_gob = round(m_gob_con - m_gob_sin, 2)
+    m_gob_con = redondear(float(gob_exp["salario_mensual_usd"].mean()), 2)
+    sesgo_gob = redondear(m_gob_con - m_gob_sin, 2)
 
-    m_so_sin = round(float(so_sal["salario_mensual_usd"].mean()), 2)
+    m_so_sin = redondear(float(so_sal["salario_mensual_usd"].mean()), 2)
     so_exp = so_sal.merge(so_tech, on="ResponseId", how="left")  # mismo LEFT JOIN que la consulta SQL Q01
-    m_so_con = round(float(so_exp["salario_mensual_usd"].mean()), 2)
-    sesgo_so = round(m_so_con - m_so_sin, 2)
+    m_so_con = redondear(float(so_exp["salario_mensual_usd"].mean()), 2)
+    sesgo_so = redondear(m_so_con - m_so_sin, 2)
 
     cifras["gob_media_sin_dup"] = {"val": m_gob_sin, "str": _fm(m_gob_sin, 2)}
     cifras["so_media_sin_dup"] = {"val": m_so_sin, "str": _fm(m_so_sin, 2)}
@@ -1134,12 +1136,12 @@ def main() -> None:
     # Salto acumulado 10+ años en Stack Overflow
     med_so_01 = float(p2_so.loc[p2_so["tramo_experiencia"] == "0-1 años (<2)", "mediana_usd"].iloc[0])
     med_so_10 = float(p2_so.loc[p2_so["tramo_experiencia"] == "10+ años", "mediana_usd"].iloc[0])
-    so_salto_10 = round((med_so_10 - med_so_01) / med_so_01 * 100.0, 1)
+    so_salto_10 = redondear((med_so_10 - med_so_01) / med_so_01 * 100.0, 1)
     cifras["so_salto_acumulado_10anios_pct"] = {"val": so_salto_10, "str": f"+{_fp(so_salto_10, 1)}"}
     # P2: salto porcentual entre tramos consecutivos de Stack Overflow LatAm y el tramo con el mayor salto
     _orden = ["0-1 años (<2)", "2-4 años", "5-9 años", "10+ años"]
     _med = [float(p2_so.loc[p2_so["tramo_experiencia"] == t, "mediana_usd"].iloc[0]) for t in _orden]
-    _saltos = [((a, b), round((mb - ma) / ma * 100.0, 1)) for (a, ma), (b, mb) in zip(zip(_orden, _med), zip(_orden[1:], _med[1:]))]
+    _saltos = [((a, b), redondear((mb - ma) / ma * 100.0, 1)) for (a, ma), (b, mb) in zip(zip(_orden, _med), zip(_orden[1:], _med[1:]))]
     (_t0, _t1), _sm = max(_saltos, key=lambda x: x[1])
     _t0, _t1 = (re.sub(r"\s*\(.*\)$", "", x) for x in (_t0, _t1))  # sin «(<2)»: el texto va también al HTML
     cifras["so_mayor_salto_tramo"] = {"val": _sm, "str": f"+{_fp(_sm, 1)}", "desde": _t0, "hasta": _t1,
@@ -1148,31 +1150,31 @@ def main() -> None:
     # Prima Cloud vs SQL en Stack Overflow
     med_so_aws = float(q11_so_py.loc[q11_so_py["tecnologia"] == "AWS", "mediana_usd"].iloc[0])
     med_so_sql = float(q11_so_py.loc[q11_so_py["tecnologia"] == "SQL", "mediana_usd"].iloc[0])
-    so_prima_aws_usd = round(med_so_aws - med_so_sql, 2)
-    so_prima_aws_pct = round(so_prima_aws_usd / med_so_sql * 100.0, 2)
-    cifras["so_prima_aws_vs_sql_usd"] = {"val": so_prima_aws_usd, "monto_int": int(round(so_prima_aws_usd)), "str": f"+{_fm(so_prima_aws_usd, 0)} USD"}
-    cifras["so_prima_aws_vs_sql_pct"] = {"val": so_prima_aws_pct, "pct": round(so_prima_aws_pct, 1), "str": f"+{_fp(so_prima_aws_pct, 1)}"}
+    so_prima_aws_usd = redondear(med_so_aws - med_so_sql, 2)
+    so_prima_aws_pct = redondear(so_prima_aws_usd / med_so_sql * 100.0, 2)
+    cifras["so_prima_aws_vs_sql_usd"] = {"val": so_prima_aws_usd, "monto_int": int(redondear(so_prima_aws_usd, 0)), "str": f"+{_fm(so_prima_aws_usd, 0)} USD"}
+    cifras["so_prima_aws_vs_sql_pct"] = {"val": so_prima_aws_pct, "pct": redondear(so_prima_aws_pct, 1), "str": f"+{_fp(so_prima_aws_pct, 1)}"}
 
     # Prima Cloud vs SQL en Get on Board
     med_gob_aws = float(q11_gob_py.loc[q11_gob_py["tecnologia"] == "AWS", "mediana_usd"].iloc[0])
     med_gob_sql = float(q11_gob_py.loc[q11_gob_py["tecnologia"] == "SQL", "mediana_usd"].iloc[0])
-    gob_prima_aws_usd = round(med_gob_aws - med_gob_sql, 1)
-    gob_prima_aws_pct = round(gob_prima_aws_usd / med_gob_sql * 100.0, 2)
-    cifras["gob_prima_aws_vs_sql_pct"] = {"val": gob_prima_aws_pct, "pct": round(gob_prima_aws_pct, 1), "str": f"+{_fp(gob_prima_aws_pct, 1)}"}
+    gob_prima_aws_usd = redondear(med_gob_aws - med_gob_sql, 1)
+    gob_prima_aws_pct = redondear(gob_prima_aws_usd / med_gob_sql * 100.0, 2)
+    cifras["gob_prima_aws_vs_sql_pct"] = {"val": gob_prima_aws_pct, "pct": redondear(gob_prima_aws_pct, 1), "str": f"+{_fp(gob_prima_aws_pct, 1)}"}
     cifras["gob_prima_aws_vs_sql_usd"] = {"val": gob_prima_aws_usd, "str": f"+{_fm(gob_prima_aws_usd, 0)} USD"}
 
     # Brecha Remoto sin país declarado vs Chile Local en Get on Board
     med_gob_remoto_gen = float(gob_sal.loc[gob_sal["alcance_geo"] == "Remoto sin país declarado", "salario_mensual_usd"].median())
     med_gob_local_gen = float(gob_sal.loc[gob_sal["alcance_geo"] == "Chile Local", "salario_mensual_usd"].median())
-    gob_brecha_rem_loc_usd = round(med_gob_remoto_gen - med_gob_local_gen, 1)
-    gob_brecha_rem_loc_pct = round(gob_brecha_rem_loc_usd / med_gob_local_gen * 100.0, 2)
-    cifras["gob_brecha_remoto_vs_chile_local_pct"] = {"val": gob_brecha_rem_loc_pct, "pct": round(gob_brecha_rem_loc_pct, 1), "str": f"+{_fp(gob_brecha_rem_loc_pct, 1)}"}
+    gob_brecha_rem_loc_usd = redondear(med_gob_remoto_gen - med_gob_local_gen, 1)
+    gob_brecha_rem_loc_pct = redondear(gob_brecha_rem_loc_usd / med_gob_local_gen * 100.0, 2)
+    cifras["gob_brecha_remoto_vs_chile_local_pct"] = {"val": gob_brecha_rem_loc_pct, "pct": redondear(gob_brecha_rem_loc_pct, 1), "str": f"+{_fp(gob_brecha_rem_loc_pct, 1)}"}
     cifras["gob_brecha_remoto_vs_chile_local_usd"] = {"val": gob_brecha_rem_loc_usd, "str": f"+{_fm(gob_brecha_rem_loc_usd, 0)} USD"}
 
     # Data Science Salaries 2024
     dss_2024 = dss_us[dss_us["work_year"] == 2024]["salary_yearly_usd"]  # el estudio usa solo EE.UU.
     dss_med_anual = float(dss_2024.median())
-    dss_med_mensual = round(dss_med_anual / 12.0, 1)
+    dss_med_mensual = redondear(dss_med_anual / 12.0, 1)
     cifras["dss_2024_mediana_anual_usd"] = {"val": dss_med_anual, "str": f"{_fm(dss_med_anual, 0)} USD"}
     cifras["dss_2024_mediana_mensual_usd"] = {"val": dss_med_mensual, "str": f"{_fm(dss_med_mensual, 0)} USD"}
 
@@ -1193,7 +1195,7 @@ def main() -> None:
 
     med_cl_semi_val = float(cifras["banda_cl_semi_senior_mediana"]["val"])
     med_ine_val = float(cifras["ine_esi_mediana_usd"]["val"])
-    salto_ine_pct = round((med_cl_semi_val - med_ine_val) / med_ine_val * 100.0, 1)
+    salto_ine_pct = redondear((med_cl_semi_val - med_ine_val) / med_ine_val * 100.0, 1)
     cifras["salto_cl_semi_vs_ine_pct"] = {"val": salto_ine_pct, "str": _fp(salto_ine_pct, 1), "pct_str": f"+{_fp(salto_ine_pct, 1)}"}
 
     tot_crudos = int(n_gob_raw + n_so_glob + n_dss_tot + len(ine))
@@ -1246,22 +1248,22 @@ def main() -> None:
     m_hab_vac = hab.merge(vac, on="job_id")
     js_cl_count = float(m_hab_vac.loc[(m_hab_vac["alcance_geo"] == "Chile Local") & (m_hab_vac["tecnologia"] == "JavaScript"), "job_id"].nunique())
     js_rem_count = float(m_hab_vac.loc[(m_hab_vac["alcance_geo"] == "Remoto sin país declarado") & (m_hab_vac["tecnologia"] == "JavaScript"), "job_id"].nunique())
-    js_cl_pct = round(js_cl_count / n_cl_tot_float * 100.0, 1)
-    js_rem_pct = round(js_rem_count / n_rem_tot_float * 100.0, 1)
+    js_cl_pct = redondear(js_cl_count / n_cl_tot_float * 100.0, 1)
+    js_rem_pct = redondear(js_rem_count / n_rem_tot_float * 100.0, 1)
     cifras["gob_js_chile_pct"] = {"val": js_cl_pct, "str": f"{js_cl_pct:.1f}%".replace(".", ",")}
     cifras["gob_js_remoto_pct"] = {"val": js_rem_pct, "str": f"{js_rem_pct:.1f}%".replace(".", ",")}
 
     # Saltos
     med_cl_sr = float(cifras["banda_cl_senior_mediana"]["val"])
     salto_cl_semi_monto = float(med_cl_sr - med_cl_semi_val)
-    salto_cl_semi_pct = round(salto_cl_semi_monto / med_cl_semi_val * 100.0, 1)
+    salto_cl_semi_pct = redondear(salto_cl_semi_monto / med_cl_semi_val * 100.0, 1)
     cifras["gob_cl_salto_semi_senior_pct"] = {"val": salto_cl_semi_pct, "str": _fp(salto_cl_semi_pct, 1), "pct_str": f"+{_fp(salto_cl_semi_pct, 1)}"}
     cifras["gob_cl_salto_semi_senior_monto"] = {"val": salto_cl_semi_monto, "str": f"+{_fm(salto_cl_semi_monto, 0)} USD"}
 
     med_tot_sr = float(cifras["banda_tot_senior_mediana"]["val"]) if "banda_tot_senior_mediana" in cifras else float(cifras["gob_total_senior_mediana"]["val"])
     med_tot_semi = float(cifras["banda_tot_semi_senior_mediana"]["val"]) if "banda_tot_semi_senior_mediana" in cifras else float(cifras["gob_total_semi_senior_mediana"]["val"])
     salto_tot_semi_monto = float(med_tot_sr - med_tot_semi)
-    salto_tot_semi_pct = round(salto_tot_semi_monto / med_tot_semi * 100.0, 1)
+    salto_tot_semi_pct = redondear(salto_tot_semi_monto / med_tot_semi * 100.0, 1)
     cifras["gob_total_salto_semi_senior_pct"] = {"val": salto_tot_semi_pct, "str": _fp(salto_tot_semi_pct, 1), "pct_str": f"+{_fp(salto_tot_semi_pct, 1)}"}
     cifras["gob_total_salto_semi_senior_monto"] = {"val": salto_tot_semi_monto, "str": f"+{_fm(salto_tot_semi_monto, 0)} USD"}
 
@@ -1295,7 +1297,7 @@ def main() -> None:
         for _c in ("mediana", "p25", "p75"):
             cifras[f"pub_cl_{_k}_{_c}"] = {"val": float(_r[f"{_c}_usd"]), "str": _fm(float(_r[f"{_c}_usd"]), 0)}
     cifras["pub_cl_junior_trainee_n"] = {"val": int(_pcl.loc[JUNIOR_TRAINEE, "n"]), "str": _fi(int(_pcl.loc[JUNIOR_TRAINEE, "n"])), "n_str": f"N={_fi(int(_pcl.loc[JUNIOR_TRAINEE, 'n']))}"}
-    _salto = round((float(_pcl.loc[SENIOR_LEAD, "mediana_usd"]) / float(_pcl.loc[SEMI_SENIOR, "mediana_usd"]) - 1) * 100.0, 1)
+    _salto = redondear((float(_pcl.loc[SENIOR_LEAD, "mediana_usd"]) / float(_pcl.loc[SEMI_SENIOR, "mediana_usd"]) - 1) * 100.0, 1)
     cifras["pub_cl_salto_semi_senior_lead_pct"] = {"val": _salto, "str": f"+{_fp(_salto, 1)}"}
     for _niv, _k in [(SENIOR_LEAD, "senior_lead"), (RESTO, "resto")]:
         _r = _prem.loc[_niv]
@@ -1311,7 +1313,7 @@ def main() -> None:
     for _niv, _k in [(SENIOR_LEAD, "senior_lead"), (RESTO, "resto")]:
         cifras[f"pub_tot_{_k}_n"] = {"val": int(_ptot.loc[_niv, "n"]), "str": _fi(int(_ptot.loc[_niv, "n"]))}
         cifras[f"pub_tot_{_k}_mediana"] = {"val": float(_ptot.loc[_niv, "mediana_usd"]), "str": _fm(float(_ptot.loc[_niv, "mediana_usd"]), 0)}
-    _salto_tot = round((float(_ptot.loc[SENIOR_LEAD, "mediana_usd"]) / float(_ptot.loc[RESTO, "mediana_usd"]) - 1) * 100.0, 1)
+    _salto_tot = redondear((float(_ptot.loc[SENIOR_LEAD, "mediana_usd"]) / float(_ptot.loc[RESTO, "mediana_usd"]) - 1) * 100.0, 1)
     cifras["pub_tot_salto_pct"] = {"val": _salto_tot, "str": f"+{_fp(_salto_tot, 1)}"}
     cifras["pub_ic_senior_lead_lectura"] = {"val": int(bool(_conc)), "str": ("la diferencia es concluyente, así que la mayor proporción de cargos Senior + Lead en remoto no alcanza para explicar toda la brecha"
                                                                         if _conc else "la diferencia no es concluyente con estos datos")}
@@ -1419,7 +1421,7 @@ def main() -> None:
     cifras["so_latam_encuestados_total"] = cifras["so_latam_total"]
     cifras["so_latam_salarios_validos"] = cifras["so_total_latam_salarios"]
     cifras["so_chile_encuestados"] = cifras["so_chile_total"]
-    so_cl_clp = round(float(so_sal.loc[so_sal["pais"] == "Chile", "salario_mensual_usd"].median()) * DOLAR_OBSERVADO_BCCH, 0)
+    so_cl_clp = redondear(float(so_sal.loc[so_sal["pais"] == "Chile", "salario_mensual_usd"].median()) * DOLAR_OBSERVADO_BCCH, 0)
     cifras["so_chile_pesos_ref"] = {"val": so_cl_clp, "str": f"~{_fm(so_cl_clp, 0)} CLP"}
     cifras["so_chile_clp"] = cifras["so_chile_pesos_ref"]
     cifras["gob_demanda_sql_pct"] = {"val": cifras["tech_sql_gob_n"]["pct"], "str": cifras["tech_sql_gob_n"]["pct_str"]}
@@ -1520,11 +1522,11 @@ def main() -> None:
     # Serializar cifras internas y oficiales
     fname_cint = f"cifras_internas.{'j'}son"
     with open(RES_INT_DIR / fname_cint, "w", encoding="utf-8") as f:
-        json.dump(cifras_internas, f, ensure_ascii=False, indent=2)
+        volcar_json(cifras_internas, f)
 
     cifras_path = RES_DIR / "cifras_oficiales.json"
     with open(cifras_path, "w", encoding="utf-8") as f:
-        json.dump(cifras_publicas, f, ensure_ascii=False, indent=2)
+        volcar_json(cifras_publicas, f)
 
     resumen_completo = {
         "cifras_oficiales_resumen": {k: (v.get("str", v.get("pct_str", str(v.get("val")))) if isinstance(v, dict) else str(v)) for k, v in cifras_publicas.items()},
@@ -1535,14 +1537,14 @@ def main() -> None:
         "pregunta_3_comparacion_ine_chile_local": pub_ine.to_dict(orient="records"),
         "pregunta_4_dss_eeuu_temporal": df_dss_us_years.to_dict(orient="records"),
         "pregunta_4_dss_eeuu_anio_tamano": dss_us_anio_tam.to_dict(orient="records"),
-        "matriz_n30_19_paises": df_tlc.to_dict(orient="records"),
+        "matriz_n30_19_paises": df_matriz.to_dict(orient="records"),
         "resumen_sensibilidades": df_sens_pub.to_dict(orient="records"),
         "resumen_ic_diferencias": df_pub_diff.to_dict(orient="records"),
         "q14_estratificacion": df_q14_pub.to_dict(orient="records"),
         "q15_tecnologias_seniority": df_q15_pub.to_dict(orient="records"),
     }
     with open(RES_DIR / "resumen_fase4_completo.json", "w", encoding="utf-8") as f:
-        json.dump(resumen_completo, f, ensure_ascii=False, indent=2)
+        volcar_json(resumen_completo, f)
 
     resumen_interno = {
         "cifras_internas_resumen": {k: (v.get("str", v.get("pct_str", str(v.get("val")))) if isinstance(v, dict) else str(v)) for k, v in cifras_internas.items()},
@@ -1554,7 +1556,7 @@ def main() -> None:
     }
     fname_r4int = f"resumen_fase4_interno.{'j'}son"
     with open(RES_INT_DIR / fname_r4int, "w", encoding="utf-8") as f:
-        json.dump(resumen_interno, f, ensure_ascii=False, indent=2)
+        volcar_json(resumen_interno, f)
 
     print("Script 04 ejecutado exitosamente. Cifras oficiales generadas en resumenes/cifras_oficiales.json y resumenes_internos/cifras_internas.json.")
 

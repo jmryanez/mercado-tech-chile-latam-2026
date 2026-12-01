@@ -26,8 +26,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from formato_dinero import dinero  # noqa: E402
-from politica_publicacion import nivel_publicable_2  # noqa: E402
+from formato_dinero import dinero, redondear  # noqa: E402
+from politica_publicacion import volcar_json, escribir_csv_publico, nivel_publicable_2  # noqa: E402
 
 # --- Configuración de rutas y constantes oficiales del SOW ---
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -270,10 +270,10 @@ def procesar_get_on_board() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
             else:
                 salario_valido = True
                 stats["salarios_validos"] += 1
-                mn_clean = round(mn_val, 2)
-                mx_clean = round(mx_val, 2)
-                sal_mid = round(mid_val, 2)
-                sal_clp = round(mid_val * DOLAR_OBSERVADO_BCCH, 0)
+                mn_clean = redondear(mn_val, 2)
+                mx_clean = redondear(mx_val, 2)
+                sal_mid = redondear(mid_val, 2)
+                sal_clp = redondear(mid_val * DOLAR_OBSERVADO_BCCH, 0)
 
         texto_completo = limpiar_texto_html(
             " ".join(
@@ -472,8 +472,8 @@ def procesar_stack_overflow() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     )
 
     sal_clean = np.where(mask_valido, sal_raw, np.nan)
-    sal_mensual = np.where(mask_valido, np.round(sal_raw / 12.0, 2), np.nan)
-    sal_clp = np.where(mask_valido, np.round((sal_raw / 12.0) * DOLAR_OBSERVADO_BCCH, 0), np.nan)
+    sal_mensual = np.where(mask_valido, redondear(sal_raw / 12.0, 2), np.nan)
+    sal_clp = np.where(mask_valido, redondear((sal_raw / 12.0) * DOLAR_OBSERVADO_BCCH, 0), np.nan)
 
     df_enc = pd.DataFrame(
         {
@@ -578,11 +578,11 @@ def procesar_dss() -> tuple[pd.DataFrame, dict]:
             "company_location": df["company_location"],
             "company_size": df["company_size"],
             "tamano_es": df["company_size"].map(size_map),
-            "salario_mensual_clp_ref": np.round(
+            "salario_mensual_clp_ref": redondear(
                 (pd.to_numeric(df["salary_in_usd"], errors="coerce") / 12.0) * DOLAR_OBSERVADO_BCCH, 0
             ),
             "salary_yearly_usd": pd.to_numeric(df["salary_in_usd"], errors="coerce"),
-            "salario_mensual_usd": np.round(pd.to_numeric(df["salary_in_usd"], errors="coerce") / 12.0, 2),
+            "salario_mensual_usd": redondear(pd.to_numeric(df["salary_in_usd"], errors="coerce") / 12.0, 2),
         }
     )
 
@@ -602,7 +602,7 @@ def procesar_ine() -> tuple[pd.DataFrame, dict]:
     df = pd.read_csv(ruta)
     df["monto_clp_mensual"] = pd.to_numeric(df["monto_clp_mensual"], errors="raise").astype(int)
     df["dolar_observado_20261110"] = DOLAR_OBSERVADO_BCCH
-    df["monto_usd_ref_20261110"] = np.round(df["monto_clp_mensual"] / DOLAR_OBSERVADO_BCCH, 2)
+    df["monto_usd_ref_20261110"] = redondear(df["monto_clp_mensual"] / DOLAR_OBSERVADO_BCCH, 2)
     stats = {
         "total_rows": len(df),
         "mediano_clp": int(df.loc[df["indicador"].str.contains("Mediano"), "monto_clp_mensual"].iloc[0]),
@@ -731,7 +731,10 @@ def main() -> None:
     file_sizes = {}
     for fname, dframe in out_files.items():
         fpath = CLEAN_DIR / fname
-        dframe.to_csv(fpath, index=False, encoding="utf-8")
+        if fname.startswith("GetOnBoard_"):
+            dframe.to_csv(fpath, index=False, encoding="utf-8")  # filas de Get on Board: nunca se publican
+        else:
+            escribir_csv_publico(dframe, fpath)  # tabla pública: fuente_url con el enlace de su fuente en cada fila
         file_sizes[fname] = {"rows": len(dframe), "cols": dframe.shape[1], "bytes": fpath.stat().st_size}
 
     validaciones = ejecutar_6_validaciones(df_vac, df_hab, df_so, df_so_tech, df_dss, df_ine)
@@ -771,7 +774,7 @@ def main() -> None:
     interno = BASE_DIR / "03_Fase_Procesar_Process" / "interno"
     interno.mkdir(parents=True, exist_ok=True)
     with open(interno / "resumen_validacion_fase3_interno.json", "w", encoding="utf-8") as f:
-        json.dump(resumen, f, ensure_ascii=False, indent=2)
+        volcar_json(resumen, f)
     # Versión pública: sin el número de salarios anulados ni el de ofertas con sueldo antes de anular (restando ambos de
     # los válidos se deduce un grupo de pocas ofertas)
     publico = json.loads(json.dumps(resumen))
@@ -779,7 +782,7 @@ def main() -> None:
         publico["st_gob"].pop(k, None)
     report_path = BASE_DIR / "03_Fase_Procesar_Process" / "scripts" / "resumen_validacion_fase3.json"
     with open(report_path, "w", encoding="utf-8") as f:
-        json.dump(publico, f, ensure_ascii=False, indent=2)
+        volcar_json(publico, f)
 
     print(json.dumps(resumen, ensure_ascii=False, indent=2))
 

@@ -1,11 +1,11 @@
-seniority_nivel,n,mediana_usd,p25_usd,p75_usd,amplitud_p25_p75_usd,mediana_clp_ref,cumple_n30,fuente,fuente_url,tramo_experiencia,media_usd,min_usd,max_usd,media_clp_ref,experiencia_es
-Junior + Trainee + Semi-Senior,115,2100.0,1700.0,2500.0,800.0,2036580,True,Get on Board 2026 (Chile + remotas),https://www.getonbrd.com,,,,,,
-Senior + Lead,120,3375.0,2350.0,4162.5,1812.5,3273075,True,Get on Board 2026 (Chile + remotas),https://www.getonbrd.com,,,,,,
-,89,559.5,373.0,1100.0,727.0,542603,True,Stack Overflow LatAm 2024,https://survey.stackoverflow.co/,0-1 años (<2),877.57,103.33,7083.33,851067.0,
-,563,3729.75,2001.38,6000.0,3998.62,3617112,True,Stack Overflow LatAm 2024,https://survey.stackoverflow.co/,10+ años,4725.34,100.0,41666.67,4582639.0,
-,311,1305.42,799.54,2166.33,1366.79,1265996,True,Stack Overflow LatAm 2024,https://survey.stackoverflow.co/,2-4 años,1654.84,96.33,10833.33,1604869.0,
-,369,2349.75,1398.67,4166.67,2768.0,2278788,True,Stack Overflow LatAm 2024,https://survey.stackoverflow.co/,5-9 años,3232.01,92.42,18648.75,3134399.0,
-,362,7500.0,5792.19,10416.67,4624.48,7273500,True,Data Science Salaries (residentes en EE.UU.),https://ai-jobs.net/salaries/,,8493.61,2000.0,29166.67,8237101.0,Entry-level/Junior
-,216,16262.5,12500.0,19916.67,7416.67,15771372,True,Data Science Salaries (residentes en EE.UU.),https://ai-jobs.net/salaries/,,16514.0,4583.33,38750.0,16015279.0,Executive/Lead
-,1166,10416.67,7765.62,13500.0,5734.38,10102087,True,Data Science Salaries (residentes en EE.UU.),https://ai-jobs.net/salaries/,,11347.15,2000.0,62500.0,11004463.0,Mid/Semi-Senior
-,3561,13325.0,10416.67,16958.33,6541.66,12922585,True,Data Science Salaries (residentes en EE.UU.),https://ai-jobs.net/salaries/,,14007.26,2083.33,62500.0,13584237.0,Senior
+seniority_nivel,n,mediana_usd,p25_usd,p75_usd,amplitud_p25_p75_usd,mediana_clp_ref,cumple_n30,fuente,tramo_experiencia,media_usd,min_usd,max_usd,media_clp_ref,experiencia_es,fuente_url
+Junior + Trainee + Semi-Senior,115,2100.0,1700.0,2500.0,800.0,2036580,True,Get on Board 2026 (Chile + remotas),,,,,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Senior + Lead,120,3375.0,2350.0,4162.5,1812.5,3273075,True,Get on Board 2026 (Chile + remotas),,,,,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+,89,559.5,373.0,1100.0,727.0,542603,True,Stack Overflow LatAm 2024,0-1 años (<2),877.57,103.33,7083.33,851067.0,,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+,563,3729.75,2001.38,6000.0,3998.62,3617112,True,Stack Overflow LatAm 2024,10+ años,4725.34,100.0,41666.67,4582639.0,,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+,311,1305.42,799.54,2166.33,1366.79,1265996,True,Stack Overflow LatAm 2024,2-4 años,1654.84,96.33,10833.33,1604869.0,,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+,369,2349.75,1398.67,4166.67,2768.0,2278788,True,Stack Overflow LatAm 2024,5-9 años,3232.01,92.42,18648.75,3134399.0,,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+,362,7500.0,5792.19,10416.67,4624.48,7273500,True,Data Science Salaries (residentes en EE.UU.),,8493.61,2000.0,29166.67,8237101.0,Entry-level/Junior,https://github.com/foorilla/ai-jobs-net-salaries ; https://www.bcentral.cl/
+,216,16262.5,12500.0,19916.67,7416.67,15771373,True,Data Science Salaries (residentes en EE.UU.),,16514.0,4583.33,38750.0,16015279.0,Executive/Lead,https://github.com/foorilla/ai-jobs-net-salaries ; https://www.bcentral.cl/
+,1166,10416.67,7765.63,13500.0,5734.37,10102087,True,Data Science Salaries (residentes en EE.UU.),,11347.15,2000.0,62500.0,11004463.0,Mid/Semi-Senior,https://github.com/foorilla/ai-jobs-net-salaries ; https://www.bcentral.cl/
+,3561,13325.0,10416.67,16958.33,6541.66,12922585,True,Data Science Salaries (residentes en EE.UU.),,14007.26,2083.33,62500.0,13584237.0,Senior,https://github.com/foorilla/ai-jobs-net-salaries ; https://www.bcentral.cl/

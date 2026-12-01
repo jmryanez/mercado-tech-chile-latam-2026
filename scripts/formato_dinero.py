@@ -23,3 +23,43 @@ def dinero(v, dec: int = 0) -> str:
         cero = cuerpo.strip("0,.") == ""
     signo = "-" if v < 0 and not cero else ""
     return f"{signo}${cuerpo}"
+
+
+def redondear(obj, dec: int = 2):
+    """Redondeo único del portafolio (regla R87, ronda 21): mitad hacia arriba sobre el valor decimal escrito, igual que
+    dinero(). Sustituye a .round() de pandas, que redondea al par sobre el valor binario (3063,545 → 3063,54) y hacía que
+    la misma mediana apareciera como 3063,54 en unas tablas y 3063,55 en otras. Acepta números, Series y DataFrames."""
+    from decimal import Decimal, ROUND_HALF_UP
+    import math
+
+    def _uno(v):
+        if v is None:
+            return v
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            return v
+        if math.isnan(f) or math.isinf(f):
+            return f
+        q = Decimal(repr(f)).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP)
+        return float(q)
+
+    try:
+        import pandas as pd
+    except ImportError:  # pragma: no cover
+        pd = None
+    if pd is not None and isinstance(obj, pd.DataFrame):
+        out = obj.copy()
+        for c in out.columns:
+            if pd.api.types.is_float_dtype(out[c]):
+                out[c] = out[c].map(_uno).astype(float)
+        return out
+    try:
+        import numpy as np
+        if isinstance(obj, np.ndarray):
+            return np.vectorize(_uno, otypes=[float])(obj) if obj.size else obj.astype(float)
+    except ImportError:  # pragma: no cover
+        pass
+    if pd is not None and isinstance(obj, pd.Series):
+        return obj.map(_uno).astype(float) if pd.api.types.is_numeric_dtype(obj) else obj
+    return _uno(obj)

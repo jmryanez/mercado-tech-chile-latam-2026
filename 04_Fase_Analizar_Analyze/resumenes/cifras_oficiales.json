@@ -4,8 +4,8 @@
     "str": "2026-12-01"
   },
   "meta_version": {
-    "val": "1.16.0",
-    "str": "1.16.0"
+    "val": "1.17.0",
+    "str": "1.17.0"
   },
   "dolar_observado_bcch": {
     "val": 969.8,
@@ -407,7 +407,7 @@
   },
   "gob_modalidad_presencial_brecha_ine_pct": {
     "val": 220.88764653869194,
-    "str": "+221%"
+    "str": "+220,9%"
   },
   "gob_modalidad_presencial_mediana_clp": {
     "val": 2182050.0,
@@ -433,7 +433,7 @@
   },
   "gob_modalidad_hibrido_brecha_ine_pct": {
     "val": 228.01848312844064,
-    "str": "+228%"
+    "str": "+228,0%"
   },
   "gob_modalidad_hibrido_mediana_clp": {
     "val": 2230540.0,
@@ -459,7 +459,7 @@
   },
   "gob_modalidad_remoto_local_brecha_ine_pct": {
     "val": 434.8127442311532,
-    "str": "+435%"
+    "str": "+434,8%"
   },
   "gob_modalidad_remoto_local_mediana_clp": {
     "val": 3636750.0,
@@ -485,7 +485,7 @@
   },
   "gob_modalidad_remoto_total_brecha_ine_pct": {
     "val": 270.8035026669329,
-    "str": "+271%"
+    "str": "+270,8%"
   },
   "gob_modalidad_remoto_total_mediana_clp": {
     "val": 2521480.0,
@@ -607,7 +607,7 @@
     "n_str": "N=22"
   },
   "so_uruguay_mediana": {
-    "val": 6416.41,
+    "val": 6416.42,
     "str": "$6.416",
     "n": 36,
     "n_str": "N=36"
@@ -681,7 +681,7 @@
     "grupo": "empresas medianas (100-999 empleados)"
   },
   "so_tamano_pequena_mediana": {
-    "val": 1799.16,
+    "val": 1799.17,
     "str": "$1.799",
     "n": 622,
     "n_str": "N=622",
@@ -1330,8 +1330,8 @@
     "str": "22"
   },
   "archivo_stackoverflow_latam_2024_bytes": {
-    "val": 609017,
-    "str": "609.017 bytes"
+    "val": 762047,
+    "str": "762.047 bytes"
   },
   "archivo_stackoverflow_tecnologias_2024_filas": {
     "val": 31759,
@@ -1342,8 +1342,8 @@
     "str": "6"
   },
   "archivo_stackoverflow_tecnologias_2024_bytes": {
-    "val": 1532423,
-    "str": "1.532.423 bytes"
+    "val": 2739276,
+    "str": "2.739.276 bytes"
   },
   "archivo_datasciencesalaries_2020_2024_filas": {
     "val": 6599,
@@ -1354,8 +1354,8 @@
     "str": "14"
   },
   "archivo_datasciencesalaries_2020_2024_bytes": {
-    "val": 977184,
-    "str": "977.184 bytes"
+    "val": 1478719,
+    "str": "1.478.719 bytes"
   },
   "archivo_ine_esi_2025_referencianacional_filas": {
     "val": 2,
@@ -1366,8 +1366,8 @@
     "str": "9"
   },
   "archivo_ine_esi_2025_referencianacional_bytes": {
-    "val": 625,
-    "str": "625 bytes"
+    "val": 738,
+    "str": "738 bytes"
   },
   "gob_tecnologias_catalogo_n": {
     "val": 37,

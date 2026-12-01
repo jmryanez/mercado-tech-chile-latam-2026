@@ -6,7 +6,7 @@
       "n_total": 1375,
       "n_sal": 673,
       "cumple_n30": true,
-      "med_usd": 2020.2,
+      "med_usd": 2020.3,
       "p25_usd": 1087.8,
       "p75_usd": 3729.8,
       "iqr_usd": 2641.9,
@@ -52,7 +52,7 @@
       "n_sal": 83,
       "cumple_n30": true,
       "med_usd": 2500.0,
-      "p25_usd": 1110.2,
+      "p25_usd": 1110.3,
       "p75_usd": 4529.4,
       "iqr_usd": 3419.1,
       "med_clp": 2424500,
@@ -71,7 +71,7 @@
       "p75_usd": 4264.9,
       "iqr_usd": 2179.8,
       "med_clp": 2971026,
-      "ic95_mediana_inf_usd": 2382.9,
+      "ic95_mediana_inf_usd": 2383.0,
       "ic95_mediana_sup_usd": 3700.8,
       "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
     },
@@ -186,7 +186,7 @@
       "n_total": 39,
       "n_sal": 12,
       "cumple_n30": false,
-      "med_usd": 2331.2,
+      "med_usd": 2331.3,
       "p25_usd": 1603.3,
       "p75_usd": 8083.3,
       "iqr_usd": 6480.0,
@@ -202,7 +202,7 @@
       "n_sal": 17,
       "cumple_n30": false,
       "med_usd": 1218.6,
-      "p25_usd": 650.2,
+      "p25_usd": 650.3,
       "p75_usd": 4335.2,
       "iqr_usd": 3684.9,
       "med_clp": 1181779,
@@ -278,7 +278,7 @@
       "cumple_n30": false,
       "med_usd": 887.2,
       "p25_usd": 595.2,
-      "p75_usd": 1512.2,
+      "p75_usd": 1512.3,
       "iqr_usd": 917.1,
       "med_clp": 860377,
       "ic95_mediana_inf_usd": null,
@@ -387,7 +387,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 500.0,
       "ic95_mediana_sup_usd": 673.42,
-      "fuente_url": "https://survey.stackoverflow.co/2024"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -404,7 +404,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 1168.0,
       "ic95_mediana_sup_usd": 1408.83,
-      "fuente_url": "https://survey.stackoverflow.co/2024"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -421,7 +421,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 2148.08,
       "ic95_mediana_sup_usd": 2641.92,
-      "fuente_url": "https://survey.stackoverflow.co/2024"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -438,12 +438,13 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 3496.67,
       "ic95_mediana_sup_usd": 4005.83,
-      "fuente_url": "https://survey.stackoverflow.co/2024"
+      "fuente_url": "https://survey.stackoverflow.co/2024/"
     }
   ],
   "validacion_matrix": [
     {
       "tipo": "1. Tipo de datos (Data type)",
+      "fuentes_validadas": "Get on Board, Stack Overflow, Data Science Salaries e INE",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Salarios convertidos a numérico, fechas a AAAA-MM-DD (America/Santiago), identificadores a entero y banderas booleanas estrictas.",
       "poblacion": "72.797 registros crudos",
@@ -453,6 +454,7 @@
     },
     {
       "tipo": "2. Rango de datos (Data range)",
+      "fuentes_validadas": "Get on Board y Stack Overflow",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Ventana de publicación 2026-01-01 a 2026-11-10; piso salarial propio de $500 USD mensuales en GOB; salarios anuales entre $1.000 y $500.000 USD en SO LatAm.",
       "poblacion": "3.074 SO LatAm / 679 GOB",
@@ -462,6 +464,7 @@
     },
     {
       "tipo": "3. Restricción de datos (Data constraints)",
+      "fuentes_validadas": "Get on Board y Stack Overflow",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Claves únicas (job_id y ResponseId), categorías permitidas de modalidad y seniority, y exactamente los países LatAm definidos.",
       "poblacion": "679 vacantes / 3.074 encuestados",
@@ -471,6 +474,7 @@
     },
     {
       "tipo": "4. Coherencia de datos (Data consistency)",
+      "fuentes_validadas": "Get on Board y Stack Overflow",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Salario mínimo ≤ salario máximo en cada oferta e integridad referencial de las tablas 1:N; tipo de cambio único de referencia ($969,80 CLP/USD).",
       "poblacion": "235 vacantes con salario GOB",
@@ -480,6 +484,7 @@
     },
     {
       "tipo": "5. Estructura de datos (Data structure)",
+      "fuentes_validadas": "Get on Board y Stack Overflow",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Limpieza de etiquetas y entidades HTML, nombres de columna en snake_case y separación de multivalores en tablas largas 1:N.",
       "poblacion": "679 vacantes (1.749 filas 1:N) / 3.074 encuestados (31.759 filas 1:N)",
@@ -489,6 +494,7 @@
     },
     {
       "tipo": "6. Validación del código (Code validation)",
+      "fuentes_validadas": "Get on Board y Stack Overflow",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Revisión de lo que los formularios y la API de origen aceptaron sin validar: salarios bajo el piso en GOB y valores horarios o fuera de escala en SO.",
       "poblacion": "3.074 SO LatAm / 679 GOB",
@@ -511,7 +517,8 @@
       "med_clp": 1959238,
       "ic95_mediana_inf_usd": 1864.83,
       "ic95_mediana_sup_usd": 2148.08,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "México",
@@ -524,9 +531,10 @@
       "p75_usd": 4151.56,
       "iqr_usd": 2803.81,
       "med_clp": 2553037,
-      "ic95_mediana_inf_usd": 2282.12,
+      "ic95_mediana_inf_usd": 2282.13,
       "ic95_mediana_sup_usd": 2696.8,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Argentina",
@@ -541,7 +549,8 @@
       "med_clp": 2868993,
       "ic95_mediana_inf_usd": 2309.42,
       "ic95_mediana_sup_usd": 3939.88,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Colombia",
@@ -556,7 +565,8 @@
       "med_clp": 2424500,
       "ic95_mediana_inf_usd": 1471.92,
       "ic95_mediana_sup_usd": 3616.75,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Chile",
@@ -569,9 +579,10 @@
       "p75_usd": 4264.89,
       "iqr_usd": 2179.81,
       "med_clp": 2971026,
-      "ic95_mediana_inf_usd": 2382.95,
+      "ic95_mediana_inf_usd": 2382.96,
       "ic95_mediana_sup_usd": 3700.75,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Uruguay",
@@ -579,14 +590,15 @@
       "n_total": 94,
       "n_sal": 36,
       "cumple_n30": true,
-      "med_usd": 6416.41,
+      "med_usd": 6416.42,
       "p25_usd": 4102.63,
       "p75_usd": 8018.5,
       "iqr_usd": 3915.87,
       "med_clp": 6222639,
       "ic95_mediana_inf_usd": 5625.0,
       "ic95_mediana_sup_usd": 7710.42,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Perú",
@@ -601,7 +613,8 @@
       "med_clp": 2134045,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Venezuela",
@@ -616,7 +629,8 @@
       "med_clp": 969800,
       "ic95_mediana_inf_usd": 666.67,
       "ic95_mediana_sup_usd": 1666.67,
-      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)"
+      "tratamiento": "Inferencia No Paramétrica Válida (N ≥ 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Ecuador",
@@ -631,7 +645,8 @@
       "med_clp": 1454700,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Costa Rica",
@@ -646,7 +661,8 @@
       "med_clp": 5911940,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "República Dominicana",
@@ -661,7 +677,8 @@
       "med_clp": 2185687,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Guatemala",
@@ -676,7 +693,8 @@
       "med_clp": 2181488,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Paraguay",
@@ -691,7 +709,8 @@
       "med_clp": 2260846,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Bolivia",
@@ -706,7 +725,8 @@
       "med_clp": 1181779,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Cuba",
@@ -721,7 +741,8 @@
       "med_clp": 945555,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Nicaragua",
@@ -731,12 +752,13 @@
       "cumple_n30": false,
       "med_usd": 3000.0,
       "p25_usd": 1425.0,
-      "p75_usd": 4691.66,
-      "iqr_usd": 3266.66,
+      "p75_usd": 4691.67,
+      "iqr_usd": 3266.67,
       "med_clp": 2909400,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "El Salvador",
@@ -746,12 +768,13 @@
       "cumple_n30": false,
       "med_usd": 4200.0,
       "p25_usd": 2875.0,
-      "p75_usd": 5541.66,
-      "iqr_usd": 2666.66,
+      "p75_usd": 5541.67,
+      "iqr_usd": 2666.67,
       "med_clp": 4073160,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Panamá",
@@ -766,7 +789,8 @@
       "med_clp": 3636750,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "pais": "Honduras",
@@ -775,13 +799,14 @@
       "n_sal": 7,
       "cumple_n30": false,
       "med_usd": 887.17,
-      "p25_usd": 595.16,
+      "p25_usd": 595.17,
       "p75_usd": 1512.25,
-      "iqr_usd": 917.09,
+      "iqr_usd": 917.08,
       "med_clp": 860377,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     }
   ],
   "q14_modalidad_x_seniority": [

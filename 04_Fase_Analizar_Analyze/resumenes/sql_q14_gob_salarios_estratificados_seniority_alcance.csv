@@ -1,6 +1,6 @@
-seniority_nivel,alcance_geo,n,cumple_n30,fuente_url,media_mensual_usd
-Junior + Trainee,Chile Local,14,0,https://www.getonbrd.com,
-Junior + Trainee + Semi-Senior,Remoto sin país declarado,36,1,https://www.getonbrd.com,
-Semi-Senior,Chile Local,65,1,https://www.getonbrd.com,
-Senior + Lead,Chile Local,58,1,https://www.getonbrd.com,
-Senior + Lead,Remoto sin país declarado,62,1,https://www.getonbrd.com,
+seniority_nivel,alcance_geo,n,cumple_n30,media_mensual_usd,fuente_url
+Junior + Trainee,Chile Local,14,0,,https://www.getonbrd.com
+Junior + Trainee + Semi-Senior,Remoto sin país declarado,36,1,,https://www.getonbrd.com
+Semi-Senior,Chile Local,65,1,,https://www.getonbrd.com
+Senior + Lead,Chile Local,58,1,,https://www.getonbrd.com
+Senior + Lead,Remoto sin país declarado,62,1,,https://www.getonbrd.com

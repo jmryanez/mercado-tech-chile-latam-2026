@@ -1316,13 +1316,13 @@
       border: 1px solid rgba(59, 130, 246, 0.35);
       color: #60A5FA;
     }
-    .badge-tlc-ok {
+    .badge-n30-ok {
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.4);
       color: #34D399;
       font-weight: 700;
     }
-    .badge-tlc-warn {
+    .badge-n30-warn {
       background: rgba(245, 158, 11, 0.15);
       border: 1px solid rgba(245, 158, 11, 0.4);
       color: #FBBF24;
@@ -1794,8 +1794,9 @@
         <li><strong>Experiencia:</strong> en Get on Board la mediana salarial sube {{pub_tot_salto_pct.str}} hacia el grupo Senior + Lead (mediana {{pub_tot_senior_lead_mediana.str}} USD).</li>
         <li><strong>Remoto:</strong> en el grupo Senior + Lead de Get on Board, las ofertas remotas sin país declarado tienen una mediana {{pub_ic_senior_lead_diff.str}} USD mayor que Chile Local (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}], concluyente).</li>
       </ul>
-      <p class="hero-fuente">Ofertas: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10) • Encuesta: Stack Overflow Developer Survey 2024 • Referencia nacional: INE ESI 2025</p>
     </div>
+
+    <p class="vis-fuente" data-fuentes-auto></p>
   </section>
 
   <!-- STATS STRIP (INTERACTIVE HYPERLINKS & BUTTONS) -->
@@ -1817,7 +1818,7 @@
         <div class="stat-number">{{pub_tot_salto_pct.str}}</div>
         <div class="stat-label">Salto a Senior + Lead (Total GOB)</div>
         <span class="stat-badge">{{pub_tot_resto_mediana.str}} a {{pub_tot_senior_lead_mediana.str}} USD Mediana</span>
-        <div class="stat-cta-hint"><a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">https://www.getonbrd.com</a> ↓</div>
+        <div class="stat-cta-hint">Ver bandas salariales ↓</div>
       </a>
       <a href="#explorador-datos" class="stat-card stat-clickable" data-tab="tab-integridad" onclick="openDataExplorer('tab-integridad'); return false;" role="button" tabindex="0" title="Ver matriz de validación y reglas de integridad 1:N">
         <div class="stat-number">Sin PII</div>
@@ -1826,6 +1827,8 @@
         <div class="stat-cta-hint">Ver matriz de validación ↓</div>
       </a>
     </div>
+
+    <p class="vis-fuente" data-fuentes-auto></p>
   </section>
 
   <!-- METODOLOGÍA: LAS 6 FASES DE GOOGLE -->
@@ -1853,7 +1856,7 @@
           📈 Bandas Salariales & Saltos % <span class="tab-count">{{pub_tot_salto_pct.str}} Senior + Lead</span>
         </button>
         <button class="explorer-tab-btn" id="btn-tab-integridad" aria-controls="tab-integridad" onclick="switchExplorerTab('tab-integridad')" role="tab" aria-selected="false">
-          🛡️ Integridad Relacional & Privacidad <span class="tab-count">7 Validaciones</span>
+          🛡️ Integridad Relacional & Privacidad <span class="tab-count">6 Validaciones</span>
         </button>
       </div>
 
@@ -1887,9 +1890,11 @@
           <p><strong>¿Por qué no aparecen las ofertas de Get on Board una por una?</strong> Los términos de uso de la API pública de <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> no permiten ofrecer sus ofertas como dataset. Por eso este portafolio publica solo estadísticas agregadas: los hallazgos y gráficos de este sitio, el <a href="https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026" target="_blank" rel="noopener noreferrer">dataset agregado en Kaggle</a> y el <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios" target="_blank" rel="noopener noreferrer">tablero en Tableau Public</a>. Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</p>
           <p>El archivo original de la descarga se conserva fuera del repositorio y se puede verificar con su huella sha256, publicada en DATA_LICENSES.md. El script que hizo la descarga está en el repositorio (02_Fase_Preparar_Prepare/scripts/02_descargar_getonboard.py).</p>
         </div>
+
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
 
-      <!-- TAB 2: MATRIZ MUESTRAL TLC N ≥ 30 (PAISES LATAM) -->
+      <!-- TAB 2: MATRIZ MUESTRAL N ≥ 30 (PAISES LATAM) -->
       <div class="explorer-tab-pane" id="tab-muestral" role="tabpanel" aria-labelledby="btn-tab-muestral">
         <div style="margin-bottom: 1.25rem;">
           <h3 style="font-size: 1.15rem; font-weight: 700; color: #F9FAFB; margin-bottom: 0.4rem;">
@@ -1905,37 +1910,37 @@
           <div class="dt-search-group">
             <div class="dt-input-wrapper">
               <span class="dt-search-icon">🔍</span>
-              <input type="text" id="tlcSearch" class="dt-input" placeholder="Buscar país..." aria-label="Buscar país en la matriz muestral" oninput="filterTlcTable()">
+              <input type="text" id="n30Search" class="dt-input" placeholder="Buscar país..." aria-label="Buscar país en la matriz muestral" oninput="filterN30Table()">
             </div>
-            <select id="tlcStatusFilter" class="dt-select" aria-label="Filtrar países según la regla N ≥ 30" onchange="filterTlcTable()">
+            <select id="n30StatusFilter" class="dt-select" aria-label="Filtrar países según la regla N ≥ 30" onchange="filterN30Table()">
               <option value="ALL">Estado: Todos los Países ({{so_latam_paises_total.str}} LatAm)</option>
               <option value="OK">✓ Cumplen N_sal ≥ 30 ({{so_paises_n30_n.str}} Países con Inferencia)</option>
               <option value="WARN">⚠ Muestra Exploratoria N_sal < 30 ({{so_paises_bajo_n30_n.str}} Países)</option>
             </select>
           </div>
           <div class="dt-filters-group">
-            <button class="dt-btn-action" onclick="exportTlcCSV()">📥 Exportar Matriz CSV</button>
+            <button class="dt-btn-action" onclick="exportN30CSV()">📥 Exportar Matriz CSV</button>
           </div>
         </div>
 
         <!-- TABLE -->
         <div class="dt-table-wrapper">
-          <table class="dt-table" id="tlcTable">
+          <table class="dt-table" id="n30Table">
             <thead>
               <tr>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('pais')">País <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('n_total')">Muestra Total (N) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('n_sal')">Salarios Válidos (N_sal) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('cumple_n30')">Regla N ≥ 30 <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('med_usd')">Mediana USD / Mes <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('p25_usd')">Rango Intercuartílico (p25–p75 USD) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('iqr_usd')">Amplitud IQR USD <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('med_clp')">Mediana CLP (Ref. {{dolar_observado_bcch.str}}) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortTlcTable('ic95_mediana_inf_usd')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){sortTlcTable('ic95_mediana_inf_usd');event.preventDefault();}">IC 95% Mediana (USD) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('pais')">País <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('n_total')">Muestra Total (N) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('n_sal')">Salarios Válidos (N_sal) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('cumple_n30')">Regla N ≥ 30 <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('med_usd')">Mediana USD / Mes <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('p25_usd')">Rango Intercuartílico (p25–p75 USD) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('iqr_usd')">Amplitud IQR USD <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('med_clp')">Mediana CLP (Ref. {{dolar_observado_bcch.str}}) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('ic95_mediana_inf_usd')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){sortN30Table('ic95_mediana_inf_usd');event.preventDefault();}">IC 95% Mediana (USD) <span class="sort-icon">↕</span></th>
                 <th scope="col">Tratamiento Metodológico Google</th>
               </tr>
             </thead>
-            <tbody id="tlcTableBody">
+            <tbody id="n30TableBody">
               <!-- Rendered via JS -->
             </tbody>
           </table>
@@ -1944,6 +1949,8 @@
         <div class="callout-box">
           <strong>Directriz Metodológica de Google Data Analytics:</strong> En la inferencia de compensaciones, solo {{so_paises_n30_n.val}} países cuentan con un tamaño muestral de salarios válidos N_sal ≥ 30 ({{so_paises_n30_lista.str}}). Los restantes {{so_paises_bajo_n30_n.val}} países presentan un tamaño menor a {{umbral_n30_n.val}} respuestas salariales ({{so_paises_bajo30_lista.str}}). Según la regla N ≥ 30 del curso, estos países se clasifican estrictamente como <em>Muestra Exploratoria (N < 30)</em> para no sacar conclusiones con muestras demasiado pequeñas.
         </div>
+
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
 
       <!-- TAB 3: BANDAS SALARIALES Y SALTOS % -->
@@ -2003,6 +2010,8 @@
         <div class="callout-box">
           <strong>Fundamento Estadístico Google Data Analytics:</strong> En distribuciones de ingresos con asimetría positiva (sesgo a la derecha), la media aritmética sobreestima sistemáticamente la remuneración típica de mercado. Por ello, el análisis se sustenta en la <strong>mediana</strong> y el <strong>rango intercuartílico (p25–p75)</strong>, que son menos sensibles que la media a ofertas atípicas.
         </div>
+
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
 
       <!-- TAB 4: INTEGRIDAD RELACIONAL 1:N Y 6 VALIDACIONES -->
@@ -2012,7 +2021,7 @@
             Matriz de Integridad Relacional 1:N y los 6 Tipos Formales de Validación de Datos
           </h3>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
-            Protocolo de aseguramiento de calidad ejecutado en la Fase 3 (Procesar) según los estándares del Curso 4 de Google Data Analytics. Incluye el control matemático de duplicación en joins relacionales 1:N y el cumplimiento de la <strong>protección ética de datos sin PII</strong>.
+            Protocolo de aseguramiento de calidad ejecutado en la Fase 3 (Procesar) según los 6 tipos de validación del Curso 5 de Google Data Analytics. Incluye el control matemático de duplicación en joins relacionales 1:N y el cumplimiento de la <strong>protección ética de datos sin PII</strong>.
           </p>
         </div>
 
@@ -2024,7 +2033,7 @@
           <table class="dt-table" id="valTable">
             <thead>
               <tr>
-                <th scope="col">Tipo de Validación (Curso 4)</th>
+                <th scope="col">Tipo de Validación (Curso 5)</th>
                 <th scope="col">Ámbito Geográfico / País</th>
                 <th scope="col">Definición y Regla Aplicada</th>
                 <th scope="col">Población Validada</th>
@@ -2042,9 +2051,13 @@
         <div class="callout-box">
           <strong>Auditoría de Integridad Relacional 1:N (SQL):</strong> Una oferta o un encuestado con varias tecnologías se repite en varias filas de la tabla larga (relación 1:N): en <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> las {{gob_total_scope.val}} vacantes únicas generan {{gob_habilidades_rows.str}} filas vacante × tecnología, y en Stack Overflow LatAm {{so_latam_total.str}} encuestados generan {{so_tecnologias_rows.str}} filas encuestado × tecnología. Si el promedio salarial se calcula sobre esa tabla larga, cada persona pesa tantas veces como tecnologías declara: en Stack Overflow LatAm el promedio sube {{so_sesgo_dup.str}} USD ({{so_media_con_dup.str}} USD con duplicación frente a {{so_media_sin_dup.str}} USD por persona única), inflado por quienes declaran más tecnologías. En Get on Board se aplicó el mismo control, pero sus promedios no se publican (solo medianas). Este estudio auditó y controló cada cruce relacional mediante subconsultas y funciones agregadas a nivel de entidad.
         </div>
+
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
 
     </div>
+
+    <p class="vis-fuente" data-fuentes-auto></p>
   </section>
 
     <section class="section" id="metodologia">
@@ -2062,7 +2075,7 @@
       <div class="phase-card phase-card-interactive active-phase" id="phase-card-1" onclick="openPhaseDetail(1)">
         <div>
           <div class="phase-header-row">
-            <span class="phase-badge phase-1">Fase 1 • Cursos 1 y 2</span>
+            <span class="phase-badge phase-1">Fase 1 • Cursos 1, 2 y 8</span>
             <span class="phase-num">01</span>
           </div>
           <h3 class="phase-title">Preguntar (Ask)</h3>
@@ -2091,7 +2104,7 @@
       <div class="phase-card phase-card-interactive" id="phase-card-2" onclick="openPhaseDetail(2)">
         <div>
           <div class="phase-header-row">
-            <span class="phase-badge phase-2">Fase 2 • Cursos 3 y 4</span>
+            <span class="phase-badge phase-2">Fase 2 • Cursos 3 y 8</span>
             <span class="phase-num">02</span>
           </div>
           <h3 class="phase-title">Preparar (Prepare)</h3>
@@ -2120,7 +2133,7 @@
       <div class="phase-card phase-card-interactive" id="phase-card-3" onclick="openPhaseDetail(3)">
         <div>
           <div class="phase-header-row">
-            <span class="phase-badge phase-3">Fase 3 • Cursos 4 y 5</span>
+            <span class="phase-badge phase-3">Fase 3 • Cursos 4, 5 y 8</span>
             <span class="phase-num">03</span>
           </div>
           <h3 class="phase-title">Procesar (Process)</h3>
@@ -2149,7 +2162,7 @@
       <div class="phase-card phase-card-interactive" id="phase-card-4" onclick="openPhaseDetail(4)">
         <div>
           <div class="phase-header-row">
-            <span class="phase-badge phase-4">Fase 4 • Curso 5</span>
+            <span class="phase-badge phase-4">Fase 4 • Cursos 5 y 8</span>
             <span class="phase-num">04</span>
           </div>
           <h3 class="phase-title">Analizar (Analyze)</h3>
@@ -2172,6 +2185,8 @@
             <span>↓</span>
           </div>
         </div>
+
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
 
       <!-- FASE 5 -->
@@ -2257,7 +2272,7 @@
       <div class="phase-pane active" id="phase-pane-1" role="tabpanel" aria-labelledby="deepdive-btn-1">
         <div class="pane-header">
           <div>
-            <span class="pane-badge-course">Cursos 1 y 2 • Aspectos Básicos & Formulación de Preguntas</span>
+            <span class="pane-badge-course">Cursos 1, 2 y 8 • Aspectos Básicos & Formulación de Preguntas</span>
             <h4 class="pane-title">Fase 1: Preguntar (Ask) • Definición de la Tarea Empresarial</h4>
             <p class="pane-subtitle">Identificación de la causa raíz de la brecha de talento tech mediante los 5 Porqués, formalización del Alcance del Trabajo (SOW con 7 entregables) y las 4 preguntas S.M.A.R.T.</p>
           </div>
@@ -2275,6 +2290,8 @@
               <li><strong>Porqué 4:</strong> No se han actualizado mallas ni bandas salariales. ¿Por qué? -&gt; Se decide por percepción o referencias aisladas sin cruzar la demanda de vacantes con lo que realmente usan y ganan los profesionales.</li>
               <li><strong>Porqué 5 (causa raíz):</strong> Faltan métricas consolidadas de ambos lados del mercado. ¿Por qué? -&gt; No existe un análisis estructurado que contraste las ofertas vigentes 2026 en Chile con una muestra amplia de profesionales tech en Chile/LatAm (2024), una serie histórica por tamaño de empresa (2020–2024) y la línea base nacional del INE (ESI 2025).</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2299,7 +2316,7 @@
               <li><strong>P4 (Tamaño & Región):</strong> ¿Cómo se posiciona Chile respecto a los {{so_latam_paises_total.val}} países de Latinoamérica y cómo varía la mediana salarial según el tamaño de empresa y el año?</li>
               <li><strong>Control de Imparcialidad (Fairness):</strong> Formulación neutra sin favorecer plataformas ni asumir hipótesis preconcebidas.</li>
             </ul>
-            <p class="pillar-source">Fuentes: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> y <a href="https://survey.stackoverflow.co/2024/" target="_blank" rel="noopener noreferrer">Stack Overflow 2024</a>.</p>
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
         </div>
 
@@ -2322,7 +2339,7 @@
       <div class="phase-pane" id="phase-pane-2" role="tabpanel" aria-labelledby="deepdive-btn-2">
         <div class="pane-header">
           <div>
-            <span class="pane-badge-course">Cursos 3 y 4 • Preparación de Datos & Gobernanza de Fuentes</span>
+            <span class="pane-badge-course">Cursos 3 y 8 • Preparación de Datos & Gobernanza de Fuentes</span>
             <h4 class="pane-title">Fase 2: Preparar (Prepare) • Evaluación ROCCC & Integridad</h4>
             <p class="pane-subtitle">Ingesta inmutable de {{total_registros_crudos.str}} registros de 4 fuentes independientes, evaluación ROCCC de 5 criterios y control de privacidad.</p>
           </div>
@@ -2337,17 +2354,21 @@
               <li><strong>3. Data Science Salaries (2020–2024):</strong> {{dss_total_registros.str}} registros globales con trazabilidad histórica de salarios tech (2020–2024).</li>
               <li><strong>4. INE ESI 2025 (Chile):</strong> Línea base nacional: ingreso mensual mediano de las personas ocupadas, como referencia de control.</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
             <div class="pillar-card-title">🛡️ Evaluación Marco ROCCC de Google (5 Criterios)</div>
             <ul class="pillar-list">
               <li><strong>1. R — Reliable (Confiable):</strong> Calificación por fuente en el documento 02: alta para el INE y la API de Get on Board, media para Stack Overflow y Data Science Salaries por la autoselección de quienes responden.</li>
-              <li><strong>2. O — Original:</strong> Get on Board, Stack Overflow e INE son fuentes de primera mano; Data Science Salaries es una compilación secundaria de ai-jobs.net.</li>
+              <li><strong>2. O — Original:</strong> Get on Board, Stack Overflow e INE son fuentes de primera mano; Data Science Salaries es una compilación secundaria de aijobs.net, publicada por foorilla en <a href="https://github.com/foorilla/ai-jobs-net-salaries" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
               <li><strong>3. C — Comprehensive (Completa):</strong> {{so_latam_paises_total.val}} países de LatAm, múltiples salarios, modalidades, {{gob_tecnologias_catalogo_n.str}} tecnologías en las ofertas de Get on Board (<a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>) y {{so_tecnologias_catalogo_n.str}} en la encuesta de Stack Overflow.</li>
               <li><strong>4. C — Current (Actual):</strong> Ofertas vigentes capturadas al 2026, encuestas 2024 y datos de la encuesta ESI 2025 publicados en julio de 2026.</li>
               <li><strong>5. C — Cited (Citada):</strong> Cada fuente se cita con su URL oficial, su licencia y sus metadatos.</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2359,6 +2380,8 @@
               <li><strong>Regla N ≥ 30:</strong> regla práctica del curso; con menos observaciones las medianas son demasiado inestables. No vuelve representativa una muestra ni corrige sesgos.</li>
               <li><strong>Privacidad:</strong> Los datos no incluyen nombres, correos ni teléfonos de personas; las ofertas de <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> publican exclusivamente estadísticas agregadas bajo la regla única de publicación.</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
         </div>
 
@@ -2381,7 +2404,7 @@
       <div class="phase-pane" id="phase-pane-3" role="tabpanel" aria-labelledby="deepdive-btn-3">
         <div class="pane-header">
           <div>
-            <span class="pane-badge-course">Cursos 4 y 5 • Limpieza con Python & Validación de Datos</span>
+            <span class="pane-badge-course">Cursos 4, 5 y 8 • Limpieza con Python & Validación de Datos</span>
             <h4 class="pane-title">Fase 3: Procesar (Process) • Pipeline de Limpieza Determinista</h4>
             <p class="pane-subtitle">Ejecución automatizada de los 6 tipos formales de validación, checklist exhaustivo de 12 puntos y Changelog oficial de 7 campos.</p>
           </div>
@@ -2398,6 +2421,8 @@
               <li><strong>5. Estructura:</strong> Normalización relacional de tablas maestras de vacantes y tablas transaccionales de tecnologías.</li>
               <li><strong>6. Código / Catálogo:</strong> Taxonomía cerrada de tecnologías con expresiones regulares delimitadas (por ejemplo, JavaScript no se infiere desde frameworks como Node.js o React).</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2416,6 +2441,8 @@
               <li><strong>11. Datos truncados:</strong> La descarga de la API de Get on Board (<a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>) recorre todas las páginas que informa la propia API y la limpieza exige identificadores únicos (job_id y ResponseId).</li>
               <li><strong>12. Lógica de negocio:</strong> Regla Salario_min &le; Salario_max y piso salarial propio del estudio ({{salario_min_filtro_usd.str}} USD mensuales).</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2451,7 +2478,7 @@
       <div class="phase-pane" id="phase-pane-4" role="tabpanel" aria-labelledby="deepdive-btn-4">
         <div class="pane-header">
           <div>
-            <span class="pane-badge-course">Curso 5 • SQLite Relacional & Análisis Estadístico en Python</span>
+            <span class="pane-badge-course">Cursos 5 y 8 • SQLite Relacional & Análisis Estadístico en Python</span>
             <h4 class="pane-title">Fase 4: Analizar (Analyze) • Consultas SQL & Control 1:N</h4>
             <p class="pane-subtitle">Consultas analíticas relacionales en SQLite con protección relacional 1:N, cálculo de medianas p25–p75 y estratificación por nivel de seniority.</p>
           </div>
@@ -2470,6 +2497,8 @@
               <li><strong>Q11a & Q11b:</strong> Diferencias de mediana de Cloud (AWS, Google Cloud y Azure) frente a la mediana base del mercado.</li>
               <li><strong>Q12 a Q15:</strong> Descomposición de modalidad por seniority (estratificación de modalidad por seniority) y categorías tech.</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2480,6 +2509,8 @@
               <li><strong>Salto Crítico a Senior + Lead ({{pub_tot_salto_pct.str}}):</strong> En <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> Total (niveles agrupados por privacidad), el salto al grupo Senior + Lead es de {{pub_tot_salto_pct.str}} (mediana {{pub_tot_senior_lead_mediana.str}} USD); en Chile Local la mediana de Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD. En Stack Overflow LatAm, entre tramos consecutivos de años de experiencia, el mayor salto porcentual ocurre {{so_mayor_salto_tramo.texto}}.</li>
               <li><strong>Cloud en cargos Senior + Lead (no concluyente):</strong> En Get on Board, las vacantes con Cloud muestran una diferencia observada de {{pub_sl_cloud_diff.str}} frente a sin Cloud (IC 95%: [{{pub_sl_cloud_inf.str}}, {{pub_sl_cloud_sup.str}}], no concluyente por incluir el cero).</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2543,7 +2574,7 @@
           <div class="pillar-card">
             <div class="pillar-card-title">🗺️ Tablero Interactivo</div>
             <p style="padding: 1rem 0; color: #94a3b8; font-size: 0.95rem; line-height: 1.5;">
-              Tablero en Tableau Public: <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios" target="_blank" rel="noopener noreferrer">abrir el tablero interactivo</a> (datos en Datos_Consolidados_Tableau_Public.xlsx). Cuaderno y dataset en Kaggle: <a href="https://www.kaggle.com/code/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026-analisis" target="_blank" rel="noopener noreferrer">cuaderno</a> y <a href="https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026" target="_blank" rel="noopener noreferrer">dataset agregado</a>.
+              Tablero en Tableau Public: <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios" target="_blank" rel="noopener noreferrer">abrir el tablero interactivo</a> (pestaña 1, «Brecha de habilidades y salarios»; pestaña 2, <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/2_ExperienciamodalidadymapaLatAm" target="_blank" rel="noopener noreferrer">«Experiencia, modalidad y mapa LatAm»</a>) (datos en Datos_Consolidados_Tableau_Public.xlsx). Cuaderno y dataset en Kaggle: <a href="https://www.kaggle.com/code/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026-analisis" target="_blank" rel="noopener noreferrer">cuaderno</a> y <a href="https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026" target="_blank" rel="noopener noreferrer">dataset agregado</a>.
             </p>
           </div>
         </div>
@@ -2585,6 +2616,8 @@
               <li><strong>3. Salto Salarial a Senior + Lead:</strong> El paso hacia el grupo Senior + Lead implica un salto salarial en Get on Board Total (mediana {{pub_tot_senior_lead_mediana.str}} USD, incremento de {{pub_tot_salto_pct.str}} desde los perfiles iniciales), mientras que en Chile Local la mediana de Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD.</li>
               <li><strong>4. Composición en Trabajo Remoto:</strong> Dentro del grupo Senior + Lead, las ofertas remotas sin país superan a Chile Local en una diferencia de {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}]).</li>
             </ul>
+
+            <p class="vis-fuente" data-fuentes-auto></p>
           </div>
 
           <div class="pillar-card">
@@ -2622,6 +2655,8 @@
         </div>
       </div>
     </div>
+
+    <p class="vis-fuente" data-fuentes-auto></p>
   </section>
 
 
@@ -2664,7 +2699,7 @@
         <div class="vis-takeaway">
           <strong>💡 Decisión de Negocio:</strong> Basar la malla formativa en las {{gob_tecnologias_sobre_20_n.palabra}} tecnologías sobre el 20% de demanda (SQL, AWS y Python), con electivos en cloud (Recomendación 1).
         </div>
-        <p class="vis-fuente">Fuente de las ofertas: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</p>
+        <p class="vis-fuente" data-fuentes-auto></p>
         <div class="vis-metrics">
           <div class="vis-metric-box">
             <strong>{{tecnologia_top1_pct.str}}</strong>
@@ -2704,7 +2739,7 @@
         <div class="vis-takeaway">
           <strong>💡 Decisión de Negocio:</strong> Presentar Cloud como una especialización complementaria a SQL, sin prometer un salario mayor: con estos datos la diferencia no es concluyente.
         </div>
-        <p class="vis-fuente">Fuente de las ofertas: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</p>
+        <p class="vis-fuente" data-fuentes-auto></p>
         <div class="vis-metrics">
           <div class="vis-metric-box">
             <strong>{{gob_prima_aws_vs_sql_usd.str}}</strong>
@@ -2745,7 +2780,7 @@
         <div class="vis-takeaway">
           <strong>💡 Decisión de Negocio:</strong> Segmentar las rutas formativas según la aspiración laboral del estudiante (desarrollo doméstico vs. ofertas remotas sin país declarado).
         </div>
-        <p class="vis-fuente">Fuente de las ofertas: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</p>
+        <p class="vis-fuente" data-fuentes-auto></p>
         <div class="vis-metrics">
           <div class="vis-metric-box">
             <strong>{{gob_aws_remoto_pct.str}}</strong>
@@ -2785,7 +2820,7 @@
         <div class="vis-takeaway">
           <strong>💡 Decisión de Negocio:</strong> Estructurar las bandas salariales corporativas alineadas a los grupos consolidados de Senior + Lead y Semi-Senior, usando solo grupos con N ≥ 30 (regla del curso).
         </div>
-        <p class="vis-fuente">Fuente de las ofertas: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</p>
+        <p class="vis-fuente" data-fuentes-auto></p>
         <div class="vis-metrics">
           <div class="vis-metric-box">
             <strong>{{pub_tot_senior_lead_mediana.str}} USD</strong>
@@ -2815,7 +2850,7 @@
           </div>
           <div class="vis-qa-item">
             <span class="vis-qa-label a">💡 Hallazgo & Respuesta Directa:</span>
-            <span class="vis-qa-text a-text">Correlación no implica causalidad. Las ofertas remotas sin país declarado presentan una mayor proporción de cargos Senior o Lead ({{gob_rem_sin_pais_senior_lead_pct.str}}, frente a {{gob_chile_local_senior_lead_pct.str}} en Chile Local; {{gob_remoto_local_senior_lead_pct.str}} solo en Remoto Local); no se calculó cuánto de la diferencia agregada explica esa composición. Al comparar por nivel de experiencia en cargos Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}], concluyente).</span>
+            <span class="vis-qa-text a-text">Correlación no implica causalidad. Las ofertas remotas sin país declarado presentan una mayor proporción de cargos Senior o Lead ({{gob_rem_sin_pais_senior_lead_pct.str}}, frente a {{gob_chile_local_senior_lead_pct.str}} en Chile Local; {{gob_remoto_local_senior_lead_pct.str}} solo en Remoto Local); no se calculó cuánto de la diferencia agregada explica esa composición. Al comparar por nivel de experiencia en cargos Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}], concluyente). Frente al ingreso mediano nacional del INE ESI 2025 ({{ine_esi_mediana_clp.str}} / {{ine_esi_mediana_usd.str}}), la mediana Semi-Senior de Chile Local ({{pub_cl_semi_senior_mediana.str}} USD) equivale a {{ratio_cl_semi_vs_ine_mediana.str}} esa mediana.</span>
           </div>
         </div>
 
@@ -2825,7 +2860,7 @@
         <div class="vis-takeaway">
           <strong>💡 Principio Ético del Curso 6:</strong> Evitar recomendar el teletrabajo como garantía mágica de mayor sueldo; la mayor mediana remota se observa en ofertas sin país declarado con más cargos Senior + Lead.
         </div>
-        <p class="vis-fuente">Fuente de las ofertas: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</p>
+        <p class="vis-fuente" data-fuentes-auto></p>
         <div class="vis-metrics">
           <div class="vis-metric-box">
             <strong>{{pub_ic_senior_lead_diff.str}} USD</strong>
@@ -2875,6 +2910,7 @@
             Mayor mediana LatAm con N ≥ 30: Uruguay (N={{so_uruguay_n.val}})
           </div>
         </div>
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
     </div>
 
@@ -2914,6 +2950,7 @@
             Residentes en EE.UU. (DSS 2020–2024)
           </div>
         </div>
+        <p class="vis-fuente" data-fuentes-auto></p>
       </div>
     </div>
 
@@ -2978,6 +3015,8 @@
         — Manuel Yáñez Orellana • Analista de Datos
       </div>
     </div>
+
+    <p class="vis-fuente" data-fuentes-auto></p>
   </section>
 
   <!-- DESCARGAS & REPRODUCIBILIDAD -->
@@ -3217,6 +3256,8 @@
         <div class="hub-link">Descargar JSON →</div>
       </a>
     </div>
+
+    <p class="vis-fuente" data-fuentes-auto></p>
   </section>
 
   
@@ -3360,10 +3401,10 @@
     };
 
     let currentTab = 'tab-fuentes';
-    let tlcData = [];
-    let tlcFiltered = [];
-    let tlcSortCol = 'n_total';
-    let tlcSortAsc = false;
+    let n30Data = [];
+    let n30Filtered = [];
+    let n30SortCol = 'n_total';
+    let n30SortAsc = false;
     let salData = [];
     let salFiltered = [];
     let salSortCol = 'mediana';
@@ -3374,11 +3415,11 @@
         const resp = await fetch('explorador_datasets.json');
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         DATASETS = await resp.json();
-        tlcData = [...(DATASETS.paises_matrix || [])];
-        tlcFiltered = [...tlcData];
+        n30Data = [...(DATASETS.paises_matrix || [])];
+        n30Filtered = [...n30Data];
         salData = [...(DATASETS.salarios_saltos || [])];
         salFiltered = [...salData];
-        renderTlcTable();
+        renderN30Table();
         renderSalTable();
         renderValTable();
       } catch (err) {
@@ -3462,17 +3503,17 @@
       }
     }
 
-    // RENDER TLC TABLE (PAISES LATAM + CHILE)
-    function renderTlcTable() {
-      const tbody = document.getElementById('tlcTableBody');
+    // RENDER TABLA N30 (PAISES LATAM + CHILE)
+    function renderN30Table() {
+      const tbody = document.getElementById('n30TableBody');
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      tlcFiltered.forEach(r => {
+      n30Filtered.forEach(r => {
         const tr = document.createElement('tr');
-        const badgeTlc = r.cumple_n30 
-          ? '<span class="dt-badge badge-tlc-ok">✓ Cumple N ≥ 30</span>' 
-          : '<span class="dt-badge badge-tlc-warn">⚠ N < 30 (Exploratorio)</span>';
+        const badgeN30 = r.cumple_n30 
+          ? '<span class="dt-badge badge-n30-ok">✓ Cumple N ≥ 30</span>' 
+          : '<span class="dt-badge badge-n30-warn">⚠ N < 30 (Exploratorio)</span>';
 
         const medUsdText = r.med_usd ? `<span style="font-family: var(--font-mono); font-weight: 700; color: #34D399;">${dinero(r.med_usd)} USD</span>` : '-';
         const iqrRangeText = (r.p25_usd && r.p75_usd) ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${dinero(r.p25_usd)} – ${dinero(r.p75_usd)}</span>` : '-';
@@ -3487,7 +3528,7 @@
           <td style="font-weight: 700; font-size: 0.9rem; color: #F8FAFC;"><span style="font-size: 1.1rem; margin-right: 0.4rem;">${r.flag}</span> ${r.pais}</td>
           <td style="font-family: var(--font-mono); font-weight: 700; color: #60A5FA; text-align: right;">${r.n_total.toLocaleString('es-CL')}</td>
           <td style="font-family: var(--font-mono); color: #94A3B8; text-align: right;">${r.n_sal.toLocaleString('es-CL')}</td>
-          <td>${badgeTlc}</td>
+          <td>${badgeN30}</td>
           <td>${medUsdText}</td>
           <td>${iqrRangeText}</td>
           <td>${iqrText}</td>
@@ -3499,41 +3540,41 @@
       });
     }
 
-    function filterTlcTable() {
-      const q = (document.getElementById('tlcSearch')?.value || '').toLowerCase().trim();
-      const status = document.getElementById('tlcStatusFilter')?.value || 'ALL';
+    function filterN30Table() {
+      const q = (document.getElementById('n30Search')?.value || '').toLowerCase().trim();
+      const status = document.getElementById('n30StatusFilter')?.value || 'ALL';
 
-      tlcFiltered = tlcData.filter(r => {
+      n30Filtered = n30Data.filter(r => {
         if (q && !r.pais.toLowerCase().includes(q)) return false;
         if (status === 'OK' && !r.cumple_n30) return false;
         if (status === 'WARN' && r.cumple_n30) return false;
         return true;
       });
 
-      sortTlcDataInternal();
-      renderTlcTable();
+      sortN30DataInternal();
+      renderN30Table();
     }
 
-    function sortTlcTable(col) {
-      if (tlcSortCol === col) {
-        tlcSortAsc = !tlcSortAsc;
+    function sortN30Table(col) {
+      if (n30SortCol === col) {
+        n30SortAsc = !n30SortAsc;
       } else {
-        tlcSortCol = col;
-        tlcSortAsc = false;
+        n30SortCol = col;
+        n30SortAsc = false;
       }
 
-      document.querySelectorAll('#tlcTable th').forEach(th => {
+      document.querySelectorAll('#n30Table th').forEach(th => {
         th.classList.remove('sorted-asc', 'sorted-desc');
         th.removeAttribute('aria-sort');
         const oc = th.getAttribute('onclick') || '';
         if (oc.includes("'" + col + "'") || oc.includes("'" + col + "'")) {
-          th.classList.add(tlcSortAsc ? 'sorted-asc' : 'sorted-desc');
-          th.setAttribute('aria-sort', tlcSortAsc ? 'ascending' : 'descending');
+          th.classList.add(n30SortAsc ? 'sorted-asc' : 'sorted-desc');
+          th.setAttribute('aria-sort', n30SortAsc ? 'ascending' : 'descending');
         }
       });
 
-      sortTlcDataInternal();
-      renderTlcTable();
+      sortN30DataInternal();
+      renderN30Table();
     }
 
     function parseSortValue(val) {
@@ -3549,21 +3590,21 @@
       return val;
     }
 
-    function sortTlcDataInternal() {
-      tlcFiltered.sort((a, b) => {
-        let valA = parseSortValue(a[tlcSortCol]);
-        let valB = parseSortValue(b[tlcSortCol]);
-        if (valA === null || valA === undefined) valA = tlcSortAsc ? Infinity : -Infinity;
-        if (valB === null || valB === undefined) valB = tlcSortAsc ? Infinity : -Infinity;
-        if (valA < valB) return tlcSortAsc ? -1 : 1;
-        if (valA > valB) return tlcSortAsc ? 1 : -1;
+    function sortN30DataInternal() {
+      n30Filtered.sort((a, b) => {
+        let valA = parseSortValue(a[n30SortCol]);
+        let valB = parseSortValue(b[n30SortCol]);
+        if (valA === null || valA === undefined) valA = n30SortAsc ? Infinity : -Infinity;
+        if (valB === null || valB === undefined) valB = n30SortAsc ? Infinity : -Infinity;
+        if (valA < valB) return n30SortAsc ? -1 : 1;
+        if (valA > valB) return n30SortAsc ? 1 : -1;
         return 0;
       });
     }
 
-    function exportTlcCSV() {
+    function exportN30CSV() {
       let csv = 'Pais,N_Total,N_Salarios,Cumple_N30,Mediana_USD,p25_USD,p75_USD,Amplitud_IQR_USD,Mediana_CLP_Ref,IC_95_Mediana,Tratamiento_Metodologico\n';
-      tlcFiltered.forEach(r => {
+      n30Filtered.forEach(r => {
         const row = [
           `"${r.pais}"`,
           r.n_total,
@@ -3598,11 +3639,11 @@
 
       salFiltered.forEach(r => {
         const tr = document.createElement('tr');
-        const saltoBadgeClass = r.salto.includes('+') ? 'badge-tlc-ok' : 'badge-latam';
+        const saltoBadgeClass = r.salto.includes('+') ? 'badge-n30-ok' : 'badge-latam';
         const saltoText = `<span class="dt-badge ${saltoBadgeClass}" style="font-family: var(--font-mono); font-weight: 700;">${r.salto}</span>`;
-        const tlcBadge = r.regla_n30.includes('Válido') 
-          ? '<span class="dt-badge badge-tlc-ok">✓ Válido N ≥ 30</span>' 
-          : `<span class="dt-badge badge-tlc-warn">${r.regla_n30}</span>`;
+        const n30Badge = r.regla_n30.includes('Válido') 
+          ? '<span class="dt-badge badge-n30-ok">✓ Válido N ≥ 30</span>' 
+          : `<span class="dt-badge badge-n30-warn">${r.regla_n30}</span>`;
 
         tr.innerHTML = `
           <td style="font-weight: 600; color: #F1F5F9;">${r.ambito}</td>
@@ -3615,7 +3656,7 @@
           <td style="font-family: var(--font-mono); color: #93C5FD;">${dinero(r.iqr)}</td>
           <td>${saltoText}</td>
           <td style="font-family: var(--font-mono); font-size: 0.82rem; color: #CBD5E1;">${dinero(r.clp)}</td>
-          <td>${tlcBadge}</td>
+          <td>${n30Badge}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -3748,7 +3789,7 @@
     // INITIALIZE ALL ON LOAD
     document.addEventListener('DOMContentLoaded', () => {
       cargarDatasets();
-      renderTlcTable();
+      renderN30Table();
       renderSalTable();
       renderValTable();
 
