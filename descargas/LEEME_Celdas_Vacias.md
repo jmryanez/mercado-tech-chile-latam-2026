@@ -18,6 +18,8 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 - `salario_mensual_clp_ref`: Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).
 - `motivo_exclusion_salario`: Vacío cuando el salario es válido o la remuneración no viene convertida a USD en la encuesta: solo se llena cuando un salario se anuló.
 
+*Fuentes: [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
+
 ### gob_agregado_bandas_chile_local.csv
 
 - `mediana_usd`: Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.
@@ -32,6 +34,8 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 - `media_usd`: Vacío en las filas de Get on Board: los promedios de Get on Board no se publican, porque combinando promedios de grupos que se solapan se deduce el de un grupo pequeño; se publican la mediana y los cuartiles.
 - `media_clp_ref`: Vacío en las filas de Get on Board: los promedios de Get on Board no se publican, porque combinando promedios de grupos que se solapan se deduce el de un grupo pequeño; se publican la mediana y los cuartiles.
 
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
+
 ### StackOverflow_LatAm_19_Paises_2024.csv
 
 - `years_code_pro_num`: Vacío cuando la encuesta no trae años de experiencia profesional (YearsCodePro sin respuesta).
@@ -40,6 +44,8 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 - `salario_mensual_usd`: Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).
 - `salario_mensual_clp_ref`: Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).
 - `motivo_exclusion_salario`: Vacío cuando el salario es válido o la remuneración no viene convertida a USD en la encuesta: solo se llena cuando un salario se anuló.
+
+*Fuentes: [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
 
 ### Bandas_Salariales_y_Saltos_Seniority.csv
 
@@ -50,6 +56,8 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 - `clp`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
 - `ic95_mediana_inf_usd`: Vacío en Get on Board (se publica agregada) o en grupos con menos de 5 salarios válidos.
 - `ic95_mediana_sup_usd`: Vacío en Get on Board (se publica agregada) o en grupos con menos de 5 salarios válidos.
+
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10).*
 
 ### gob_agregado_tecnologias.csv
 
@@ -62,11 +70,15 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 
 - `media_con_duplicacion_join_1aN`: Vacía en la fila de Get on Board: sus promedios no se publican en las tablas (combinando promedios se deducen grupos pequeños). El efecto de la duplicación 1:N se muestra en la fila de Stack Overflow; en Get on Board se aplicó el mismo control (cálculo por oferta única) sin publicar sus promedios.
 
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
+
 ## Excel de Tableau Public (Datos_Consolidados_Tableau_Public.xlsx)
 
 ### Hoja P1_Tecnologias_Largo
 
 - `moe_pp`: Vacía en las filas de Get on Board: es un conteo de las ofertas de Get on Board en el alcance del estudio al corte, no una muestra de encuesta, así que no lleva margen de error muestral.
+
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10).*
 
 ### Hoja P2_Experiencia
 
@@ -78,6 +90,8 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 - `media_usd`: Vacía en las filas de Get on Board: sus promedios no se publican (combinando promedios de grupos que se solapan se deduce el de un grupo pequeño); se publican la mediana y los cuartiles.
 - `media_clp_ref`: Vacía en las filas de Get on Board: sus promedios no se publican (combinando promedios de grupos que se solapan se deduce el de un grupo pequeño); se publican la mediana y los cuartiles.
 
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Data Science Salaries 2024 (Kaggle)](https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0).*
+
 ### Hoja Q11_Tech_vs_Salario
 
 - `min_usd`: Vacía en las filas de Get on Board: no se publican mínimos para no exponer ofertas individuales.
@@ -88,6 +102,8 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 - `pct_adopcion_latam`: Vacía en las filas de Get on Board, porque es un dato de Stack Overflow.
 - `media_usd`: Vacía en las filas de Get on Board: sus promedios no se publican (combinando promedios de grupos que se solapan se deduce el de un grupo pequeño); se publican la mediana y los cuartiles.
 - `media_clp_ref`: Vacía en las filas de Get on Board: sus promedios no se publican (combinando promedios de grupos que se solapan se deduce el de un grupo pequeño); se publican la mediana y los cuartiles.
+
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
 
 ### Hoja Q13_Categorias_GOB
 

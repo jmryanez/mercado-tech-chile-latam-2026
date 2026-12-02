@@ -25,6 +25,12 @@ def dinero(v, dec: int = 0) -> str:
     return f"{signo}${cuerpo}"
 
 
+def numero(v, dec: int = 0) -> str:
+    """Número sin signo de moneda con el mismo redondeo y formato que dinero() (regla R98, ronda 22): ningún script
+    formatea con «:.2f» ni con round() de Python, que redondean al par sobre el valor binario."""
+    return dinero(v, dec).replace("$", "")
+
+
 def redondear(obj, dec: int = 2):
     """Redondeo único del portafolio (regla R87, ronda 21): mitad hacia arriba sobre el valor decimal escrito, igual que
     dinero(). Sustituye a .round() de pandas, que redondea al par sobre el valor binario (3063,545 → 3063,54) y hacía que

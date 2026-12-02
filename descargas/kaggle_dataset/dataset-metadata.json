@@ -6,11 +6,11 @@
       "name": "ODbL-1.0"
     }
   ],
-  "description": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) e IC 95% de la mediana solo para los que la cumplen.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2020–2024 (aijobs.net, publicado por foorilla: https://github.com/foorilla/ai-jobs-net-salaries) — CC0 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
+  "description": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) e IC 95% de la mediana solo para los que la cumplen.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2024, de Sazidul Islam en Kaggle, con datos de ai-jobs.net (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) — ODbL 1.0 / DbCL 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
   "resources": [
     {
       "path": "DataScienceSalaries_2020_2024_20261111_v01_clean.csv",
-      "description": "Salarios de roles de análisis y ciencia de datos 2020–2024 (aijobs.net, publicado por foorilla, CC0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
+      "description": "Salarios de roles de análisis y ciencia de datos 2020–2024 (Data Science Salaries 2024 de Sazidul Islam en Kaggle, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
       "schema": {
         "fields": [
           {
@@ -85,7 +85,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://github.com/foorilla/ai-jobs-net-salaries, https://www.bcentral.cl/.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.kaggle.com/datasets/sazidthe1/data-science-salaries.",
             "type": "string"
           }
         ]
@@ -754,7 +754,7 @@
           {
             "name": "gob_n_ofertas",
             "description": "Ofertas de Get on Board 2026 que mencionan la tecnología, sumando Chile Local y Remoto sin país (conteo).",
-            "type": "number"
+            "type": "integer"
           },
           {
             "name": "pct_demanda_gob_total",

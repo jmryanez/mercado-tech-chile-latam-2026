@@ -65,7 +65,7 @@
     "DataScienceSalaries_2020_2024_20261111_v01_clean.csv": {
       "rows": 6599,
       "cols": 14,
-      "bytes": 1478719
+      "bytes": 1577704
     },
     "INE_ESI_2025_ReferenciaNacional_20261111_v01_clean.csv": {
       "rows": 2,
@@ -73,7 +73,7 @@
       "bytes": 738
     }
   },
-  "total_clean_bytes": 5254730,
+  "total_clean_bytes": 5353715,
   "validaciones": [
     {
       "tipo": "1. Tipo de datos",

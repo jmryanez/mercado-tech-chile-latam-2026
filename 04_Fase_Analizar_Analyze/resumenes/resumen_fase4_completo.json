@@ -1,7 +1,7 @@
 {
   "cifras_oficiales_resumen": {
-    "meta_fecha_estudio": "2026-12-01",
-    "meta_version": "1.17.0",
+    "meta_fecha_estudio": "2026-12-02",
+    "meta_version": "1.18.0",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
     "gob_total_scope": "679",
@@ -103,6 +103,9 @@
     "gob_modalidad_remoto_total_ratio_ine": "3,71x",
     "gob_modalidad_remoto_total_brecha_ine_pct": "+270,8%",
     "gob_modalidad_remoto_total_mediana_clp": "$2.521.480",
+    "q11_mediana_referencia_gob": "$2.763",
+    "q11_mediana_referencia_so": "$2.238",
+    "gob_modalidades_mediana_resumen": "Presencial $2.250 USD (N=34), Híbrido $2.300 USD (N=103), Remoto Local $3.750 USD (N=45) y Remoto Total $2.600 USD (N=53)",
     "gob_remoto_local_senior_lead_pct": "68,9%",
     "gob_rem_sin_pais_senior_lead_pct": "63,3%",
     "gob_chile_local_senior_lead_pct": "42,3%",
@@ -279,7 +282,7 @@
     "archivo_stackoverflow_tecnologias_2024_bytes": "2.739.276 bytes",
     "archivo_datasciencesalaries_2020_2024_filas": "6.599",
     "archivo_datasciencesalaries_2020_2024_columnas": "14",
-    "archivo_datasciencesalaries_2020_2024_bytes": "1.478.719 bytes",
+    "archivo_datasciencesalaries_2020_2024_bytes": "1.577.704 bytes",
     "archivo_ine_esi_2025_referencianacional_filas": "2",
     "archivo_ine_esi_2025_referencianacional_columnas": "9",
     "archivo_ine_esi_2025_referencianacional_bytes": "738 bytes",

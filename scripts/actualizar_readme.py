@@ -20,6 +20,13 @@ CIFRAS_PATH = BASE_DIR / "04_Fase_Analizar_Analyze" / "resumenes" / "cifras_ofic
 
 RX_MARCA = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)\s*\}\}")
 
+import sys  # noqa: E402
+sys.path.insert(0, str(BASE_DIR / "scripts"))
+from politica_publicacion import fuentes_por_seccion_md  # noqa: E402
+
+def agregar_fuentes_por_seccion(md: str) -> str:
+    return fuentes_por_seccion_md(md, sin=("Estructura del Repositorio",))
+
 
 def generate_tree(prefix: str = "") -> list[str]:
     """Árbol de archivos construido solo con lo versionado en git (git ls-files)."""
@@ -103,7 +110,7 @@ def main() -> None:
     for _ in range(5):
         tree_lines = generate_tree()
         tree_text = "\n".join(tree_lines)
-        resultado = render_texto(plantilla_texto, cifras, tree_text)
+        resultado = agregar_fuentes_por_seccion(render_texto(plantilla_texto, cifras, tree_text))
         prev_content = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else None
         with open(README_PATH, "w", encoding="utf-8") as f:
             f.write(resultado)

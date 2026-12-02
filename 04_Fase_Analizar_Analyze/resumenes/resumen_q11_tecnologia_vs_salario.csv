@@ -1,20 +1,20 @@
 tipo_tecnologia,tecnologia,n,media_usd,mediana_usd,p25_usd,p75_usd,min_usd,max_usd,amplitud_p25_p75_usd,mediana_clp_ref,media_clp_ref,cumple_n30,gob_n_ofertas,pct_demanda_gob_total,fuente,so_n_latam,pct_adopcion_latam,fuente_url
-Base de datos,PostgreSQL,48,,2375.0,1937.5,3962.5,,,2025.0,2303275,,True,97.0,14.29,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Cloud,Microsoft Azure,36,,2925.0,2312.5,3962.5,,,1650.0,2836665,,True,116.0,17.08,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Cloud,AWS,70,,2850.0,2250.0,3750.0,,,1500.0,2763930,,True,204.0,30.04,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Cloud,Google Cloud,38,,2825.0,2312.5,3912.5,,,1600.0,2739685,,True,117.0,17.23,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Lenguaje,TypeScript,56,,2775.0,2075.0,3750.0,,,1675.0,2691195,,True,117.0,17.23,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Lenguaje,JavaScript,43,,2750.0,2225.0,4000.0,,,1775.0,2666950,,True,101.0,14.87,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Lenguaje,Python,73,,2600.0,2000.0,4000.0,,,2000.0,2521480,,True,193.0,28.42,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Lenguaje,SQL,69,,2250.0,1750.0,2900.0,,,1150.0,2182050,,True,223.0,32.84,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
-Base de datos,PostgreSQL,771,3515.77,2256.5,1160.92,4662.17,96.33,41666.67,3501.25,2188354,3409595.0,True,,,Stack Overflow LatAm 2024,1532.0,49.84,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Base de datos,MongoDB,372,3249.97,2219.17,1118.36,4300.02,98.83,20833.33,3181.66,2152146,3151825.0,True,,,Stack Overflow LatAm 2024,789.0,25.67,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Base de datos,Microsoft SQL Server,386,2947.48,2010.13,1010.5,3710.31,92.42,37297.42,2699.81,1949419,2858466.0,True,,,Stack Overflow LatAm 2024,830.0,27.0,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Base de datos,MySQL,601,3011.85,1844.92,1000.0,3885.17,96.33,41666.67,2885.17,1789203,2920894.0,True,,,Stack Overflow LatAm 2024,1342.0,43.66,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Cloud,AWS,714,3969.58,2697.34,1398.67,5409.54,96.33,41666.67,4010.87,2615875,3849701.0,True,,,Stack Overflow LatAm 2024,1396.0,45.41,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Cloud,Microsoft Azure,335,3533.4,2683.67,1334.92,4401.0,108.33,20833.33,3066.08,2602623,3426695.0,True,,,Stack Overflow LatAm 2024,685.0,22.28,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Cloud,Google Cloud,348,3793.66,2614.21,1397.17,4858.42,108.67,20833.33,3461.25,2535261,3679091.0,True,,,Stack Overflow LatAm 2024,699.0,22.74,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Lenguaje,Python,628,3263.12,2246.17,1243.25,4010.79,98.83,37297.42,2767.54,2178336,3164572.0,True,,,Stack Overflow LatAm 2024,1439.0,46.81,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Lenguaje,TypeScript,629,3469.18,2237.83,1118.92,4583.33,92.42,41666.67,3464.41,2170248,3364413.0,True,,,Stack Overflow LatAm 2024,1251.0,40.7,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Lenguaje,JavaScript,968,3204.28,2054.67,1047.83,4166.67,92.42,41666.67,3118.84,1992614,3107509.0,True,,,Stack Overflow LatAm 2024,2111.0,68.67,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Lenguaje,SQL,825,3086.98,2051.33,1087.83,3916.25,92.42,41666.67,2828.42,1989380,2993755.0,True,,,Stack Overflow LatAm 2024,1767.0,57.48,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Base de datos,PostgreSQL,48,,2375.0,1937.5,3962.5,,,2025.0,2303275,,True,97,14.29,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Cloud,Microsoft Azure,36,,2925.0,2312.5,3962.5,,,1650.0,2836665,,True,116,17.08,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Cloud,AWS,70,,2850.0,2250.0,3750.0,,,1500.0,2763930,,True,204,30.04,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Cloud,Google Cloud,38,,2825.0,2312.5,3912.5,,,1600.0,2739685,,True,117,17.23,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Lenguaje,TypeScript,56,,2775.0,2075.0,3750.0,,,1675.0,2691195,,True,117,17.23,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Lenguaje,JavaScript,43,,2750.0,2225.0,4000.0,,,1775.0,2666950,,True,101,14.87,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Lenguaje,Python,73,,2600.0,2000.0,4000.0,,,2000.0,2521480,,True,193,28.42,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Lenguaje,SQL,69,,2250.0,1750.0,2900.0,,,1150.0,2182050,,True,223,32.84,Get on Board 2026,,,https://www.getonbrd.com ; https://www.bcentral.cl/
+Base de datos,PostgreSQL,771,3515.77,2256.5,1160.92,4662.17,96.33,41666.67,3501.25,2188354,3409595,True,,,Stack Overflow LatAm 2024,1532,49.84,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Base de datos,MongoDB,372,3249.97,2219.17,1118.36,4300.02,98.83,20833.33,3181.66,2152146,3151825,True,,,Stack Overflow LatAm 2024,789,25.67,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Base de datos,Microsoft SQL Server,386,2947.48,2010.13,1010.5,3710.31,92.42,37297.42,2699.81,1949419,2858466,True,,,Stack Overflow LatAm 2024,830,27.0,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Base de datos,MySQL,601,3011.85,1844.92,1000.0,3885.17,96.33,41666.67,2885.17,1789203,2920894,True,,,Stack Overflow LatAm 2024,1342,43.66,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Cloud,AWS,714,3969.58,2697.34,1398.67,5409.54,96.33,41666.67,4010.87,2615875,3849701,True,,,Stack Overflow LatAm 2024,1396,45.41,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Cloud,Microsoft Azure,335,3533.4,2683.67,1334.92,4401.0,108.33,20833.33,3066.08,2602623,3426695,True,,,Stack Overflow LatAm 2024,685,22.28,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Cloud,Google Cloud,348,3793.66,2614.21,1397.17,4858.42,108.67,20833.33,3461.25,2535261,3679091,True,,,Stack Overflow LatAm 2024,699,22.74,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Lenguaje,Python,628,3263.12,2246.17,1243.25,4010.79,98.83,37297.42,2767.54,2178336,3164572,True,,,Stack Overflow LatAm 2024,1439,46.81,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Lenguaje,TypeScript,629,3469.18,2237.83,1118.92,4583.33,92.42,41666.67,3464.41,2170248,3364413,True,,,Stack Overflow LatAm 2024,1251,40.7,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Lenguaje,JavaScript,968,3204.28,2054.67,1047.83,4166.67,92.42,41666.67,3118.84,1992614,3107509,True,,,Stack Overflow LatAm 2024,2111,68.67,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
+Lenguaje,SQL,825,3086.98,2051.33,1087.83,3916.25,92.42,41666.67,2828.42,1989380,2993755,True,,,Stack Overflow LatAm 2024,1767,57.48,https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/

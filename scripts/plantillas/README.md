@@ -36,7 +36,7 @@ Bajo la regla única de publicación, las ofertas de Get on Board se presentan c
 ![Bandas Salariales por Seniority](05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png)
 
 ### 3. Modalidad Laboral, Alcance y Comparación INE (P3)
-La mayor proporción de cargos Senior o Lead en remoto no explica toda la diferencia: dentro del grupo Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en una diferencia observada de {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}], concluyente). Modalidad y alcance no se pueden separar con estos datos, y no se sabe si las ofertas remotas admiten residentes en Chile. Frente a la mediana nacional del INE ESI 2025 ({{ine_esi_mediana_clp.str}} / {{ine_esi_mediana_usd.str}}), los cargos Semi-Senior en Chile Local ({{pub_cl_semi_senior_mediana.str}} USD mediana) representan {{ratio_cl_semi_vs_ine_mediana.str}} la mediana del INE (+{{salto_cl_semi_vs_ine_pct.str}} sobre ella).
+Medianas mensuales por modalidad en Get on Board: {{gob_modalidades_mediana_resumen.str}}. La mayor proporción de cargos Senior o Lead en remoto no explica toda la diferencia: dentro del grupo Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en una diferencia observada de {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}). Modalidad y alcance no se pueden separar con estos datos, y no se sabe si las ofertas remotas admiten residentes en Chile. Frente a la mediana nacional del INE ESI 2025 ({{ine_esi_mediana_clp.str}} / {{ine_esi_mediana_usd.str}}), los cargos Semi-Senior en Chile Local ({{pub_cl_semi_senior_mediana.str}} USD mediana) representan {{ratio_cl_semi_vs_ine_mediana.str}} la mediana del INE (+{{salto_cl_semi_vs_ine_pct.str}} sobre ella).
 
 ![Modalidades vs INE y Causalidad](05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png)
 
@@ -47,7 +47,7 @@ En Latinoamérica (Stack Overflow 2024, N ≥ 30), Uruguay registra la mayor med
 ![Evolución Temporal DSS EE.UU.](05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png)
 
 ### 5. Matriz Volumen vs. Compensación y Efecto Cloud (Q11)
-Al cruzar volumen de demanda con salarios en el grupo Senior + Lead de Get on Board, las vacantes que solicitan plataformas Cloud presentan una diferencia observada de {{pub_sl_cloud_diff.str}} USD frente a vacantes sin Cloud (IC 95%: [{{pub_sl_cloud_inf.str}}, {{pub_sl_cloud_sup.str}}]). Los intervalos de confianza bootstrap del 95% incluyen el 0, por lo que la diferencia no resulta concluyente al controlar por seniority.
+Al cruzar volumen de demanda con salarios en el grupo Senior + Lead de Get on Board, las vacantes que solicitan plataformas Cloud presentan una diferencia observada de {{pub_sl_cloud_diff.str}} USD frente a vacantes sin Cloud ({{pub_sl_cloud_diff.ic}}). Los intervalos de confianza bootstrap del 95% incluyen el 0, por lo que la diferencia no resulta concluyente al controlar por seniority.
 
 ![Matriz Volumen vs Salario](05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png)
 

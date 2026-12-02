@@ -1,6 +1,6 @@
 {
   "DataScienceSalaries_2020_2024_20261111_v01_clean.csv": {
-    "__archivo__": "Salarios de roles de análisis y ciencia de datos 2020–2024 (aijobs.net, publicado por foorilla, CC0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
+    "__archivo__": "Salarios de roles de análisis y ciencia de datos 2020–2024 (Data Science Salaries 2024 de Sazidul Islam en Kaggle, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0), limpios y con etiquetas en español. En el estudio se usa solo Estados Unidos.",
     "work_year": "Año de reporte del salario en la encuesta internacional de ciencia de datos (entero). Población: profesionales analíticos globales.",
     "job_title": "Cargo o rol laboral normalizado en ciencia de datos y analítica (texto). Población: profesionales analíticos globales.",
     "experience_level": "Nivel de experiencia en la escala original: Entry-level, Mid-level, Senior-level o Executive-level (texto). Población: profesionales analíticos globales.",

@@ -11,7 +11,7 @@ from nbclient import NotebookClient
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from politica_publicacion import FUENTES, fuentes_en_texto  # noqa: E402
+from politica_publicacion import FUENTES, CREDITO_FUENTE, fuentes_en_texto  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PLANTILLA_PATH = BASE_DIR / "scripts" / "plantillas" / "cuaderno_plantillas.json"
@@ -63,7 +63,7 @@ def render_texto(texto: str, cifras: dict, prosa: bool = False) -> str:
     return res
 
 
-DETALLE = {"gob": ", API pública (solo agregados)", "dss": " (CC0 1.0)"}
+DETALLE = {"gob": ", API pública (solo agregados)", "dss": f" ({CREDITO_FUENTE['dss']})"}
 
 
 def escapar_montos(md: str) -> str:

@@ -8,7 +8,7 @@ import sys
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from politica_publicacion import FUENTES, fuentes_en_texto  # noqa: E402
+from politica_publicacion import FUENTES, CREDITO_FUENTE, fuentes_en_texto  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTILLA = ROOT / "scripts" / "plantillas" / "index.html"
@@ -55,7 +55,7 @@ def render_texto(texto: str, cifras: dict) -> str:
 # las fuentes que nombra el propio bloque (registro único de scripts/politica_publicacion.py).
 MARCA_FUENTES = '<p class="vis-fuente" data-fuentes-auto></p>'
 UNIDADES = ("vis-card", "explorer-tab-pane", "pillar-card", "phase-card", "hero", "stats-strip", "hub-section", "rec-card")
-DETALLE = {"gob": " (API pública, corte 2026-11-10)", "dss": " (CC0 1.0)"}
+DETALLE = {c: f" ({v})" for c, v in CREDITO_FUENTE.items() if v and c in ("gob", "dss")}
 
 
 def unidad_de(tag):

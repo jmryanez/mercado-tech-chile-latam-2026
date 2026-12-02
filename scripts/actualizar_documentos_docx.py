@@ -10,9 +10,15 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+import sys
 import docx
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from politica_publicacion import FUENTES, CREDITO_FUENTE, fuentes_en_texto  # noqa: E402
 PLANTILLAS_DIR = ROOT / "scripts" / "plantillas"
 CIFRAS_PATH = ROOT / "04_Fase_Analizar_Analyze" / "resumenes" / "cifras_oficiales.json"
 
@@ -51,6 +57,68 @@ def render_texto(texto: str, cifras: dict) -> str:
     return res
 
 
+def _es_titulo(p_el) -> bool:
+    estilo = p_el.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+    v = (estilo.get(qn("w:val")) if estilo is not None else "") or ""
+    return v.lower().startswith(("heading", "titulo", "título", "title"))
+
+
+def _texto_elemento(el) -> str:
+    return "".join(t.text or "" for t in el.iter(qn("w:t")))
+
+
+def _parrafo_fuentes(doc, claves):
+    """Párrafo «Fuentes: …» con un hipervínculo real por fuente (nombre enlazado + crédito)."""
+    p = OxmlElement("w:p")
+    def run(texto, enlace=False):
+        r = OxmlElement("w:r")
+        rpr = OxmlElement("w:rPr")
+        sz = OxmlElement("w:sz"); sz.set(qn("w:val"), "18"); rpr.append(sz)
+        it = OxmlElement("w:i"); rpr.append(it)
+        if enlace:
+            u = OxmlElement("w:u"); u.set(qn("w:val"), "single"); rpr.append(u)
+            col = OxmlElement("w:color"); col.set(qn("w:val"), "0563C1"); rpr.append(col)
+        r.append(rpr)
+        t = OxmlElement("w:t"); t.set(qn("xml:space"), "preserve"); t.text = texto; r.append(t)
+        return r
+    p.append(run("Fuentes: "))
+    primero = True
+    for c, n, u, _, _ in FUENTES:
+        if c not in claves:
+            continue
+        if not primero:
+            p.append(run(" • "))
+        primero = False
+        rid = doc.part.relate_to(u, RT.HYPERLINK, is_external=True)
+        h = OxmlElement("w:hyperlink"); h.set(qn("r:id"), rid)
+        h.append(run(n, enlace=True))
+        p.append(h)
+        cred = CREDITO_FUENTE.get(c, "")
+        p.append(run(f" ({u}" + (f"; {cred}" if cred else "") + ")"))
+    p.append(run("."))
+    return p
+
+
+def agregar_fuentes_por_seccion(doc) -> None:
+    """Regla R81 (ronda 22): cada sección del documento (de un título al siguiente) que nombra una fuente termina con
+    su renglón «Fuentes:» con enlace, como los bloques del sitio, las celdas del cuaderno y las secciones del README."""
+    cuerpo = doc.element.body
+    hijos = [e for e in cuerpo.iterchildren() if e.tag in (qn("w:p"), qn("w:tbl"))]
+    secciones, actual = [], []
+    for e in hijos:
+        if e.tag == qn("w:p") and _es_titulo(e) and actual:
+            secciones.append(actual)
+            actual = []
+        actual.append(e)
+    if actual:
+        secciones.append(actual)
+    for sec in secciones:
+        texto = re.sub(r"https?://\S+", " ", " ".join(_texto_elemento(e) for e in sec))
+        claves = fuentes_en_texto(texto)
+        if claves:
+            sec[-1].addnext(_parrafo_fuentes(doc, claves))
+
+
 def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
     doc = docx.Document(str(origen))
     for p in doc.paragraphs:
@@ -62,6 +130,7 @@ def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
                 for p in cell.paragraphs:
                     if "{{" in p.text:
                         p.text = render_texto(p.text, cifras)
+    agregar_fuentes_por_seccion(doc)
     # Atribución que exigen los términos de la API pública de Get on Board (regla R42 del validador)
     textos = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]
     if any("Get on Board" in x for x in textos):

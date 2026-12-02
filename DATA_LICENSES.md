@@ -13,10 +13,10 @@ Este proyecto de análisis utiliza y procesa datos provenientes de 4 fuentes ind
    - Cualquier derecho en contenidos individuales de la base de datos está licenciado bajo la **Database Contents License (DbCL) v1.0**.
    - Atribución: © Stack Exchange Inc., Annual Developer Survey 2024.
 
-3. **Data Science Salaries 2020–2024 (aijobs.net, publicado por foorilla)**:
-   - Fuente: https://github.com/foorilla/ai-jobs-net-salaries (repositorio oficial del editor; la página ai-jobs.net/salaries/ ya no lleva al dataset).
-   - Datos abiertos cedidos al dominio público mediante la licencia **Creative Commons CC0 1.0 Universal (CC0 1.0 Public Domain Dedication)**.
-   - Libre de derechos de autor y restricciones patrimoniales a nivel mundial.
+3. **Data Science Salaries 2024 (Sazidul Islam, Kaggle), serie 2020–2024**:
+   - Fuente directa: https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (archivo `data_science_salaries.csv`, 6.599 registros y 11 columnas; es el archivo crudo del estudio). El autor del dataset indica que los datos originales provienen de ai-jobs.net.
+   - Licencia: la base de datos está bajo la **Open Database License (ODbL) v1.0** y los contenidos individuales bajo la **Database Contents License (DbCL) v1.0**.
+   - Atribución: *Data Science Salaries 2024*, Sazidul Islam (Kaggle), con datos de ai-jobs.net. Los archivos derivados que publica este proyecto (el CSV limpio y las tablas de resumen) se comparten con la misma licencia ODbL 1.0, como exige la ODbL.
 
 4. **Instituto Nacional de Estadísticas de Chile (INE) — Encuesta Suplementaria de Ingresos (ESI) 2025**:
    - Estadísticas oficiales del Estado de Chile. El Secreto Estadístico (Ley N° 17.374) protege los datos individuales de las personas encuestadas; aquí solo se usan los tabulados publicados.

@@ -15,10 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://jmryanez.github.io/mercado-tech-chile-latam-2026/og_image_1200x630.png">
   <!-- FAVICON & APP ICONS -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261114">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=20261114">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261114">
-  <link rel="shortcut icon" href="favicon.ico?v=20261114">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v={{meta_version.str}}">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v={{meta_version.str}}">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v={{meta_version.str}}">
+  <link rel="shortcut icon" href="favicon.ico?v={{meta_version.str}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1722,7 +1722,7 @@
   <header class="header">
     <div class="nav-container">
       <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="brand" aria-label="Ir al inicio de la página">
-        <img src="favicon-32x32.png?v=20261114" alt="Logo de Manuel Yáñez Orellana" width="34" height="34" style="border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.5); flex-shrink: 0;">
+        <img src="favicon-32x32.png?v={{meta_version.str}}" alt="Logo de Manuel Yáñez Orellana" width="34" height="34" style="border-radius: 50%; box-shadow: 0 0 10px rgba(0,0,0,0.5); flex-shrink: 0;">
         <div class="brand-content">
           <div class="brand-top">
             <span class="brand-name">Manuel Yáñez Orellana</span>
@@ -1792,7 +1792,7 @@
       <ul class="hero-hallazgos" aria-label="Hallazgos principales">
         <li><strong>Demanda:</strong> en <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Get on Board</a> solo {{tecnologia_top1_nombre.str}} ({{tecnologia_top1_pct.str}}), {{tecnologia_top2_nombre.str}} ({{tecnologia_top2_pct.str}}) y {{tecnologia_top3_nombre.str}} ({{tecnologia_top3_pct.str}}) aparecen en más del 20% de las ofertas.</li>
         <li><strong>Experiencia:</strong> en Get on Board la mediana salarial sube {{pub_tot_salto_pct.str}} hacia el grupo Senior + Lead (mediana {{pub_tot_senior_lead_mediana.str}} USD).</li>
-        <li><strong>Remoto:</strong> en el grupo Senior + Lead de Get on Board, las ofertas remotas sin país declarado tienen una mediana {{pub_ic_senior_lead_diff.str}} USD mayor que Chile Local (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}], concluyente).</li>
+        <li><strong>Remoto:</strong> en el grupo Senior + Lead de Get on Board, las ofertas remotas sin país declarado tienen una mediana {{pub_ic_senior_lead_diff.str}} USD mayor que Chile Local ({{pub_ic_senior_lead_diff.ic}}).</li>
       </ul>
     </div>
 
@@ -1876,7 +1876,7 @@
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-md);">
             <div style="font-size: 0.75rem; color: #FBBF24; font-weight: 700; text-transform: uppercase;">Data Science Salaries (Global)</div>
             <div style="font-size: 1.5rem; font-weight: 800; font-family: var(--font-mono); color: #F9FAFB; margin: 0.25rem 0;">{{dss_total_registros.str}} Registros</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">Referencia temporal 2020–2024 internacional</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Registros crudos 2020–2024 de todas las residencias; el análisis usa solo los {{dss_eeuu_registros.str}} residentes en EE.UU.</div>
           </div>
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-md);">
             <div style="font-size: 0.75rem; color: #C084FC; font-weight: 700; text-transform: uppercase;">INE ESI Chile 2025 (Referencia Oficial)</div>
@@ -2362,7 +2362,7 @@
             <div class="pillar-card-title">🛡️ Evaluación Marco ROCCC de Google (5 Criterios)</div>
             <ul class="pillar-list">
               <li><strong>1. R — Reliable (Confiable):</strong> Calificación por fuente en el documento 02: alta para el INE y la API de Get on Board, media para Stack Overflow y Data Science Salaries por la autoselección de quienes responden.</li>
-              <li><strong>2. O — Original:</strong> Get on Board, Stack Overflow e INE son fuentes de primera mano; Data Science Salaries es una compilación secundaria de aijobs.net, publicada por foorilla en <a href="https://github.com/foorilla/ai-jobs-net-salaries" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
+              <li><strong>2. O — Original:</strong> Get on Board, Stack Overflow e INE son fuentes de primera mano; Data Science Salaries es una compilación secundaria: el dataset «Data Science Salaries 2024» de Sazidul Islam en <a href="https://www.kaggle.com/datasets/sazidthe1/data-science-salaries" target="_blank" rel="noopener noreferrer">Kaggle</a> (ODbL 1.0 / DbCL 1.0), con datos de ai-jobs.net.</li>
               <li><strong>3. C — Comprehensive (Completa):</strong> {{so_latam_paises_total.val}} países de LatAm, múltiples salarios, modalidades, {{gob_tecnologias_catalogo_n.str}} tecnologías en las ofertas de Get on Board (<a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>) y {{so_tecnologias_catalogo_n.str}} en la encuesta de Stack Overflow.</li>
               <li><strong>4. C — Current (Actual):</strong> Ofertas vigentes capturadas al 2026, encuestas 2024 y datos de la encuesta ESI 2025 publicados en julio de 2026.</li>
               <li><strong>5. C — Cited (Citada):</strong> Cada fuente se cita con su URL oficial, su licencia y sus metadatos.</li>
@@ -2507,7 +2507,7 @@
               <li><strong>Distribución Asimétrica Positiva:</strong> Justificación técnica del descarte de la media aritmética en favor de la mediana frente a sueldos atípicos (outliers).</li>
               <li><strong>Bandas Intercuartiles p25–p75:</strong> Rango de dispersión robusto que captura el 50% central del mercado sin distorsiones.</li>
               <li><strong>Salto Crítico a Senior + Lead ({{pub_tot_salto_pct.str}}):</strong> En <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> Total (niveles agrupados por privacidad), el salto al grupo Senior + Lead es de {{pub_tot_salto_pct.str}} (mediana {{pub_tot_senior_lead_mediana.str}} USD); en Chile Local la mediana de Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD. En Stack Overflow LatAm, entre tramos consecutivos de años de experiencia, el mayor salto porcentual ocurre {{so_mayor_salto_tramo.texto}}.</li>
-              <li><strong>Cloud en cargos Senior + Lead (no concluyente):</strong> En Get on Board, las vacantes con Cloud muestran una diferencia observada de {{pub_sl_cloud_diff.str}} frente a sin Cloud (IC 95%: [{{pub_sl_cloud_inf.str}}, {{pub_sl_cloud_sup.str}}], no concluyente por incluir el cero).</li>
+              <li><strong>Cloud en cargos Senior + Lead (no concluyente):</strong> En Get on Board, las vacantes con Cloud muestran una diferencia observada de {{pub_sl_cloud_diff.str}} frente a sin Cloud ({{pub_sl_cloud_diff.ic}}: el intervalo incluye el cero).</li>
             </ul>
 
             <p class="vis-fuente" data-fuentes-auto></p>
@@ -2519,7 +2519,7 @@
               <li><strong>Regla de Oro de Google:</strong> Correlación no implica Causalidad (Correlation does not equal Causation).</li>
               <li><strong>La Paradoja Inicial:</strong> Las ofertas remotas mostraban una mediana salarial superior a las presenciales.</li>
               <li><strong>Variable Confusora Descubierta:</strong> Un {{gob_remoto_local_senior_lead_pct.str}} de las posiciones en Remoto Local corresponden a cargos Senior + Lead (N={{gob_modalidad_remoto_local_mediana.n}} ofertas con salario válido). Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>.</li>
-              <li><strong>Dentro del mismo grupo de seniority:</strong> en cargos Senior + Lead las ofertas remotas sin país superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}]). Es una asociación, no un efecto aislado: modalidad y alcance no se pueden separar con estos datos.</li>
+              <li><strong>Dentro del mismo grupo de seniority:</strong> en cargos Senior + Lead las ofertas remotas sin país superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}). Es una asociación, no un efecto aislado: modalidad y alcance no se pueden separar con estos datos.</li>
             </ul>
           </div>
         </div>
@@ -2614,7 +2614,7 @@
               <li><strong>1. Concentración Tecnológica:</strong> Solo {{gob_tecnologias_sobre_20_n.palabra}} tecnologías superan el 20% de presencia en demanda en Get on Board: {{tecnologia_top1_nombre.str}} ({{tecnologia_top1_pct.str}}, N={{tecnologia_top1_n.val}}), {{tecnologia_top2_nombre.str}} ({{tecnologia_top2_pct.str}}, N={{tecnologia_top2_n.val}}) y {{tecnologia_top3_nombre.str}} ({{tecnologia_top3_pct.str}}, N={{tecnologia_top3_n.val}}). En plataformas Cloud, solo AWS supera el umbral del 20%, mientras que Google Cloud ({{gob_gcp_pct.str}}, N={{gob_gcp_n.val}}) y Microsoft Azure ({{gob_azure_pct.str}}, N={{gob_azure_n.val}}) se sitúan por debajo del umbral estratégico. JavaScript se sitúa en {{gob_javascript_pct.str}} de las ofertas de <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a>.</li>
               <li><strong>2. Demanda Cloud y Adopción:</strong> Microsoft Azure presenta {{gob_azure_pct.pct_str}} de presencia en vacantes de <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> y {{tech_azure_so_chile_pct.pct_str}} de adopción en Stack Overflow Chile (N={{so_chile_total.val}}, margen de error {{tech_azure_moe_chile.str}} MOE). Ambas métricas provienen de marcos de muestreo distintos y se analizan lado a lado sin restar sus porcentajes.</li>
               <li><strong>3. Salto Salarial a Senior + Lead:</strong> El paso hacia el grupo Senior + Lead implica un salto salarial en Get on Board Total (mediana {{pub_tot_senior_lead_mediana.str}} USD, incremento de {{pub_tot_salto_pct.str}} desde los perfiles iniciales), mientras que en Chile Local la mediana de Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD.</li>
-              <li><strong>4. Composición en Trabajo Remoto:</strong> Dentro del grupo Senior + Lead, las ofertas remotas sin país superan a Chile Local en una diferencia de {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}]).</li>
+              <li><strong>4. Composición en Trabajo Remoto:</strong> Dentro del grupo Senior + Lead, las ofertas remotas sin país superan a Chile Local en una diferencia de {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}).</li>
             </ul>
 
             <p class="vis-fuente" data-fuentes-auto></p>
@@ -2645,7 +2645,7 @@
             <a href="06_Fase_Actuar_Act/06_Plan_de_Accion_y_Conclusiones_Finales.docx?v={{meta_version.str}}" download class="phase-dl-btn phase-dl-primary">
               Descargar Plan de Acción Final (.docx)
             </a>
-            <a href="06_Fase_Actuar_Act/kaggle_notebook_portafolio.ipynb?v=20261114_v2" download class="phase-dl-btn phase-dl-secondary">
+            <a href="06_Fase_Actuar_Act/kaggle_notebook_portafolio.ipynb?v={{meta_version.str}}" download class="phase-dl-btn phase-dl-secondary">
               Descargar Cuaderno Jupyter (.ipynb)
             </a>
           </div>
@@ -2729,7 +2729,7 @@
           </div>
           <div class="vis-qa-item">
             <span class="vis-qa-label a">💡 Hallazgo & Respuesta Directa:</span>
-            <span class="vis-qa-text a-text">SQL es el requisito más masivo ({{tecnologia_top1_pct.str}} de las ofertas de Get on Board). En cargos Senior + Lead, la diferencia observada asociada a Cloud es de {{pub_sl_cloud_diff.str}} (IC 95%: [{{pub_sl_cloud_inf.str}}, {{pub_sl_cloud_sup.str}}]), no concluyente al incluir el cero en su intervalo bootstrap del 95%.</span>
+            <span class="vis-qa-text a-text">SQL es el requisito más masivo ({{tecnologia_top1_pct.str}} de las ofertas de Get on Board). En cargos Senior + Lead, la diferencia observada asociada a Cloud es de {{pub_sl_cloud_diff.str}} ({{pub_sl_cloud_diff.ic}}: el intervalo bootstrap del 95% incluye el cero).</span>
           </div>
         </div>
 
@@ -2850,12 +2850,12 @@
           </div>
           <div class="vis-qa-item">
             <span class="vis-qa-label a">💡 Hallazgo & Respuesta Directa:</span>
-            <span class="vis-qa-text a-text">Correlación no implica causalidad. Las ofertas remotas sin país declarado presentan una mayor proporción de cargos Senior o Lead ({{gob_rem_sin_pais_senior_lead_pct.str}}, frente a {{gob_chile_local_senior_lead_pct.str}} en Chile Local; {{gob_remoto_local_senior_lead_pct.str}} solo en Remoto Local); no se calculó cuánto de la diferencia agregada explica esa composición. Al comparar por nivel de experiencia en cargos Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}], concluyente). Frente al ingreso mediano nacional del INE ESI 2025 ({{ine_esi_mediana_clp.str}} / {{ine_esi_mediana_usd.str}}), la mediana Semi-Senior de Chile Local ({{pub_cl_semi_senior_mediana.str}} USD) equivale a {{ratio_cl_semi_vs_ine_mediana.str}} esa mediana.</span>
+            <span class="vis-qa-text a-text">Medianas mensuales por modalidad en Get on Board: {{gob_modalidades_mediana_resumen.str}}. Correlación no implica causalidad. Las ofertas remotas sin país declarado presentan una mayor proporción de cargos Senior o Lead ({{gob_rem_sin_pais_senior_lead_pct.str}}, frente a {{gob_chile_local_senior_lead_pct.str}} en Chile Local; {{gob_remoto_local_senior_lead_pct.str}} solo en Remoto Local); no se calculó cuánto de la diferencia agregada explica esa composición. Al comparar por nivel de experiencia en cargos Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}). Frente al ingreso mediano nacional del INE ESI 2025 ({{ine_esi_mediana_clp.str}} / {{ine_esi_mediana_usd.str}}), la mediana Semi-Senior de Chile Local ({{pub_cl_semi_senior_mediana.str}} USD) equivale a {{ratio_cl_semi_vs_ine_mediana.str}} esa mediana.</span>
           </div>
         </div>
 
         <p class="vis-desc">
-          Las vacantes de 'Remoto Local' en Get on Board registran una mediana de {{gob_modalidad_remoto_local_mediana.str}} USD/mes frente a posiciones presenciales ({{gob_modalidad_presencial_mediana.str}} USD). Las vacantes en Remoto Local presentan una alta proporción de vacantes en el tramo Senior + Lead ({{gob_remoto_local_senior_lead_pct.str}}). Al aislar este factor en el grupo Senior + Lead, la diferencia entre remotas sin país declarado y Chile Local es de {{pub_ic_senior_lead_diff.str}} USD (IC 95%: [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}]).
+          Las vacantes de 'Remoto Local' en Get on Board registran una mediana de {{gob_modalidad_remoto_local_mediana.str}} USD/mes frente a posiciones presenciales ({{gob_modalidad_presencial_mediana.str}} USD). Las vacantes en Remoto Local presentan una alta proporción de vacantes en el tramo Senior + Lead ({{gob_remoto_local_senior_lead_pct.str}}). Al aislar este factor en el grupo Senior + Lead, la diferencia entre remotas sin país declarado y Chile Local es de {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}).
         </p>
         <div class="vis-takeaway">
           <strong>💡 Principio Ético del Curso 6:</strong> Evitar recomendar el teletrabajo como garantía mágica de mayor sueldo; la mayor mediana remota se observa en ofertas sin país declarado con más cargos Senior + Lead.
@@ -2864,7 +2864,7 @@
         <div class="vis-metrics">
           <div class="vis-metric-box">
             <strong>{{pub_ic_senior_lead_diff.str}} USD</strong>
-            Senior + Lead Remoto vs Local (IC [{{pub_ic_senior_lead_inf.str}}, {{pub_ic_senior_lead_sup.str}}])
+            Senior + Lead Remoto vs Local ({{pub_ic_senior_lead_diff.ic}})
           </div>
           <div class="vis-metric-box">
             <strong>{{gob_remoto_local_senior_lead_pct.str}}</strong>
@@ -3133,7 +3133,7 @@
       </a>
 
       <!-- KAGGLE NOTEBOOK -->
-      <a href="06_Fase_Actuar_Act/kaggle_notebook_portafolio.ipynb?v=20261114_v2" download class="hub-card">
+      <a href="06_Fase_Actuar_Act/kaggle_notebook_portafolio.ipynb?v={{meta_version.str}}" download class="hub-card">
         <div>
           <div class="hub-icon">📓</div>
           <h3 class="hub-name">Cuaderno Jupyter</h3>
@@ -3386,8 +3386,20 @@
 
   <script>
     // Montos con el signo menos antes del "$", igual que scripts/formato_dinero.py (regla R38 del validador)
+    // Regla R96 (ronda 22): un dato vacío nunca se escribe como monto ($0); se muestra el motivo que viene en los datos
+    // (campo "motivos" de cada fila, calculado en scripts/generar_descargas.py con las reglas N ≥ 15 y N ≥ 30).
     function dinero(v) {
+      if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
       return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('es-CL', { maximumFractionDigits: 0 });
+    }
+    function vacio(r, campo) {
+      const m = (r.motivos || {})[campo] || '—';
+      return `<span class="celda-vacia" style="color: #94A3B8; font-size: 0.78rem;">${m}</span>`;
+    }
+    function monto(r, campo, estilo, sufijo = '') {
+      const v = r[campo];
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return vacio(r, campo);
+      return `<span style="${estilo}">${dinero(v)}${sufijo}</span>`;
     }
     // DATASETS EMBEDDED
     // DATASETS CARGADOS DINÁMICAMENTE VIA FETCH
@@ -3515,14 +3527,14 @@
           ? '<span class="dt-badge badge-n30-ok">✓ Cumple N ≥ 30</span>' 
           : '<span class="dt-badge badge-n30-warn">⚠ N < 30 (Exploratorio)</span>';
 
-        const medUsdText = r.med_usd ? `<span style="font-family: var(--font-mono); font-weight: 700; color: #34D399;">${dinero(r.med_usd)} USD</span>` : '-';
-        const iqrRangeText = (r.p25_usd && r.p75_usd) ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${dinero(r.p25_usd)} – ${dinero(r.p75_usd)}</span>` : '-';
-        const iqrText = r.iqr_usd ? `<span style="font-family: var(--font-mono); color: #93C5FD;">${dinero(r.iqr_usd)}</span>` : '-';
-        const medClpText = r.med_clp ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${dinero(r.med_clp)}</span>` : '-';
+        const medUsdText = monto(r, 'med_usd', 'font-family: var(--font-mono); font-weight: 700; color: #34D399;', ' USD');
+        const iqrRangeText = (r.p25_usd != null && r.p75_usd != null) ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${dinero(r.p25_usd)} – ${dinero(r.p75_usd)}</span>` : vacio(r, 'p25_usd');
+        const iqrText = monto(r, 'iqr_usd', 'font-family: var(--font-mono); color: #93C5FD;');
+        const medClpText = monto(r, 'med_clp', 'font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;');
 
-        const ic95Text = (r.ic95_mediana_inf_usd && r.ic95_mediana_sup_usd)
-          ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #93C5FD;">[${dinero(Math.round(r.ic95_mediana_inf_usd))} – ${dinero(Math.round(r.ic95_mediana_sup_usd))}]</span>`
-          : '<span style="color: #94A3B8; font-size: 0.8rem;">N/A (N < 5)</span>';
+        const ic95Text = (r.ic95_mediana_inf_usd != null && r.ic95_mediana_sup_usd != null)
+          ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #93C5FD;">[${dinero(r.ic95_mediana_inf_usd)} – ${dinero(r.ic95_mediana_sup_usd)}]</span>`
+          : vacio(r, 'ic95_mediana_inf_usd');
         
         tr.innerHTML = `
           <td style="font-weight: 700; font-size: 0.9rem; color: #F8FAFC;"><span style="font-size: 1.1rem; margin-right: 0.4rem;">${r.flag}</span> ${r.pais}</td>
@@ -3602,33 +3614,25 @@
       });
     }
 
-    function exportN30CSV() {
-      let csv = 'Pais,N_Total,N_Salarios,Cumple_N30,Mediana_USD,p25_USD,p75_USD,Amplitud_IQR_USD,Mediana_CLP_Ref,IC_95_Mediana,Tratamiento_Metodologico\n';
-      n30Filtered.forEach(r => {
-        const row = [
-          `"${r.pais}"`,
-          r.n_total,
-          r.n_sal,
-          r.cumple_n30,
-          r.med_usd || '',
-          r.p25_usd || '',
-          r.p75_usd || '',
-          r.iqr_usd || '',
-          r.med_clp || '',
-          `"[${Math.round(r.ic95_mediana_inf_usd || 0)} - ${Math.round(r.ic95_mediana_sup_usd || 0)}]"`,
-          `"${r.tratamiento}"`
-        ];
-        csv += row.join(',') + '\n';
-      });
-
-      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+    // Regla R96 (ronda 22): todas las descargas del explorador salen de una sola función. Copian las columnas de los
+    // datos publicados (incluida fuente_url); un dato vacío queda como celda vacía, nunca como 0 ni como «null».
+    function descargarCSV(filas, nombre) {
+      if (!filas || !filas.length) return;
+      const cols = Object.keys(filas[0]).filter(c => !['flag', 'motivos'].includes(c));
+      const esc = v => (v === null || v === undefined) ? '' : (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+      let csv = cols.join(',') + '\n';
+      filas.forEach(f => { csv += cols.map(c => esc(f[c])).join(',') + '\n'; });
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.setAttribute('href', url);
-      link.setAttribute('download', 'Matriz_N30_19_Paises_LatAm.csv');
+      link.setAttribute('download', nombre);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    }
+    function exportN30CSV() {
+      descargarCSV((DATASETS.matriz_n30 || []).filter(m => n30Filtered.some(r => r.pais === m.pais)), 'Matriz_N30_19_Paises_LatAm.csv');
     }
 
     // RENDER SALARIOS TABLE
@@ -3650,12 +3654,12 @@
           <td style="font-weight: 700; color: #60A5FA;">${r.nivel}</td>
           <td style="font-size: 0.8rem; color: #94A3B8;">${r.fuente}</td>
           <td style="font-family: var(--font-mono); font-weight: 600; text-align: right; color: #CBD5E1;">${r.n.toLocaleString('es-CL')}</td>
-          <td style="font-family: var(--font-mono); color: #94A3B8;">${dinero(r.p25)}</td>
-          <td style="font-family: var(--font-mono); font-weight: 700; color: #34D399; font-size: 0.95rem;">${dinero(r.mediana)} USD</td>
-          <td style="font-family: var(--font-mono); color: #94A3B8;">${dinero(r.p75)}</td>
-          <td style="font-family: var(--font-mono); color: #93C5FD;">${dinero(r.iqr)}</td>
+          <td>${monto(r, 'p25', 'font-family: var(--font-mono); color: #94A3B8;')}</td>
+          <td>${monto(r, 'mediana', 'font-family: var(--font-mono); font-weight: 700; color: #34D399; font-size: 0.95rem;', ' USD')}</td>
+          <td>${monto(r, 'p75', 'font-family: var(--font-mono); color: #94A3B8;')}</td>
+          <td>${monto(r, 'iqr', 'font-family: var(--font-mono); color: #93C5FD;')}</td>
           <td>${saltoText}</td>
-          <td style="font-family: var(--font-mono); font-size: 0.82rem; color: #CBD5E1;">${dinero(r.clp)}</td>
+          <td>${monto(r, 'clp', 'font-family: var(--font-mono); font-size: 0.82rem; color: #CBD5E1;')}</td>
           <td>${n30Badge}</td>
         `;
         tbody.appendChild(tr);
@@ -3712,57 +3716,11 @@
     }
 
     function exportValCSV() {
-      let csv = 'Tipo_Validacion,Ambito_Pais,Descripcion_Regla,Poblacion_Validada,Excluidos_Ajustados,Resultado_Calidad,Impacto_Metodologico\n';
-      DATASETS.validacion_matrix.forEach(r => {
-        const row = [
-          `"${r.tipo}"`,
-          `"${r.ambito}"`,
-          `"${r.descripcion.replace(/"/g, '""')}"`,
-          `"${r.poblacion}"`,
-          `"${r.excluidos}"`,
-          `"${r.resultado}"`,
-          `"${r.impacto.replace(/"/g, '""')}"`
-        ];
-        csv += row.join(',') + '\n';
-      });
-
-      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', 'Matriz_Validacion_Integridad_Calidad.csv');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      descargarCSV(DATASETS.validacion_matrix, 'Matriz_Validacion_Integridad_Calidad.csv');
     }
 
     function exportSalCSV() {
-      let csv = 'Ambito_Pais,Seniority_Nivel,Fuente,Muestra_N,p25_USD,Mediana_USD,p75_USD,Amplitud_IQR_USD,Salto_Porcentual,Mediana_CLP_Ref,Regla_N30\n';
-      salFiltered.forEach(r => {
-        const row = [
-          `"${r.ambito}"`,
-          `"${r.nivel}"`,
-          `"${r.fuente}"`,
-          r.n,
-          r.p25,
-          r.mediana,
-          r.p75,
-          r.iqr,
-          `"${r.salto}"`,
-          r.clp,
-          `"${r.regla_n30}"`
-        ];
-        csv += row.join(',') + '\n';
-      });
-
-      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', 'Bandas_Salariales_y_Saltos_Seniority.csv');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      descargarCSV(salFiltered, 'Bandas_Salariales_y_Saltos_Seniority.csv');
     }
 
     // RENDER VALIDACION TABLE

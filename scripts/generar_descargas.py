@@ -15,8 +15,8 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 import celdas_vacias
-from formato_dinero import redondear
-from politica_publicacion import volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, escribir_csv_publico, hacer_publicable
+from formato_dinero import numero, redondear
+from politica_publicacion import agregar_motivos, volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, escribir_csv_publico, hacer_publicable
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CLEAN_DIR = BASE_DIR / "03_Fase_Procesar_Process" / "datos_limpios_processed"
@@ -31,7 +31,7 @@ def _c(clave: str, campo: str = "str"):
 
 
 def _miles(n) -> str:
-    return f"{n:,.0f}".replace(",", ".")
+    return numero(n, 0)
 
 FLAGS = {
     "Brasil": "🇧🇷", "Argentina": "🇦🇷", "México": "🇲🇽", "Colombia": "🇨🇴",
@@ -67,7 +67,7 @@ def generar_explorador_y_descargas():
     
 
     # 1.B Stack Overflow LatAm CSV export
-    escribir_csv_publico(so, DESC_DIR / "StackOverflow_LatAm_19_Paises_2024.csv")
+    escribir_csv_publico(so, DESC_DIR / "StackOverflow_LatAm_19_Paises_2024.csv", normalizar=False)  # datos fila a fila
 
     # 1.C Matriz de países (regla N ≥ 30)
     paises_matrix = []
@@ -106,7 +106,7 @@ def generar_explorador_y_descargas():
             if prev_med_cl is not None and prev_med_cl > 0:
                 diff_pct = ((med_val - prev_med_cl) / prev_med_cl) * 100.0
                 sign = "+" if diff_pct >= 0 else "−"
-                salto_txt = f"{sign}{abs(diff_pct):.1f}%".replace(".", ",")
+                salto_txt = f"{sign}{numero(abs(diff_pct), 1)}%"
             prev_med_cl = med_val
         else:
             salto_txt = "Base Inicial"
@@ -144,7 +144,7 @@ def generar_explorador_y_descargas():
             if prev_med_rem is not None and prev_med_rem > 0:
                 diff_pct = ((med_val - prev_med_rem) / prev_med_rem) * 100.0
                 sign = "+" if diff_pct >= 0 else "−"
-                salto_txt = f"{sign}{abs(diff_pct):.1f}%".replace(".", ",")
+                salto_txt = f"{sign}{numero(abs(diff_pct), 1)}%"
             prev_med_rem = med_val
         else:
             salto_txt = "Base Inicial"
@@ -184,7 +184,7 @@ def generar_explorador_y_descargas():
             p75 = float(np.percentile(sub, 75))
             if prev_med_so is not None and prev_med_so > 0:
                 d = (med - prev_med_so) / prev_med_so * 100.0
-                salto_txt = f"{'+' if d >= 0 else '−'}{abs(d):.1f}%".replace(".", ",")
+                salto_txt = f"{'+' if d >= 0 else '−'}{numero(abs(d), 1)}%"
             prev_med_so = med
             salarios_saltos.append({
                 "ambito": "🌎 América Latina (19 Países)",
@@ -225,7 +225,7 @@ def generar_explorador_y_descargas():
             if prev_med is not None and prev_med > 0:
                 diff_pct = ((med - prev_med) / prev_med) * 100.0
                 sign = "+" if diff_pct >= 0 else "−"
-                salto_real = f"{sign}{abs(diff_pct):.1f}%".replace(".", ",")
+                salto_real = f"{sign}{numero(abs(diff_pct), 1)}%"
             prev_med = med
             salarios_saltos.append({
                 "ambito": "🇺🇸 Data Science Salaries, residentes en EE.UU.",
@@ -250,7 +250,7 @@ def generar_explorador_y_descargas():
 
     # 1.E Matriz de Validación de Integridad y Calidad
     n_so_sal_raw = int(so["salary_yearly_usd_raw"].notna().sum())
-    pct_sin_salario = f"{100 - float(_c('gob_pct_con_salario', 'val')):.1f}%".replace(".", ",")
+    pct_sin_salario = f"{numero(100 - float(_c('gob_pct_con_salario', 'val')), 1)}%"
     # Los 6 tipos de validación del Curso 5 (Módulo 4), con la misma regla y resultado que el documento 03
     validacion_matrix = [
         {
@@ -269,7 +269,7 @@ def generar_explorador_y_descargas():
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": f"Ventana de publicación 2026-01-01 a 2026-11-10; piso salarial propio de {_c('salario_min_filtro_usd')} USD mensuales en GOB; salarios anuales entre {_c('so_filtro_anual_min_usd')} y {_c('so_filtro_anual_max_usd')} USD en SO LatAm.",
             "poblacion": f"{_c('so_latam_total')} SO LatAm / {_c('gob_total_scope')} GOB",
-            "excluidos": f"salarios GOB bajo el piso anulados / {n_so_sal_raw - int(_c('so_latam_salarios_validos', 'val'))} respuestas SO fuera del rango anual",
+            "excluidos": f"salarios GOB bajo el piso anulados / {n_so_sal_raw - int(redondear(_c('so_latam_salarios_validos', 'val'), 0))} respuestas SO fuera del rango anual",
             "resultado": f"{_c('gob_salarios_validos')} salarios válidos GOB / {_c('so_latam_salarios_validos')} salarios válidos SO (de {_miles(n_so_sal_raw)})",
             "impacto": "Los valores imposibles no entran a las medianas.",
         },
@@ -347,6 +347,12 @@ def generar_explorador_y_descargas():
         return obj
 
     explorador_dict = clean_nans(explorador_dict)
+    # Regla R96 (ronda 22): cada valor vacío lleva su motivo (N < 15 en Get on Board, N < 30 en intervalos), para que el
+    # sitio no lo muestre como $0 ni con un motivo inventado
+    agregar_motivos(explorador_dict["paises_matrix"], "n_sal", False)
+    agregar_motivos(explorador_dict["salarios_saltos"], "n", lambda f: "get on board" in str(f.get("fuente", "")).lower())
+    agregar_motivos(explorador_dict["q14_modalidad_x_seniority"], "n", True)
+    agregar_motivos(explorador_dict["q15_tecnologia_x_seniority"], "n_senior_lead", True)
 
     # Guardar en raíz y en descargas (idénticos)
     with open(BASE_DIR / "explorador_datasets.json", "w", encoding="utf-8") as f:
@@ -506,6 +512,32 @@ def generar_paquete_kaggle():
 
     with open(kaggle_dir / "dataset-metadata.json", "w", encoding="utf-8") as f:
         volcar_json(meta, f)
+
+    # Procedencia que muestra la página de Kaggle (Provenance: Sources y Collection Methodology). La API de Kaggle no la
+    # recibe: se escribe aquí desde el registro único de fuentes y se copia a la página; la regla R100 compara la
+    # captura de la página con este archivo (ronda 22: la página atribuía Data Science Salaries a foorilla / CC0).
+    from politica_publicacion import FUENTES, CREDITO_FUENTE
+    _det = {"so": "Stack Overflow Annual Developer Survey 2024", "dss": "Data Science Salaries 2024, de Sazidul Islam en Kaggle",
+            "ine": "INE Chile, Encuesta Suplementaria de Ingresos 2025", "gob": "Get on Board, API pública"}
+    _fuentes = []
+    for c, _n, u, _rx, _fs in FUENTES:
+        if c not in _det:
+            continue
+        cred = {"gob": "solo como estadísticas agregadas", "dss": "con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0",
+                "so": CREDITO_FUENTE["so"], "ine": "cita de la fuente oficial"}[c]
+        _fuentes.append(f"{_det[c]} ({u}; {cred})")
+    procedencia = {
+        "fuentes": "; ".join(_fuentes) + ".",
+        "metodologia": ("Las ofertas de Get on Board se descargaron de su API pública con corte 2026-11-10; la encuesta de "
+                        "Stack Overflow y la tabla del INE se descargaron de sus sitios oficiales, y Data Science Salaries, "
+                        "del dataset de Sazidul Islam en Kaggle. Un pipeline reproducible en Python limpia los datos, "
+                        "normaliza salarios a USD mensuales (dólar observado BCCh del 2026-11-10), elimina duplicados y "
+                        "valores fuera de rango y marca los grupos con N < 30. De Get on Board solo se publican agregados "
+                        "(grupos con N ≥ 5, sin mínimos ni máximos). Código y registro de cambios: "
+                        "https://github.com/jmryanez/mercado-tech-chile-latam-2026"),
+    }
+    with open(BASE_DIR / "scripts" / "kaggle_procedencia.json", "w", encoding="utf-8") as f:
+        volcar_json(procedencia, f)
 
     print(f"Paquete para Kaggle generado con éxito en {kaggle_dir} ({len(resources)} archivos CSV + metadata).")
 

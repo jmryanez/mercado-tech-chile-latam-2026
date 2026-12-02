@@ -32,9 +32,9 @@ import pandas as pd
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from politica_publicacion import volcar_json, FUENTES, NOMBRE_FUENTE, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
+from politica_publicacion import volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
 import celdas_vacias  # noqa: E402
-from formato_dinero import dinero  # noqa: E402
+from formato_dinero import dinero, numero  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyBboxPatch
 
@@ -73,8 +73,7 @@ plt.rcParams["text.parse_math"] = False
 def fmt_es_num(val, decimals=1):
     if val is None or np.isnan(val):
         return ""
-    s = f"{val:,.{decimals}f}"
-    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+    return numero(val, decimals)
 
 
 META_STR = CIFRAS["meta_mejora_pct"]["str"]
@@ -96,11 +95,11 @@ def fmt_es_pct(val, decimals=1):
 
 
 def axis_fmt_usd(x, pos):
-    return dinero(int(x))
+    return dinero(x)
 
 
 def axis_fmt_pct(x, pos):
-    return f"{int(x)}%"
+    return f"{numero(x, 0)}%"
 
 
 def estilizar_ejes(ax, grid_axis: str = "x") -> None:
@@ -137,7 +136,7 @@ def pie_fuente(fig, texto: str, gob: bool = False, so: bool = False) -> None:
     t = texto + (f"  {FUENTE_GOB}" if gob else "") + (f"  {FUENTE_SO}" if so else "")
     # corte de línea calculado con el ancho de la figura (wrap=True de matplotlib dejaba el final fuera del borde)
     ancho = int(fig.get_figwidth() * 72 * 0.95 / (8.1 * 0.56))
-    fig._pie_fuente = fig.text(0.02, 0.012, "\n".join(textwrap.wrap(t, ancho)), fontsize=8.1, color=GRAY_MID, ha="left", va="bottom")
+    fig._pie_fuente = fig.text(0.02, 0.012, "\n".join(envolver_lineas(t, ancho)), fontsize=8.1, color=GRAY_MID, ha="left", va="bottom")
 
 
 def leyenda_bajo_titulo_x(fig, ax, leyenda, x: float) -> None:
@@ -207,13 +206,50 @@ def _cajas_texto(fig):
 _FUENTES_DIAPO = [
     ("gob", r"Get on Board|\bGOB\b", "Get on Board (https://www.getonbrd.com), API pública"),
     ("so", r"Stack Overflow|\bSO\b", "Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/)"),
-    ("dss", r"Data Science Salaries|\bDSS\b", f"Data Science Salaries 2020–2024 ({URL_DSS}, CC0 1.0)"),
+    ("dss", r"Data Science Salaries|\bDSS\b", f"{NOMBRE_FUENTE['dss']} ({URL_DSS}; {CREDITO_FUENTE['dss']})"),
     ("ine", r"\bINE\b", "INE, ESI 2025 (https://www.ine.gob.cl/)"),
     ("bcch", r"BCCh|Dólar Observado", "Banco Central de Chile, Dólar Observado (https://www.bcentral.cl/)"),
 ]
 
 
+# Los nombres de grupo no se parten entre líneas (ronda 22): «Senior o Lead» partido en «Senior» / «o Lead» se lee como
+# un nivel suelto (regla R61). Se unen con espacio duro antes de cortar líneas.
+GRUPOS_SIN_CORTE = ("Junior + Trainee + Semi-Senior", "Junior + Trainee", "Senior + Lead", "Senior o Lead", "Chile Local",
+                    "Remoto Local", "Remoto Total", "Remoto sin país declarado")
+
+
+def _sin_corte(t: str) -> str:
+    for g in GRUPOS_SIN_CORTE:
+        t = t.replace(g, g.replace(" ", "\u00a0"))
+    return t
+
+
+def envolver(t: str, width: int = 70, **kw) -> str:
+    return textwrap.fill(_sin_corte(t), width, **kw)
+
+
+def envolver_lineas(t: str, width: int = 70, **kw) -> list:
+    return textwrap.wrap(_sin_corte(t), width, **kw)
+
+
 FUENTES_PNG = {}  # fuentes que nombra cada PNG (las hereda la diapositiva que lo incrusta)
+TEXTOS_FIG = {}  # todos los textos dibujados en cada PNG (regla R98: cada monto escrito debe salir de los datos publicados)
+
+
+def textos_dibujados(fig) -> list:
+    """Texto completo de todo lo que se ve en la figura: textos, títulos, leyendas y rótulos de ejes dibujados."""
+    out = [t.get_text() for t in fig.texts]
+    for ax in fig.axes:
+        out += [t.get_text() for t in ax.texts] + [ax.get_title(), ax.get_xlabel(), ax.get_ylabel()]
+        leg = ax.get_legend()
+        if leg is not None:
+            out += [t.get_text() for t in leg.get_texts()]
+        if ax.axison:
+            for eje in (ax.xaxis, ax.yaxis):
+                v0, v1 = sorted(eje.get_view_interval())
+                out += [tl.get_text() for loc, tl in zip(eje.get_ticklocs(), eje.get_ticklabels())
+                        if tl.get_visible() and v0 - 1e-9 <= loc <= v1 + 1e-9]
+    return [t for t in out if str(t).strip()]
 
 
 def fuentes_en_texto(fig) -> set:
@@ -249,6 +285,7 @@ def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
         choques.append("nombra la fuente sin su enlace: " + ", ".join(NOMBRE_FUENTE[c] for c in faltan))
     if choques:
         raise RuntimeError(f"{nombre}: textos superpuestos o incompletos: " + " | ".join(choques[:6]))
+    TEXTOS_FIG[nombre] = textos_dibujados(fig)
 
 
 def burbujas_superpuestas(paneles) -> str:
@@ -491,8 +528,8 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     cat_colors = {"Lenguaje": BLUE, "Cloud": ORANGE, "Base de datos": TEAL}
     fig, axes = plt.subplots(1, 2, figsize=(12.8, 6.0), dpi=300)
 
-    med_gob_ref = float(gob["mediana_usd"].median())
-    med_so_ref = float(so["mediana_usd"].median())
+    med_gob_ref = float(CIFRAS["q11_mediana_referencia_gob"]["val"])  # publicada en cifras_oficiales (regla R98)
+    med_so_ref = float(CIFRAS["q11_mediana_referencia_so"]["val"])
 
     # Panel A: Get on Board 2026
     ax = axes[0]
@@ -509,7 +546,7 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     ax.set_xlim(max(0.0, float(_xa.min()) - 6), float(_xa.max()) + 6)
     ax.set_ylim(0, float(gob["mediana_usd"].max()) * 1.4)
     ref_a = [ax.text(20.5, ax.get_ylim()[1] * 0.97, f"Meta ≥ {META_STR}", color=GRAY_MID, fontsize=7.8, va="top")]
-    ax.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(int(med_gob_ref))}")
+    ax.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(med_gob_ref)}")
     ax.xaxis.set_major_formatter(FuncFormatter(axis_fmt_pct))
     ax.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
     ax.set_title(f"A. Ofertas Get on Board 2026 (N ≥ 30 por tecnología)", fontsize=10.3, fontweight="bold", color=NAVY, loc="left")
@@ -533,8 +570,8 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     _xb = so["pct_adopcion_latam"]
     ax2.set_xlim(max(0.0, float(_xb.min()) - 8), float(_xb.max()) + 8)
     ax2.set_ylim(0, float(so["mediana_usd"].max()) * 1.4)
-    ref_b = [ax2.text(ref_pct + 0.5, ax2.get_ylim()[1] * 0.97, f"Referencia {ref_pct:.0f}%", color=GRAY_MID, fontsize=7.8, va="top")]
-    ax2.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(int(med_so_ref))}")
+    ref_b = [ax2.text(ref_pct + 0.5, ax2.get_ylim()[1] * 0.97, f"Referencia {numero(ref_pct, 0)}%", color=GRAY_MID, fontsize=7.8, va="top")]
+    ax2.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(med_so_ref)}")
     ax2.xaxis.set_major_formatter(FuncFormatter(axis_fmt_pct))
     ax2.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
     ax2.set_title(f"B. Profesionales SO LatAm 2024 (N ≥ 30 por tecnología)", fontsize=10.3, fontweight="bold", color=NAVY, loc="left")
@@ -556,10 +593,10 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     ajustar_con_pie(fig, 0.91)
     leg_a, leg_b = ax.get_legend(), ax2.get_legend()
     colocar_etiquetas(fig, ax, list(zip(gob["pct_demanda_gob_total"], gob["mediana_usd"])),
-                      [f"{t}\n({dinero(int(m))})" for t, m in zip(gob["tecnologia"], gob["mediana_usd"])],
+                      [f"{t}\n({dinero(m)})" for t, m in zip(gob["tecnologia"], gob["mediana_usd"])],
                       list(gob["n"] * 4.5), obstaculos=ref_a + [leg_a])
     colocar_etiquetas(fig, ax2, list(zip(so["pct_adopcion_latam"], so["mediana_usd"])),
-                      [f"{t}\n({dinero(int(m))})" for t, m in zip(so["tecnologia"], so["mediana_usd"])],
+                      [f"{t}\n({dinero(m)})" for t, m in zip(so["tecnologia"], so["mediana_usd"])],
                       list(so["n"] * 0.45), obstaculos=ref_b + [leg_b])
     out = VIZ_DIR / "02_matriz_volumen_vs_salario_q11.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
@@ -657,7 +694,7 @@ def fig_04_bandas_experiencia() -> Path:
             ax.barh(idx, r["p75_usd"] - r["p25_usd"], left=r["p25_usd"], height=0.45, color=c_bar, alpha=0.35, edgecolor=c_bar, linewidth=1.3, zorder=3)
             ax.scatter([r["mediana_usd"]], [idx], color=c_dot, s=90, zorder=5)
             tag = f"N={int(r['n'])}"
-            ax.text(r["p75_usd"] + 85, idx, f"Med: {dinero(int(r['mediana_usd']))}\n({tag})", va="center", fontsize=8.3, color=NAVY, fontweight="bold")
+            ax.text(r["p75_usd"] + 85, idx, f"Med: {dinero(r['mediana_usd'])}\n({tag})", va="center", fontsize=8.3, color=NAVY, fontweight="bold")
     ax.set_yticks([0, 1])
     ax.set_yticklabels(["Junior + Trainee +\nSemi-Senior", "Senior + Lead"], fontsize=9.0, fontweight="bold", color=GRAY_DARK)
     ax.set_xlim(0, ax.dataLim.x1 * 1.25)  # el eje sale de los datos (barras y etiquetas)
@@ -806,7 +843,7 @@ def fig_05_modalidades_y_causalidad() -> Path:
 def fig_06_latam_y_tamano_empresa() -> Path:
     """Visual 6 (P4A + Países): Barras horizontales Países LatAm N ≥ 30 y Barras verticales desde $0 OrgSize SO (Curso 6)."""
     paises = pd.read_csv(RES_DIR / "resumen_paises_so_latam_n30.csv").iloc[::-1].reset_index(drop=True)
-    p4_tam = pd.read_csv(RES_DIR / "resumen_p4_tamano_empresa_y_dss_temporal.csv")
+    p4_tam = pd.read_csv(RES_DIR / "resumen_p4_tamano_empresa_so.csv")
     org = p4_tam[p4_tam["fuente"] == "Stack Overflow LatAm 2024 (Detalle)"].copy()
     order_org = [
         "Just me - I am a freelancer, sole proprietor, etc.",
@@ -976,7 +1013,7 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     ax.set_xlabel("Año de Referencia (Data Science Salaries, residentes en EE.UU.)", fontsize=9.5, color=GRAY_DARK)
     estilizar_ejes(ax, "y")
 
-    title_wrapped = textwrap.fill(
+    title_wrapped = envolver(
         f"Data Science Salaries, residentes en EE.UU. (2020–2024): Serie Anual de Referencia",
         width=65
     )
@@ -992,7 +1029,7 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     ax.legend(loc="lower right", frameon=False, fontsize=8.6)
     pie_fuente(
         fig,
-        f"Fuente: Data Science Salaries 2020–2024 ({URL_DSS}, CC0 1.0; solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}).\n" +
+        f"Fuente: {NOMBRE_FUENTE['dss']} ({URL_DSS}; {CREDITO_FUENTE['dss']}). Solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}.\n" +
         "Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado, como exploratorios.",
     )
     ajustar_con_pie(fig, 0.92)
@@ -1159,8 +1196,7 @@ def exportar_excel_tableau() -> Path:
         "DSS_Anio_Tamano": df_dss_anio_tam,
         "P4_Tamano_DSS": pd.read_csv(RES_DIR / "resumen_p4_dss_eeuu_temporal.csv"),
         # tamaño de empresa en Stack Overflow LatAm: los 3 grupos de la respuesta a P4 y los 9 tramos del gráfico 06
-        "P4_Tamano_Empresa_SO": pd.read_csv(RES_DIR / "resumen_p4_tamano_empresa_y_dss_temporal.csv")
-                                  .query("fuente.str.startswith('Stack Overflow')", engine="python").reset_index(drop=True),
+        "P4_Tamano_Empresa_SO": pd.read_csv(RES_DIR / "resumen_p4_tamano_empresa_so.csv"),
         "SO_Paises_LatAm_N30": pd.read_csv(RES_DIR / "resumen_paises_so_latam_n30.csv"),
         "Q11_Tech_vs_Salario": pd.read_csv(RES_DIR / "resumen_q11_tecnologia_vs_salario.csv"),
         "Q12_Seniority_Largo": df_q12_long,
@@ -1224,7 +1260,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         if not usadas:
             return 0.04
         pie = "Fuentes: " + " • ".join(usadas) + "."
-        txt = ax.text(3.2, 4.3, "\n".join(textwrap.wrap(pie, 175)), ha="left", va="bottom", fontsize=7.4, color=GRAY_MID)
+        txt = ax.text(3.2, 4.3, "\n".join(envolver_lineas(pie, 175)), ha="left", va="bottom", fontsize=7.4, color=GRAY_MID)
         fig.canvas.draw()
         return txt.get_window_extent(fig.canvas.get_renderer()).y1 / fig.bbox.height
 
@@ -1287,20 +1323,20 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             x = 4 + idx * 31.5
             ax.add_patch(FancyBboxPatch((x, 38), 29.5, 42, boxstyle="round,pad=0.6", facecolor=BG_PANEL, edgecolor=col, linewidth=1.6))
             ax.text(x + 1.8, 74, ctit, fontsize=12.0, fontweight="bold", color=col)
-            wrapped_lines = "\n".join(textwrap.fill(line, 34) for line in cbody.split("\n"))
+            wrapped_lines = "\n".join(envolver(line, 34) for line in cbody.split("\n"))
             ax.text(x + 1.8, 69, wrapped_lines, fontsize=10.2, color=GRAY_DARK, va="top", linespacing=1.42)
 
         kpis = [
             (f"{CIFRAS['gob_total_scope']['str']} / {CIFRAS['gob_salarios_validos']['str']}", "Vacantes GOB / Salarios válidos"),
             (f"{CIFRAS['so_latam_total']['str']} / {CIFRAS['so_latam_salarios_validos']['str']}", "Encuestados SO / Salarios válidos"),
-            (f"{dinero(int(CIFRAS['ine_mediana_clp']['val']))} CLP", "Mediana Nacional INE ESI 2025"),
-            (f"{dinero(int(CIFRAS['gob_salario_mediano_total']['val']))} USD", f"Mediana General GOB (N={CIFRAS['gob_salarios_validos']['val']})"),
+            (f"{dinero(CIFRAS['ine_mediana_clp']['val'])} CLP", "Mediana Nacional INE ESI 2025"),
+            (f"{dinero(CIFRAS['gob_salario_mediano_total']['val'])} USD", f"Mediana General GOB (N={CIFRAS['gob_salarios_validos']['val']})"),
         ]
         for idx, (kval, klbl) in enumerate(kpis):
             x = 4 + idx * 23.5
             ax.add_patch(FancyBboxPatch((x, 10.0), 21.5, 22.0, boxstyle="round,pad=0.5", facecolor=NAVY, edgecolor="none"))
             ax.text(x + 10.75, 23.0, kval, ha="center", fontsize=15, fontweight="bold", color=AMBER)
-            ax.text(x + 10.75, 15.0, textwrap.fill(klbl, 22), ha="center", va="center", fontsize=9.8, color="white")
+            ax.text(x + 10.75, 15.0, envolver(klbl, 22), ha="center", va="center", fontsize=9.8, color="white")
         guardar_diapo(pdf, f, ax)
 
         # Slides 4..10: Los 7 visuales
@@ -1328,7 +1364,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             ("Autoselección y Asimetría Informativa", f"En Get on Board, solo el {CIFRAS['gob_pct_con_salario']['str']} de los avisos ({CIFRAS['gob_salarios_validos']['str']} de {CIFRAS['gob_total_scope']['str']}) publica un sueldo válido para el análisis. No se sabe cómo pagan las ofertas que no publican sueldo."),
             ("No Especificación Bruto / Líquido", "Get on Board no reporta si los montos corresponden a sueldo bruto o líquido. Stack Overflow declara ingresos anuales brutos convertidos con tipos de cambio históricos."),
             ("Regla N ≥ 30 y Submuestras Exploratorias", f"Submuestras con N < 30 ({n_paises_exploratorios} países LatAm) son exploratorias: con la regla N ≥ 30 del curso no se sacan conclusiones de ellas."),
-            ("Correlación ≠ Causalidad y Alcance", f"Entre cargos Senior + Lead, Remoto sin país supera a Chile Local en {CIFRAS['pub_ic_senior_lead_diff']['str']} USD (IC 95% [{CIFRAS['pub_ic_senior_lead_inf']['str']}, {CIFRAS['pub_ic_senior_lead_sup']['str']}]): la mayor proporción Senior o Lead en las remotas ({CIFRAS['gob_rem_sin_pais_senior_lead_pct']['str']} frente a {CIFRAS['gob_chile_local_senior_lead_pct']['str']} en Chile Local) no explica toda la brecha. Modalidad y alcance son la misma partición, así que no se pueden separar."),
+            ("Correlación ≠ Causalidad y Alcance", f"Entre cargos Senior + Lead, Remoto sin país supera a Chile Local en {CIFRAS['pub_ic_senior_lead_diff']['str']} USD ({CIFRAS['pub_ic_senior_lead_diff']['ic']}): la mayor proporción Senior o Lead en las remotas ({CIFRAS['gob_rem_sin_pais_senior_lead_pct']['str']} frente a {CIFRAS['gob_chile_local_senior_lead_pct']['str']} en Chile Local) no explica toda la brecha. Modalidad y alcance son la misma partición, así que no se pueden separar."),
         ]
         for idx, (ntit, nbody) in enumerate(notes):
             row = idx // 2
@@ -1337,7 +1373,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             y = 48 - row * 34
             ax.add_patch(FancyBboxPatch((x, y), 44.5, 30, boxstyle="round,pad=0.5", facecolor=BG_PANEL, edgecolor=GRAY_LIGHT, linewidth=1.2))
             ax.text(x + 1.8, y + 23.5, ntit, fontsize=12.0, fontweight="bold", color=NAVY)
-            ax.text(x + 1.8, y + 19.0, textwrap.fill(nbody, 50), fontsize=10.2, color=GRAY_DARK, va="top", linespacing=1.45)
+            ax.text(x + 1.8, y + 19.0, envolver(nbody, 50), fontsize=10.2, color=GRAY_DARK, va="top", linespacing=1.45)
         guardar_diapo(pdf, f, ax)
 
         # Slide 12: Recomendaciones Estratégicas y Plan de Acción
@@ -1379,7 +1415,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             ax.text(x + 1.8, 73.5, rtit, fontsize=11.2, fontweight="bold", color=col, linespacing=1.35)
             y_cursor = 61.5
             for b in bullets:
-                wrapped = textwrap.fill(b, 36)
+                wrapped = envolver(b, 36)
                 ax.text(x + 1.8, y_cursor, wrapped, fontsize=9.6, color=GRAY_DARK, va="top", linespacing=1.35)
                 y_cursor -= (wrapped.count("\n") + 1) * 3.6 + 2.4
             if y_cursor < 15:
@@ -1403,7 +1439,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             ax.add_patch(FancyBboxPatch((x, y), 44.5, 30, boxstyle="round,pad=0.5", facecolor=BG_PANEL, edgecolor=icol, linewidth=1.4))
             ax.text(x + 2.0, y + 23.5, itit, fontsize=12.2, fontweight="bold", color=icol)
             ax.text(x + 2.0, y + 19.0, f"Plazo: {iplazo}", fontsize=9.5, fontweight="bold", color=GRAY_MID)
-            ax.text(x + 2.0, y + 15.0, textwrap.fill(ibody, 50), fontsize=10.5, color=GRAY_DARK, va="top", linespacing=1.42)
+            ax.text(x + 2.0, y + 15.0, envolver(ibody, 50), fontsize=10.5, color=GRAY_DARK, va="top", linespacing=1.42)
         guardar_diapo(pdf, f, ax, ("gob",))
 
         # Slide 14: Preguntas de Cierre y Discusión Estratégica (NUEVA SLIDE)
@@ -1418,7 +1454,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             y = 66 - idx * 22
             ax.add_patch(FancyBboxPatch((4, y - 4), 92, 19, boxstyle="round,pad=0.5", facecolor=BG_PANEL, edgecolor=NAVY, linewidth=1.2))
             ax.text(6.5, y + 10.5, ptit, fontsize=13.0, fontweight="bold", color=BLUE)
-            ax.text(6.5, y + 5.5, textwrap.fill(pbody, 92), fontsize=10.8, color=GRAY_DARK, va="top", linespacing=1.45)
+            ax.text(6.5, y + 5.5, envolver(pbody, 92), fontsize=10.8, color=GRAY_DARK, va="top", linespacing=1.45)
         guardar_diapo(pdf, f, ax)
 
     shutil.copyfile(tmp_pdf, pdf_path)
@@ -1543,7 +1579,7 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
                 "usa_get_on_board": False,
-                "texto_fuente": f"Fuente: Data Science Salaries 2020–2024 ({URL_DSS}).",
+                "texto_fuente": f"Fuente: {NOMBRE_FUENTE['dss']} ({URL_DSS}; {CREDITO_FUENTE['dss']}).",
                 "series": g7_series,
             },
             {
@@ -1561,7 +1597,8 @@ def generar_manifiesto_graficos() -> Path:
         claves = [c for c, *_ in FUENTES if c in FUENTES_PNG[Path(g["archivo"]).name]]
         g["fuentes"] = claves
         g["usa_get_on_board"] = "gob" in claves
-        g["texto_fuente"] = "Fuentes: " + " • ".join(f"{NOMBRE_FUENTE[c]} ({URL_FUENTE[c]})" for c in claves) + "."
+        g["textos"] = TEXTOS_FIG.get(Path(g["archivo"]).name, [])
+        g["texto_fuente"] = "Fuentes: " + " • ".join(f"{NOMBRE_FUENTE[c]} ({URL_FUENTE[c]}" + (f"; {CREDITO_FUENTE[c]}" if c == "dss" else "") + ")" for c in claves) + "."
     man_path = VIZ_DIR / "manifiesto_graficos.json"
     with open(man_path, "w", encoding="utf-8") as f:
         volcar_json(manifiesto, f)

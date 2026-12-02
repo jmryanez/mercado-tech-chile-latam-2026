@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from formato_dinero import dinero, redondear  # noqa: E402
+from formato_dinero import dinero, numero, redondear  # noqa: E402
 from politica_publicacion import volcar_json, escribir_csv_publico, nivel_publicable_2  # noqa: E402
 
 # --- Configuración de rutas y constantes oficiales del SOW ---
@@ -47,7 +47,7 @@ SO_SALARIO_MAX_ANUAL_USD = 500000.0  # sobre esto es un outlier extremo (USD/añ
 
 
 def _fmt_miles(x) -> str:
-    return f"{x:,.0f}".replace(",", ".")
+    return numero(x, 0)
 
 LATAM_19_PAISES = {
     "Argentina",
@@ -605,8 +605,8 @@ def procesar_ine() -> tuple[pd.DataFrame, dict]:
     df["monto_usd_ref_20261110"] = redondear(df["monto_clp_mensual"] / DOLAR_OBSERVADO_BCCH, 2)
     stats = {
         "total_rows": len(df),
-        "mediano_clp": int(df.loc[df["indicador"].str.contains("Mediano"), "monto_clp_mensual"].iloc[0]),
-        "medio_clp": int(df.loc[df["indicador"].str.contains("Medio"), "monto_clp_mensual"].iloc[0]),
+        "mediano_clp": int(redondear(df.loc[df["indicador"].str.contains("Mediano"), "monto_clp_mensual"].iloc[0], 0)),
+        "medio_clp": int(redondear(df.loc[df["indicador"].str.contains("Medio"), "monto_clp_mensual"].iloc[0], 0)),
     }
     return df, stats
 
@@ -734,7 +734,7 @@ def main() -> None:
         if fname.startswith("GetOnBoard_"):
             dframe.to_csv(fpath, index=False, encoding="utf-8")  # filas de Get on Board: nunca se publican
         else:
-            escribir_csv_publico(dframe, fpath)  # tabla pública: fuente_url con el enlace de su fuente en cada fila
+            escribir_csv_publico(dframe, fpath, normalizar=False)  # tabla pública: fuente_url con el enlace de su fuente en cada fila
         file_sizes[fname] = {"rows": len(dframe), "cols": dframe.shape[1], "bytes": fpath.stat().st_size}
 
     validaciones = ejecutar_6_validaciones(df_vac, df_hab, df_so, df_so_tech, df_dss, df_ine)

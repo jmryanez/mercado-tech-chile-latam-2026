@@ -1,11 +1,11 @@
 {
   "meta_fecha_estudio": {
-    "val": "2026-12-01",
-    "str": "2026-12-01"
+    "val": "2026-12-02",
+    "str": "2026-12-02"
   },
   "meta_version": {
-    "val": "1.17.0",
-    "str": "1.17.0"
+    "val": "1.18.0",
+    "str": "1.18.0"
   },
   "dolar_observado_bcch": {
     "val": 969.8,
@@ -490,6 +490,18 @@
   "gob_modalidad_remoto_total_mediana_clp": {
     "val": 2521480.0,
     "str": "$2.521.480"
+  },
+  "q11_mediana_referencia_gob": {
+    "val": 2762.5,
+    "str": "$2.763"
+  },
+  "q11_mediana_referencia_so": {
+    "val": 2237.83,
+    "str": "$2.238"
+  },
+  "gob_modalidades_mediana_resumen": {
+    "val": 2250.0,
+    "str": "Presencial $2.250 USD (N=34), Híbrido $2.300 USD (N=103), Remoto Local $3.750 USD (N=45) y Remoto Total $2.600 USD (N=53)"
   },
   "gob_remoto_local_senior_lead_pct": {
     "val": 68.9,
@@ -1097,7 +1109,9 @@
   },
   "pub_ic_senior_lead_diff": {
     "val": 975.0,
-    "str": "+$975"
+    "str": "+$975",
+    "lectura": "concluyente",
+    "ic": "IC 95%: [$500, $1.600], concluyente"
   },
   "pub_ic_senior_lead_inf": {
     "val": 500.0,
@@ -1141,7 +1155,9 @@
   },
   "pub_sl_cloud_diff": {
     "val": 625.0,
-    "str": "+$625"
+    "str": "+$625",
+    "lectura": "no concluyente",
+    "ic": "IC 95%: [$0, $1.100], no concluyente"
   },
   "pub_sl_cloud_inf": {
     "val": 0.0,
@@ -1354,8 +1370,8 @@
     "str": "14"
   },
   "archivo_datasciencesalaries_2020_2024_bytes": {
-    "val": 1478719,
-    "str": "1.478.719 bytes"
+    "val": 1577704,
+    "str": "1.577.704 bytes"
   },
   "archivo_ine_esi_2025_referencianacional_filas": {
     "val": 2,

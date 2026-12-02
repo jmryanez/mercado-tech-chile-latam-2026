@@ -85,4 +85,5 @@ def guia_markdown(registro: dict) -> str:
     lineas += ["## Excel de Tableau Public (Datos_Consolidados_Tableau_Public.xlsx)", ""]
     for hoja, cols in registro["tableau"].items():
         lineas += [f"### Hoja {hoja}", ""] + [f"- `{c}`: {e['texto'][:1].upper()}{e['texto'][1:]}" for c, e in cols.items()] + [""]
-    return "\n".join(lineas).rstrip() + "\n"
+    from politica_publicacion import fuentes_por_seccion_md  # regla R102: cada sección con sus fuentes enlazadas
+    return fuentes_por_seccion_md("\n".join(lineas).rstrip() + "\n")

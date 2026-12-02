@@ -4,6 +4,21 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.18.0] - 2026-12-02 — Auditoría de cierre independiente
+
+### Corregido
+- **Atribución de Data Science Salaries:** el archivo crudo del estudio es el dataset de Kaggle «Data Science Salaries 2024» de Sazidul Islam (mismas 11 columnas y mismas 6.599 filas por año), que compila datos de ai-jobs.net y se publica con licencia ODbL 1.0 / DbCL 1.0. La versión 1.17.0 lo atribuía al repositorio CC0 de foorilla, que es otro archivo. Ahora el registro único de fuentes guarda nombre, enlace, autor y licencia, y el sitio, el README, los documentos, la presentación, las figuras, el cuaderno, las tablas, el Excel, Kaggle y Tableau citan la fuente correcta. Los archivos derivados se comparten con la misma licencia ODbL 1.0.
+- **Explorador del sitio:** un dato vacío se mostraba como «$0» (grupo Junior + Trainee de Chile Local, N=14) y el intervalo faltante de los países exploratorios decía «N < 5» (el motivo es N < 30). Ahora cada fila trae el motivo de cada vacío, calculado con las reglas N ≥ 15 y N ≥ 30, y el sitio lo muestra en vez del monto. Las tres descargas CSV del explorador salen de una sola función que copia las columnas publicadas (con `fuente_url`) y deja vacío lo vacío (antes escribía «[0 - 0]» o «null»).
+- **Redondeo único también en los textos:** el gráfico 02 truncaba los montos (`int()`) en vez de redondearlos ($2.683 en vez de $2.684), y varios textos usaban el formato «:.2f» de Python, que redondea al par. Ahora todo número escrito pasa por `dinero()` o `numero()` (mitad hacia arriba).
+- **Tablas públicas:** la misma columna se escribe igual en todas las tablas (montos en CLP y conteos sin decimales; porcentajes y montos en USD con hasta 2 decimales). La tabla de tamaño de empresa ya no trae filas de Data Science Salaries de todas las residencias, que contradecían el alcance «solo EE.UU.»; ahora se llama `resumen_p4_tamano_empresa_so.csv`.
+- **Lecturas de los intervalos:** cada diferencia con IC 95% lleva su lectura («concluyente» / «no concluyente») en la propia cifra, y todas las piezas la escriben junto al intervalo (el cuaderno daba la diferencia Cloud sin decir que no es concluyente).
+- **Respuesta a P3:** el sitio, el README, el cuaderno y el documento 06 dan la mediana de cada modalidad (presencial, híbrido, remoto local y remoto total) con su N.
+- **Fuentes con enlace también en el README y los documentos:** cada sección que nombra una fuente termina con su renglón de fuentes con enlace, como los bloques del sitio y las celdas del cuaderno.
+- **Sitio:** la tarjeta de Data Science Salaries explica que el análisis usa solo los residentes en EE.UU.; todos los enlaces internos usan la misma versión (`?v=`).
+- **Validador externo:** reglas nuevas R96 a R104 para que nada de esto se repita (cada una falla sobre la versión 1.17.0).
+
+---
+
 ## [1.17.0] - 2026-12-01 — Sexta auditoría independiente
 
 ### Corregido

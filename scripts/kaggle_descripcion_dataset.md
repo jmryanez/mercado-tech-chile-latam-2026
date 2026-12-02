@@ -11,7 +11,7 @@ Celdas vacías: no son datos perdidos. La descripción de cada columna dice en q
 
 Fuentes y licencias
 - Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.
-- Data Science Salaries 2020–2024 (aijobs.net, publicado por foorilla: https://github.com/foorilla/ai-jobs-net-salaries) — CC0 1.0.
+- Data Science Salaries 2024, de Sazidul Islam en Kaggle, con datos de ai-jobs.net (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) — ODbL 1.0 / DbCL 1.0.
 - INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.
 - [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.
 

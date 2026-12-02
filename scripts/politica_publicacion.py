@@ -37,24 +37,84 @@ PREFIJOS_ESTADISTICOS = ("media", "mediana", "p25", "p75", "min", "max", "amplit
 
 # Registro único de fuentes (ronda 21): nombre y enlace de cada fuente. Todas las piezas (tablas, gráficos, diapositivas,
 # sitio, cuaderno y documentos) toman de aquí el enlace, y cada bloque que use datos de una fuente lleva su enlace.
-# Data Science Salaries: la página ai-jobs.net/salaries/ dejó de existir (redirige a la portada de foorilla.com); el
-# editor del dataset (foorilla) publica la misma serie CC0 en su repositorio oficial de GitHub.
+# Data Science Salaries (ronda 22): el archivo crudo del estudio es exactamente el dataset de Kaggle «Data Science Salaries
+# 2024» de Sazidul Islam (mismas 11 columnas, mismas 6.599 filas por año), que compila datos de ai-jobs.net y se
+# publica con licencia ODbL 1.0 (la base) / DbCL 1.0 (los contenidos). La fuente directa es esa, no el repositorio CC0
+# de foorilla (otro archivo, con otras columnas y datos de 2025). CREDITO_FUENTE guarda autor, origen y licencia, y
+# todas las piezas lo toman de aquí.
 FUENTES = [
     # clave, nombre visible, enlace, patrón en el texto, fichas en nombres de columnas o archivos
     ("gob", "Get on Board", "https://www.getonbrd.com", r"get on board|\bgob\b|getonbrd", ("gob", "getonboard")),
     ("so", "Stack Overflow Developer Survey 2024", "https://survey.stackoverflow.co/2024/", r"stack overflow|\bso\b", ("so", "stackoverflow")),
-    ("dss", "Data Science Salaries 2020–2024", "https://github.com/foorilla/ai-jobs-net-salaries", r"data science salaries|\bdss\b", ("dss", "datasciencesalaries")),
+    ("dss", "Data Science Salaries 2024 (Kaggle)", "https://www.kaggle.com/datasets/sazidthe1/data-science-salaries", r"data science salaries|\bdss\b", ("dss", "datasciencesalaries")),
     ("ine", "INE, ESI 2025", "https://www.ine.gob.cl/", r"\bine\b|\besi\b", ("ine",)),
     ("bcch", "Banco Central de Chile, Dólar Observado", "https://www.bcentral.cl/", r"bcch|d[óo]lar observado|banco central", ("bcch", "clp")),
 ]
 URL_FUENTE = {c: u for c, _, u, _, _ in FUENTES}
 NOMBRE_FUENTE = {c: n for c, n, _, _, _ in FUENTES}
+# Crédito y licencia de cada fuente, tal como se escriben junto al enlace en todas las piezas
+CREDITO_FUENTE = {
+    "gob": "API pública, corte 2026-11-10",
+    "so": "ODbL 1.0 / DbCL 1.0",
+    "dss": "Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0",
+    "ine": "",
+    "bcch": "",
+}
+LICENCIA_FUENTE = {"so": "ODbL 1.0 / DbCL 1.0", "dss": "ODbL 1.0 / DbCL 1.0"}
 URL_GOB = URL_FUENTE["gob"]
 URL_SO = URL_FUENTE["so"]
 URL_DSS = URL_FUENTE["dss"]
 URL_INE = URL_FUENTE["ine"]
 URL_BCCH = URL_FUENTE["bcch"]
 SEP_URLS = " ; "
+
+
+def renglon_fuentes(claves, formato: str = "md") -> str:
+    """Renglón «Fuentes: …» con nombre, enlace y crédito de cada fuente, en el orden del registro (regla R81).
+    formato "md" (README) escribe enlaces Markdown; "texto" escribe el enlace entre paréntesis (documentos)."""
+    partes = []
+    for c, n, u, _, _ in FUENTES:
+        if c not in claves:
+            continue
+        cred = CREDITO_FUENTE.get(c, "")
+        if formato == "md":
+            partes.append(f"[{n}]({u})" + (f" ({cred})" if cred else ""))
+        else:
+            partes.append(f"{n} ({u}" + (f"; {cred}" if cred else "") + ")")
+    return ("Fuentes: " + " • ".join(partes) + ".") if partes else ""
+
+
+def fuentes_por_seccion_md(md: str, sin=()) -> str:
+    """Regla R81/R102 (ronda 22): cada sección de un Markdown público (README, LEEME) que nombra una fuente termina con su renglón «Fuentes:» con
+    enlace (como los bloques del sitio y las celdas del cuaderno). El texto de los bloques de código no cuenta."""
+    lineas = md.split("\n")
+    secciones, actual, en_codigo = [], [], False
+    for ln in lineas:
+        if ln.startswith("```"):
+            en_codigo = not en_codigo
+        if not en_codigo and re.match(r"^#{1,3} ", ln) and actual:
+            secciones.append(actual)
+            actual = []
+        actual.append(ln)
+    secciones.append(actual)
+    out = []
+    for sec in secciones:
+        titulo = sec[0]
+        cuerpo, en_codigo = [], False
+        for ln in sec[1:]:
+            if ln.startswith("```"):
+                en_codigo = not en_codigo
+                continue
+            if not en_codigo and not ln.startswith("*Fuentes:"):
+                cuerpo.append(re.sub(r"\(https?://[^)]*\)|https?://\S+", " ", ln))
+        claves = fuentes_en_texto("\n".join(cuerpo)) if not any(x in titulo for x in sin) else []
+        while sec and sec[-1].strip() == "":
+            sec = sec[:-1]
+        out.extend(sec)
+        if claves:
+            out += ["", f"*{renglon_fuentes(claves, 'md')}*"]
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
 
 
 def fuentes_en_texto(texto: str) -> list:
@@ -95,12 +155,42 @@ def sellar_fuentes(df: pd.DataFrame, nombre: str, fuentes_archivo=None) -> pd.Da
     return out
 
 
-def escribir_csv_publico(df: pd.DataFrame, ruta, fuentes=None) -> pd.DataFrame:
+def escribir_csv_publico(df: pd.DataFrame, ruta, fuentes=None, normalizar: bool = True) -> pd.DataFrame:
     """Única forma de escribir una tabla pública: sella fuente_url y escribe el CSV. `fuentes` declara la fuente de las
     filas que no la revelan por sí mismas (p. ej. {"gob"} en una tabla de agregados de Get on Board)."""
+    # Las tablas de resumen se escriben con decimales uniformes (R99); los datos limpios fila a fila conservan la
+    # precisión de su fuente (normalizar=False en la fase 3), para no alterar los cálculos que salen de ellos.
     sellado = sellar_fuentes(df, Path(ruta).name, fuentes)
+    if normalizar:
+        sellado = normalizar_decimales(sellado)
     sellado.to_csv(ruta, index=False, encoding="utf-8")
     return sellado
+
+
+RX_COL_CLP = re.compile(r"(^|_)clp(_|$)", re.I)
+RX_COL_PCT = re.compile(r"(^|_)(pct|porcentaje)(_|$)", re.I)
+RX_COL_USD = re.compile(r"(^|_)usd(_|$)", re.I)
+RX_COL_N = re.compile(r"^n$|^n_|_n$|_n_|^conteo|_conteo$|registros$", re.I)
+
+
+def normalizar_decimales(df: pd.DataFrame) -> pd.DataFrame:
+    """Regla R99 (ronda 22): la misma columna se escribe igual en todas las tablas públicas. Montos en CLP y conteos,
+    enteros (sin «.0»); porcentajes y montos en USD, a lo más 2 decimales; con el redondeo único (redondear)."""
+    from formato_dinero import redondear
+    out = df.copy()
+    for c in out.columns:
+        if not pd.api.types.is_numeric_dtype(out[c]) or pd.api.types.is_bool_dtype(out[c]):
+            continue
+        col = str(c)
+        if RX_COL_CLP.search(col):
+            out[c] = redondear(out[c].astype(float), 0).astype("Int64")
+        elif RX_COL_N.search(col) and not RX_COL_USD.search(col) and not RX_COL_PCT.search(col):
+            v = out[c].astype(float)
+            if (v.dropna() % 1 == 0).all():
+                out[c] = v.astype("Int64")
+        elif RX_COL_PCT.search(col) or RX_COL_USD.search(col):
+            out[c] = redondear(out[c].astype(float), 2)
+    return out
 
 R49_MINMAX = re.compile(r"(^|_)(min|max|minimo|maximo)(_|$)", re.I)
 R49_STATS = re.compile(r"^(mediana|median|p25|p75|amplitud|ic95|media|mean)", re.I)
@@ -150,6 +240,40 @@ def suprimir_n_menor(df: pd.DataFrame, col_n: str = "n") -> pd.DataFrame:
         if cl.startswith(PREFIJOS_ESTADISTICOS):
             out[c] = out[c].where(~chicos)
     return out
+
+
+N_MIN_INFERENCIA = 30
+
+
+def motivo_vacio(campo: str, n, es_gob: bool) -> str:
+    """Regla R96 (ronda 22): motivo único de cada celda vacía, para todas las piezas (explorador del sitio, descripciones
+    de Kaggle, notas del Excel). Un vacío nunca se muestra como 0: se muestra este motivo.
+    - Get on Board con N < 15: solo se publica el N (regla de publicación de los agregados).
+    - Intervalos de confianza con N < 30: no se calculan (regla N ≥ 30 del estudio).
+    - Get on Board con N ≥ 30: el IC 95% se calcula para las diferencias entre grupos, no para cada nivel.
+    - Lo demás: sin dato en la fuente."""
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        n = None
+    if es_gob and n is not None and n < N_MIN_ESTADISTICOS and not str(campo).startswith(("n", "salto", "fuente")):
+        return f"No se publica: N < {N_MIN_ESTADISTICOS}"
+    if "ic95" in str(campo) and n is not None and n < N_MIN_INFERENCIA:
+        return f"No se calcula: N < {N_MIN_INFERENCIA}"
+    if "ic95" in str(campo) and es_gob:
+        return "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
+    return "Sin dato"
+
+
+def agregar_motivos(filas: list, campo_n: str, es_gob) -> list:
+    """Agrega a cada fila un campo «motivos» con el motivo de cada valor vacío (ver motivo_vacio)."""
+    for f in filas:
+        gob = es_gob(f) if callable(es_gob) else bool(es_gob)
+        m = {k: motivo_vacio(k, f.get(campo_n), gob) for k, v in f.items()
+             if k not in ("motivos", "fuente_url") and (v is None or (isinstance(v, float) and v != v))}
+        if m:
+            f["motivos"] = m
+    return filas
 
 
 def detectar_url_fuente(texto: str) -> str:

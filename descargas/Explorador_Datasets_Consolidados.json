@@ -103,7 +103,11 @@
       "med_clp": 2134045,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Venezuela",
@@ -133,7 +137,11 @@
       "med_clp": 1454700,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Costa Rica",
@@ -148,7 +156,11 @@
       "med_clp": 5911940,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "República Dominicana",
@@ -163,7 +175,11 @@
       "med_clp": 2185687,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Guatemala",
@@ -178,7 +194,11 @@
       "med_clp": 2181488,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Paraguay",
@@ -193,7 +213,11 @@
       "med_clp": 2260846,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Bolivia",
@@ -208,7 +232,11 @@
       "med_clp": 1181779,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Cuba",
@@ -223,7 +251,11 @@
       "med_clp": 945555,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Nicaragua",
@@ -238,7 +270,11 @@
       "med_clp": 2909400,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "El Salvador",
@@ -253,7 +289,11 @@
       "med_clp": 4073160,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Panamá",
@@ -268,7 +308,11 @@
       "med_clp": 3636750,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     },
     {
       "pais": "Honduras",
@@ -283,7 +327,11 @@
       "med_clp": 860377,
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "tratamiento": "Muestra Exploratoria (N < 30)"
+      "tratamiento": "Muestra Exploratoria (N < 30)",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula: N < 30",
+        "ic95_mediana_sup_usd": "No se calcula: N < 30"
+      }
     }
   ],
   "salarios_saltos": [
@@ -302,7 +350,16 @@
       "regla_n30": "Exploratorio (N < 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "p25": "No se publica: N < 15",
+        "mediana": "No se publica: N < 15",
+        "p75": "No se publica: N < 15",
+        "iqr": "No se publica: N < 15",
+        "clp": "No se publica: N < 15",
+        "ic95_mediana_inf_usd": "No se publica: N < 15",
+        "ic95_mediana_sup_usd": "No se publica: N < 15"
+      }
     },
     {
       "ambito": "🇨🇱 Chile Local (Get on Board)",
@@ -319,7 +376,11 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
+        "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
+      }
     },
     {
       "ambito": "🇨🇱 Chile Local (Get on Board)",
@@ -336,7 +397,11 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
+        "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
+      }
     },
     {
       "ambito": "🌎 Remoto sin país declarado (Get on Board)",
@@ -353,7 +418,11 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
+        "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
+      }
     },
     {
       "ambito": "🌎 Remoto sin país declarado (Get on Board)",
@@ -370,7 +439,11 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
+        "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
+      }
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -821,7 +894,12 @@
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
       "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "mediana_usd": "No se publica: N < 15",
+        "p25_usd": "No se publica: N < 15",
+        "p75_usd": "No se publica: N < 15"
+      }
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
@@ -912,7 +990,12 @@
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
       "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "mediana_usd": "No se publica: N < 15",
+        "p25_usd": "No se publica: N < 15",
+        "p75_usd": "No se publica: N < 15"
+      }
     },
     {
       "seniority_nivel": "Junior + Trainee + Semi-Senior",
@@ -951,7 +1034,12 @@
       "cumple_n30": false,
       "rotulo_metodologico": "Exploratorio (N < 30)",
       "nota": "Nota metodológica: modalidad y alcance son la misma partición: Chile Local = Híbrido + Presencial; Remoto sin país declarado = Remoto Local + Remoto Total.",
-      "fuente_url": "https://www.getonbrd.com"
+      "fuente_url": "https://www.getonbrd.com",
+      "motivos": {
+        "mediana_usd": "No se publica: N < 15",
+        "p25_usd": "No se publica: N < 15",
+        "p75_usd": "No se publica: N < 15"
+      }
     },
     {
       "seniority_nivel": "Senior + Lead",
