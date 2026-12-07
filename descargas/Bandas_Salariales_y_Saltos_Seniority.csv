@@ -1,5 +1,5 @@
 ambito,alcance,nivel,fuente,n,p25,mediana,p75,iqr,salto,clp,regla_n30,ic95_mediana_inf_usd,ic95_mediana_sup_usd,fuente_url
-🇨🇱 Chile Local (Get on Board),Chile Local,Junior + Trainee,Get on Board 2026,14,,,,,Base Inicial,,Exploratorio (N < 30),,,https://www.getonbrd.com
+🇨🇱 Chile Local (Get on Board),Chile Local,Junior + Trainee,Get on Board 2026,14,,,,,Sin salto: N < 15 (solo se publica el N),,Exploratorio (N < 30),,,https://www.getonbrd.com
 🇨🇱 Chile Local (Get on Board),Chile Local,Semi-Senior,Get on Board 2026,65,2000.0,2250.0,2500.0,500.0,Base Inicial,2182050,✓ Válido (N ≥ 30),,,https://www.getonbrd.com ; https://www.bcentral.cl/
 🇨🇱 Chile Local (Get on Board),Chile Local,Senior + Lead,Get on Board 2026,58,2200.0,2825.0,3750.0,1550.0,"+25,6%",2739685,✓ Válido (N ≥ 30),,,https://www.getonbrd.com ; https://www.bcentral.cl/
 🌎 Remoto sin país declarado (Get on Board),Remoto sin país declarado,Junior + Trainee + Semi-Senior,Get on Board 2026,36,1337.5,1925.0,3012.5,1675.0,Base Inicial,1866865,✓ Válido (N ≥ 30),,,https://www.getonbrd.com ; https://www.bcentral.cl/

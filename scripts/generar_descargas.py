@@ -16,7 +16,7 @@ import pandas as pd
 import numpy as np
 import celdas_vacias
 from formato_dinero import numero, redondear
-from politica_publicacion import agregar_motivos, volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, escribir_csv_publico, hacer_publicable
+from politica_publicacion import N_MIN_ESTADISTICOS, agregar_motivos, volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, escribir_csv_publico, hacer_publicable
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CLEAN_DIR = BASE_DIR / "03_Fase_Procesar_Process" / "datos_limpios_processed"
@@ -108,8 +108,8 @@ def generar_explorador_y_descargas():
                 sign = "+" if diff_pct >= 0 else "−"
                 salto_txt = f"{sign}{numero(abs(diff_pct), 1)}%"
             prev_med_cl = med_val
-        else:
-            salto_txt = "Base Inicial"
+        else:  # ronda 23: un grupo sin mediana publicada no es la base de los saltos; la base es el primero con mediana
+            salto_txt = f"Sin salto: N < {N_MIN_ESTADISTICOS} (solo se publica el N)"
         
         salarios_saltos.append({
             "ambito": "🇨🇱 Chile Local (Get on Board)",
@@ -146,8 +146,8 @@ def generar_explorador_y_descargas():
                 sign = "+" if diff_pct >= 0 else "−"
                 salto_txt = f"{sign}{numero(abs(diff_pct), 1)}%"
             prev_med_rem = med_val
-        else:
-            salto_txt = "Base Inicial"
+        else:  # ronda 23: un grupo sin mediana publicada no es la base de los saltos; la base es el primero con mediana
+            salto_txt = f"Sin salto: N < {N_MIN_ESTADISTICOS} (solo se publica el N)"
         
         salarios_saltos.append({
             "ambito": "🌎 Remoto sin país declarado (Get on Board)",
@@ -246,7 +246,7 @@ def generar_explorador_y_descargas():
             })
 
     df_saltos = pd.DataFrame(salarios_saltos)
-    escribir_csv_publico(df_saltos, DESC_DIR / "Bandas_Salariales_y_Saltos_Seniority.csv")
+    df_saltos_pub = escribir_csv_publico(df_saltos, DESC_DIR / "Bandas_Salariales_y_Saltos_Seniority.csv")
 
     # 1.E Matriz de Validación de Integridad y Calidad
     n_so_sal_raw = int(so["salary_yearly_usd_raw"].notna().sum())
@@ -269,7 +269,7 @@ def generar_explorador_y_descargas():
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": f"Ventana de publicación 2026-01-01 a 2026-11-10; piso salarial propio de {_c('salario_min_filtro_usd')} USD mensuales en GOB; salarios anuales entre {_c('so_filtro_anual_min_usd')} y {_c('so_filtro_anual_max_usd')} USD en SO LatAm.",
             "poblacion": f"{_c('so_latam_total')} SO LatAm / {_c('gob_total_scope')} GOB",
-            "excluidos": f"salarios GOB bajo el piso anulados / {n_so_sal_raw - int(redondear(_c('so_latam_salarios_validos', 'val'), 0))} respuestas SO fuera del rango anual",
+            "excluidos": f"{_c('gob_salarios_anulados_n')} salarios GOB bajo el piso anulados / {n_so_sal_raw - int(redondear(_c('so_latam_salarios_validos', 'val'), 0))} respuestas SO fuera del rango anual",
             "resultado": f"{_c('gob_salarios_validos')} salarios válidos GOB / {_c('so_latam_salarios_validos')} salarios válidos SO (de {_miles(n_so_sal_raw)})",
             "impacto": "Los valores imposibles no entran a las medianas.",
         },
@@ -315,7 +315,7 @@ def generar_explorador_y_descargas():
         },
     ]
     df_val = hacer_publicable(pd.DataFrame(validacion_matrix), es_mixta=True)
-    escribir_csv_publico(df_val, DESC_DIR / "Matriz_Validacion_Integridad_Calidad.csv")
+    df_val_pub = escribir_csv_publico(df_val, DESC_DIR / "Matriz_Validacion_Integridad_Calidad.csv")
 
     # 1.F Datasets complementarios
     df_q14 = pd.read_csv(RES_DIR / "resumen_q14_modalidad_x_seniority.csv")
@@ -327,17 +327,30 @@ def generar_explorador_y_descargas():
     # Matriz de países completa
     matriz_tlc_list = tlc.to_dict(orient="records")
 
+    def _registros(df_pub, originales=None):
+        filas = df_pub.astype(object).where(df_pub.notna(), None).to_dict(orient="records")
+        if originales:  # conserva los campos solo de presentación del sitio (p. ej. la bandera)
+            for f, o in zip(filas, originales):
+                for k, v in o.items():
+                    f.setdefault(k, v)
+        return filas
+
     # Estructura del Explorador Consolidado
     explorador_dict = {
         "paises_matrix": paises_matrix,
-        "salarios_saltos": salarios_saltos,
-        "validacion_matrix": validacion_matrix,
+        # Regla R106 (ronda 23): las tablas del explorador son las filas publicadas (selladas, con fuente_url y los
+        # mismos valores que el CSV de descargas/), no la lista previa al sellado: así la descarga del sitio es
+        # idéntica al archivo publicado
+        "salarios_saltos": _registros(df_saltos_pub, salarios_saltos),
+        "validacion_matrix": _registros(df_val_pub),
         "matriz_n30": matriz_tlc_list,
         "q14_modalidad_x_seniority": q14_list,
         "q15_tecnologia_x_seniority": q15_list,
     }
 
     def clean_nans(obj):
+        if obj is pd.NA:
+            return None
         if isinstance(obj, float) and (np.isnan(obj) or np.isinf(obj)):
             return None
         elif isinstance(obj, dict):
@@ -484,7 +497,7 @@ def generar_paquete_kaggle():
                 if col == "fuente_url":  # la descripción nombra los enlaces que de verdad trae el archivo (regla R77)
                     _urls = sorted({u for v in df_sample[col].dropna().astype(str) for u in v.split(SEP_URLS)})
                     desc_col = ("Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): "
-                                + ", ".join(_urls) + ".")
+                                + " y ".join(_urls))  # R105: nada pegado a una URL (ni coma ni punto)
                 if col in vac_arch:  # la explicación de sus celdas vacías (scripts/celdas_vacias.json)
                     desc_col = f"{desc_col} {vac_arch[col]['texto']}"
                 type_col = map_dtype(df_sample[col].dtype)
@@ -516,7 +529,7 @@ def generar_paquete_kaggle():
     # Procedencia que muestra la página de Kaggle (Provenance: Sources y Collection Methodology). La API de Kaggle no la
     # recibe: se escribe aquí desde el registro único de fuentes y se copia a la página; la regla R100 compara la
     # captura de la página con este archivo (ronda 22: la página atribuía Data Science Salaries a foorilla / CC0).
-    from politica_publicacion import FUENTES, CREDITO_FUENTE
+    from politica_publicacion import FUENTES, CREDITO_FUENTE, cita_texto
     _det = {"so": "Stack Overflow Annual Developer Survey 2024", "dss": "Data Science Salaries 2024, de Sazidul Islam en Kaggle",
             "ine": "INE Chile, Encuesta Suplementaria de Ingresos 2025", "gob": "Get on Board, API pública"}
     _fuentes = []
@@ -525,7 +538,7 @@ def generar_paquete_kaggle():
             continue
         cred = {"gob": "solo como estadísticas agregadas", "dss": "con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0",
                 "so": CREDITO_FUENTE["so"], "ine": "cita de la fuente oficial"}[c]
-        _fuentes.append(f"{_det[c]} ({u}; {cred})")
+        _fuentes.append(cita_texto(c, nombre=_det[c], credito=cred))  # R105: la URL sola entre paréntesis
     procedencia = {
         "fuentes": "; ".join(_fuentes) + ".",
         "metodologia": ("Las ofertas de Get on Board se descargaron de su API pública con corte 2026-11-10; la encuesta de "
@@ -533,7 +546,7 @@ def generar_paquete_kaggle():
                         "del dataset de Sazidul Islam en Kaggle. Un pipeline reproducible en Python limpia los datos, "
                         "normaliza salarios a USD mensuales (dólar observado BCCh del 2026-11-10), elimina duplicados y "
                         "valores fuera de rango y marca los grupos con N < 30. De Get on Board solo se publican agregados "
-                        "(grupos con N ≥ 5, sin mínimos ni máximos). Código y registro de cambios: "
+                        "(grupos con N ≥ 5; los grupos con N < 15 publican solo su N; sin mínimos ni máximos). Código y registro de cambios: "
                         "https://github.com/jmryanez/mercado-tech-chile-latam-2026"),
     }
     with open(BASE_DIR / "scripts" / "kaggle_procedencia.json", "w", encoding="utf-8") as f:

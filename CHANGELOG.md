@@ -4,6 +4,20 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.19.0] - 2026-12-07 — Segunda auditoría de cierre independiente
+
+### Corregido
+- **Enlaces de la procedencia en Kaggle:** los 4 enlaces de la sección «Sources» llevaban un «;» pegado que Kaggle metía dentro del enlace (daban error 404). Ahora toda cita en texto plano sale de una sola función con la forma «Nombre (URL), crédito», sin puntuación pegada a la URL, en Kaggle, los documentos, las figuras, la presentación, el cuaderno y DATA_LICENSES.md; la descripción de la columna `fuente_url` une los enlaces con «y».
+- **Descargas del explorador del sitio:** la Matriz de Validación se bajaba sin `fuente_url` y las bandas sin el Banco Central, porque el explorador usaba las filas anteriores al sellado de fuentes. Ahora el explorador usa las mismas filas publicadas en `descargas/` (mismas columnas, valores y fuentes).
+- **Formato de las tablas:** las banderas `cumple_n30` de las consultas SQL se escriben True/False (no 0/1); los montos en CLP y los conteos enteros ya no llevan «.0», también en los datos fila a fila (sin cambiar ningún valor); las tablas `sql_q14*` ya no publican la columna `media_mensual_usd` vacía en todas las filas.
+- **Matriz de validación:** la fila de rango dice cuántos salarios de Get on Board se anularon por estar bajo el piso.
+- **Bandas del explorador:** el grupo sin mediana publicada (N < 15) ya no aparece como «Base Inicial»; la base de los saltos es el primer grupo con mediana.
+- **Adopción en Stack Overflow:** el sitio, el README y el cuaderno dicen que los porcentajes se calculan sobre todos los encuestados, incluidos los que no marcaron tecnologías.
+- **Kaggle:** la metodología dice que los grupos con N < 15 publican solo su N. **Tableau:** el intervalo de la diferencia Senior + Lead dice que es concluyente.
+- **Validador externo:** reglas nuevas R105 a R107 (cada una falla sobre la versión 1.18.0).
+
+---
+
 ## [1.18.0] - 2026-12-02 — Auditoría de cierre independiente
 
 ### Corregido

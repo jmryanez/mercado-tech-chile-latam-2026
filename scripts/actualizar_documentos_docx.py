@@ -94,7 +94,7 @@ def _parrafo_fuentes(doc, claves):
         h.append(run(n, enlace=True))
         p.append(h)
         cred = CREDITO_FUENTE.get(c, "")
-        p.append(run(f" ({u}" + (f"; {cred}" if cred else "") + ")"))
+        p.append(run(f" ({u})" + (f", {cred}" if cred else "")))  # R105: nada pegado a la URL
     p.append(run("."))
     return p
 

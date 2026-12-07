@@ -32,7 +32,7 @@ import pandas as pd
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from politica_publicacion import volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
+from politica_publicacion import volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, cita_texto, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
 import celdas_vacias  # noqa: E402
 from formato_dinero import dinero, numero  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages
@@ -206,7 +206,7 @@ def _cajas_texto(fig):
 _FUENTES_DIAPO = [
     ("gob", r"Get on Board|\bGOB\b", "Get on Board (https://www.getonbrd.com), API pública"),
     ("so", r"Stack Overflow|\bSO\b", "Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/)"),
-    ("dss", r"Data Science Salaries|\bDSS\b", f"{NOMBRE_FUENTE['dss']} ({URL_DSS}; {CREDITO_FUENTE['dss']})"),
+    ("dss", r"Data Science Salaries|\bDSS\b", cita_texto("dss")),
     ("ine", r"\bINE\b", "INE, ESI 2025 (https://www.ine.gob.cl/)"),
     ("bcch", r"BCCh|Dólar Observado", "Banco Central de Chile, Dólar Observado (https://www.bcentral.cl/)"),
 ]
@@ -1029,7 +1029,7 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     ax.legend(loc="lower right", frameon=False, fontsize=8.6)
     pie_fuente(
         fig,
-        f"Fuente: {NOMBRE_FUENTE['dss']} ({URL_DSS}; {CREDITO_FUENTE['dss']}). Solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}.\n" +
+        f"Fuente: {cita_texto('dss')}. Solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}.\n" +
         "Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado, como exploratorios.",
     )
     ajustar_con_pie(fig, 0.92)
@@ -1579,7 +1579,7 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
                 "usa_get_on_board": False,
-                "texto_fuente": f"Fuente: {NOMBRE_FUENTE['dss']} ({URL_DSS}; {CREDITO_FUENTE['dss']}).",
+                "texto_fuente": f"Fuente: {cita_texto('dss')}.",
                 "series": g7_series,
             },
             {
@@ -1598,7 +1598,7 @@ def generar_manifiesto_graficos() -> Path:
         g["fuentes"] = claves
         g["usa_get_on_board"] = "gob" in claves
         g["textos"] = TEXTOS_FIG.get(Path(g["archivo"]).name, [])
-        g["texto_fuente"] = "Fuentes: " + " • ".join(f"{NOMBRE_FUENTE[c]} ({URL_FUENTE[c]}" + (f"; {CREDITO_FUENTE[c]}" if c == "dss" else "") + ")" for c in claves) + "."
+        g["texto_fuente"] = "Fuentes: " + " • ".join(cita_texto(c) if c == "dss" else f"{NOMBRE_FUENTE[c]} ({URL_FUENTE[c]})" for c in claves) + "."
     man_path = VIZ_DIR / "manifiesto_graficos.json"
     with open(man_path, "w", encoding="utf-8") as f:
         volcar_json(manifiesto, f)

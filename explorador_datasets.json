@@ -345,7 +345,7 @@
       "mediana": null,
       "p75": null,
       "iqr": null,
-      "salto": "Base Inicial",
+      "salto": "Sin salto: N < 15 (solo se publica el N)",
       "clp": null,
       "regla_n30": "Exploratorio (N < 30)",
       "ic95_mediana_inf_usd": null,
@@ -376,7 +376,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com",
+      "fuente_url": "https://www.getonbrd.com ; https://www.bcentral.cl/",
       "motivos": {
         "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
         "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
@@ -397,7 +397,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com",
+      "fuente_url": "https://www.getonbrd.com ; https://www.bcentral.cl/",
       "motivos": {
         "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
         "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
@@ -418,7 +418,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com",
+      "fuente_url": "https://www.getonbrd.com ; https://www.bcentral.cl/",
       "motivos": {
         "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
         "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
@@ -439,7 +439,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": null,
       "ic95_mediana_sup_usd": null,
-      "fuente_url": "https://www.getonbrd.com",
+      "fuente_url": "https://www.getonbrd.com ; https://www.bcentral.cl/",
       "motivos": {
         "ic95_mediana_inf_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos",
         "ic95_mediana_sup_usd": "No se calcula por nivel: en Get on Board el IC 95% se calcula para las diferencias entre grupos"
@@ -460,7 +460,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 500.0,
       "ic95_mediana_sup_usd": 673.42,
-      "fuente_url": "https://survey.stackoverflow.co/2024/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -477,7 +477,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 1168.0,
       "ic95_mediana_sup_usd": 1408.83,
-      "fuente_url": "https://survey.stackoverflow.co/2024/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -494,7 +494,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 2148.08,
       "ic95_mediana_sup_usd": 2641.92,
-      "fuente_url": "https://survey.stackoverflow.co/2024/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "ambito": "🌎 América Latina (19 Países)",
@@ -511,7 +511,7 @@
       "regla_n30": "✓ Válido (N ≥ 30)",
       "ic95_mediana_inf_usd": 3496.67,
       "ic95_mediana_sup_usd": 4005.83,
-      "fuente_url": "https://survey.stackoverflow.co/2024/"
+      "fuente_url": "https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     }
   ],
   "validacion_matrix": [
@@ -523,7 +523,8 @@
       "poblacion": "72.797 registros crudos",
       "excluidos": "0 errores de conversión",
       "resultado": "Tipos consistentes en las tablas limpias",
-      "impacto": "Los cálculos agregados no dependen de conversiones silenciosas."
+      "impacto": "Los cálculos agregados no dependen de conversiones silenciosas.",
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/ ; https://www.kaggle.com/datasets/sazidthe1/data-science-salaries ; https://www.ine.gob.cl/"
     },
     {
       "tipo": "2. Rango de datos (Data range)",
@@ -531,9 +532,10 @@
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
       "descripcion": "Ventana de publicación 2026-01-01 a 2026-11-10; piso salarial propio de $500 USD mensuales en GOB; salarios anuales entre $1.000 y $500.000 USD en SO LatAm.",
       "poblacion": "3.074 SO LatAm / 679 GOB",
-      "excluidos": "salarios GOB bajo el piso anulados / 67 respuestas SO fuera del rango anual",
+      "excluidos": "menos de 5 salarios GOB bajo el piso anulados / 67 respuestas SO fuera del rango anual",
       "resultado": "235 salarios válidos GOB / 1.341 salarios válidos SO (de 1.408)",
-      "impacto": "Los valores imposibles no entran a las medianas."
+      "impacto": "Los valores imposibles no entran a las medianas.",
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo": "3. Restricción de datos (Data constraints)",
@@ -543,7 +545,8 @@
       "poblacion": "679 vacantes / 3.074 encuestados",
       "excluidos": "0 claves duplicadas",
       "resultado": "100% de registros dentro de las categorías permitidas",
-      "impacto": "Cada oferta y cada encuestado se cuenta una sola vez."
+      "impacto": "Cada oferta y cada encuestado se cuenta una sola vez.",
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo": "4. Coherencia de datos (Data consistency)",
@@ -553,7 +556,8 @@
       "poblacion": "235 vacantes con salario GOB",
       "excluidos": "0 inconsistencias lógicas",
       "resultado": "100% de claves foráneas válidas",
-      "impacto": "Las tablas largas (tecnologías) se unen sin filas huérfanas."
+      "impacto": "Las tablas largas (tecnologías) se unen sin filas huérfanas.",
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo": "5. Estructura de datos (Data structure)",
@@ -563,7 +567,8 @@
       "poblacion": "679 vacantes (1.749 filas 1:N) / 3.074 encuestados (31.759 filas 1:N)",
       "excluidos": "0 etiquetas HTML en títulos",
       "resultado": "Tablas CSV UTF-8 limpias en formato ancho y largo",
-      "impacto": "El salario se calcula por oferta o persona única, no por fila de tecnología."
+      "impacto": "El salario se calcula por oferta o persona única, no por fila de tecnología.",
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/"
     },
     {
       "tipo": "6. Validación del código (Code validation)",
@@ -573,7 +578,8 @@
       "poblacion": "3.074 SO LatAm / 679 GOB",
       "excluidos": "67 salarios SO anulados",
       "resultado": "Salarios anulados sin borrar la fila (se mantiene para el conteo de tecnologías)",
-      "impacto": "Las anomalías del origen quedan documentadas y fuera de las medianas."
+      "impacto": "Las anomalías del origen quedan documentadas y fuera de las medianas.",
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/"
     }
   ],
   "matriz_n30": [

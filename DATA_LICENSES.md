@@ -4,7 +4,7 @@ Este proyecto de análisis utiliza y procesa datos provenientes de 4 fuentes ind
 
 1. **Get on Board (Ofertas de Empleo Tecnológico 2026)**:
    - Datos públicos de avisos de empleo obtenidos a través de la API pública v0 (corte `2026-11-10 GMT-3`).
-   - Fuente: [Get on Board](https://www.getonbrd.com), API pública. Los términos de uso de la API pública (https://www.getonbrd.com/about/tos, sección sobre la API pública) exigen citar a Get on Board con un enlace junto a cada estadística y no permiten ofrecer sus ofertas como dataset. Por eso el sitio, este repositorio, Kaggle y Tableau Public publican solo estadísticas agregadas; las ofertas individuales no se publican.
+   - Fuente: [Get on Board](https://www.getonbrd.com), API pública. Los términos de uso de la API pública (sección sobre la API pública en https://www.getonbrd.com/about/tos) exigen citar a Get on Board con un enlace junto a cada estadística y no permiten ofrecer sus ofertas como dataset. Por eso el sitio, este repositorio, Kaggle y Tableau Public publican solo estadísticas agregadas; las ofertas individuales no se publican.
    - El archivo original de la descarga (`GetOnBoard_OfertasTech_2026_20261110_v01_raw.json`, 759 ofertas) se conserva fuera del repositorio. Su huella sha256 es `67748ef05044231faf17780abc2ee67cc35d4a0e079e3a7e50d59deef4312635`: quien reciba ese archivo puede comprobar que es exactamente el que usó el análisis.
    - Cómo se descargó: `02_Fase_Preparar_Prepare/scripts/02_descargar_getonboard.py` (9 categorías tech, en inglés). Al ejecutarlo hoy trae las ofertas vigentes de ese día, no las del corte del estudio.
 

@@ -1128,7 +1128,7 @@
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
       "usa_get_on_board": false,
-      "texto_fuente": "Fuentes: Data Science Salaries 2024 (Kaggle) (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries; Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0).",
+      "texto_fuente": "Fuentes: Data Science Salaries 2024 (Kaggle) (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries), Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0.",
       "series": [
         {
           "nombre": "Total EE.UU.",
@@ -1274,7 +1274,7 @@
       ],
       "textos": [
         "Data Science Salaries, residentes en EE.UU. (2020–2024): Serie\nAnual de Referencia",
-        "Fuente: Data Science Salaries 2024 (Kaggle) (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries; Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 /\nDbCL 1.0). Solo residentes en EE.UU., N=5.305. Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado,\ncomo exploratorios.",
+        "Fuente: Data Science Salaries 2024 (Kaggle) (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries), Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 /\nDbCL 1.0. Solo residentes en EE.UU., N=5.305. Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado,\ncomo exploratorios.",
         "$9.917 (N<30)",
         "$11.667",
         "$12.008",

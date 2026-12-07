@@ -71,7 +71,7 @@
           {
             "name": "salario_mensual_clp_ref",
             "description": "Salario mensual equivalente en pesos chilenos con el dólar observado BCCh del 2026-11-10 (CLP mensual, referencial). Población: profesionales analíticos globales.",
-            "type": "number"
+            "type": "integer"
           },
           {
             "name": "salary_yearly_usd",
@@ -85,7 +85,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.kaggle.com/datasets/sazidthe1/data-science-salaries.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/ y https://www.kaggle.com/datasets/sazidthe1/data-science-salaries",
             "type": "string"
           }
         ]
@@ -143,7 +143,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.ine.gob.cl/.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/ y https://www.ine.gob.cl/",
             "type": "string"
           }
         ]
@@ -221,7 +221,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.bcentral.cl/.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/ y https://www.bcentral.cl/",
             "type": "string"
           }
         ]
@@ -344,7 +344,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.bcentral.cl/.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/ y https://www.bcentral.cl/",
             "type": "string"
           }
         ]
@@ -387,7 +387,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/",
             "type": "string"
           }
         ]
@@ -450,7 +450,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.getonbrd.com.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/ y https://www.getonbrd.com",
             "type": "string"
           }
         ]
@@ -513,7 +513,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/, https://www.getonbrd.com.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.bcentral.cl/ y https://www.getonbrd.com",
             "type": "string"
           }
         ]
@@ -551,7 +551,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.getonbrd.com.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/ y https://www.getonbrd.com",
             "type": "string"
           }
         ]
@@ -609,7 +609,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.getonbrd.com.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/ y https://www.getonbrd.com",
             "type": "string"
           }
         ]
@@ -647,7 +647,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.getonbrd.com.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://www.getonbrd.com",
             "type": "string"
           }
         ]
@@ -730,7 +730,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.bcentral.cl/, https://www.getonbrd.com, https://www.ine.gob.cl/.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/ y https://www.bcentral.cl/ y https://www.getonbrd.com y https://www.ine.gob.cl/",
             "type": "string"
           }
         ]
@@ -818,7 +818,7 @@
           },
           {
             "name": "fuente_url",
-            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/, https://www.getonbrd.com.",
+            "description": "Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): https://survey.stackoverflow.co/2024/ y https://www.getonbrd.com",
             "type": "string"
           }
         ]

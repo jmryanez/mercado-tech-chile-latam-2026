@@ -158,7 +158,9 @@ def ejecutar_sql_oficial(
                 es_mix = qname in ("q02_tecnologias_cruce_demanda_vs_adopcion", "q01_control_integridad_left_join")
                 df_pub = hacer_publicable(df_q, es_mixta=es_mix, alcance=alc)
                 if qname in ("q14_gob_salarios_estratificados_seniority_alcance", "q14b_gob_salarios_estratificados_seniority_modalidad"):
-                    df_pub["media_mensual_usd"] = np.nan
+                    # ronda 23: la media de Get on Board no se publica en estas tablas; se quita la columna en vez de
+                    # publicarla vacía en todas las filas (una columna siempre vacía no informa nada y confunde)
+                    df_pub = df_pub.drop(columns=["media_mensual_usd"], errors="ignore")
 
                 escribir_csv_publico(df_pub, RES_DIR / f"sql_{qname}.csv")
             else:
@@ -785,8 +787,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-02", "str": "2026-12-02"}
-    cifras["meta_version"] = {"val": "1.18.0", "str": "1.18.0"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-07", "str": "2026-12-07"}
+    cifras["meta_version"] = {"val": "1.19.0", "str": "1.19.0"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -1389,6 +1391,7 @@ def main() -> None:
     _conteo("so_latam_anulados_bajo_n", _st_so["latam_salarios_anulados_bajo"])
     _conteo("so_latam_anulados_alto_n", _st_so["latam_salarios_anulados_alto"])
     _conteo("so_latam_anulados_n", _st_so["latam_salarios_anulados_bajo"] + _st_so["latam_salarios_anulados_alto"])
+    _conteo("gob_salarios_anulados_n", n_gob_sal_anul)  # ronda 23: la matriz de validación da el número, no solo el texto
     _conteo("so_latam_salario_no_valido_n", _st_so["latam_total"] - _st_so["latam_salarios_validos"])
     _conteo("so_latam_sin_tecnologias_n", _st_so["latam_sin_tecnologias"])
     for _k in ("so_paises_n30_n", "so_paises_bajo_n30_n", "so_latam_paises_total"):

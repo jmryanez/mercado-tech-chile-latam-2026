@@ -1,11 +1,11 @@
 {
   "meta_fecha_estudio": {
-    "val": "2026-12-02",
-    "str": "2026-12-02"
+    "val": "2026-12-07",
+    "str": "2026-12-07"
   },
   "meta_version": {
-    "val": "1.18.0",
-    "str": "1.18.0"
+    "val": "1.19.0",
+    "str": "1.19.0"
   },
   "dolar_observado_bcch": {
     "val": 969.8,
@@ -1289,6 +1289,9 @@
     "palabra": "sesenta y siete",
     "palabra_titulo": "Sesenta y siete"
   },
+  "gob_salarios_anulados_txt": {
+    "str": "menos de 5"
+  },
   "so_latam_salario_no_valido_n": {
     "val": 1733,
     "str": "1.733",
@@ -1346,8 +1349,8 @@
     "str": "22"
   },
   "archivo_stackoverflow_latam_2024_bytes": {
-    "val": 762047,
-    "str": "762.047 bytes"
+    "val": 759365,
+    "str": "759.365 bytes"
   },
   "archivo_stackoverflow_tecnologias_2024_filas": {
     "val": 31759,
@@ -1370,8 +1373,8 @@
     "str": "14"
   },
   "archivo_datasciencesalaries_2020_2024_bytes": {
-    "val": 1577704,
-    "str": "1.577.704 bytes"
+    "val": 1564506,
+    "str": "1.564.506 bytes"
   },
   "archivo_ine_esi_2025_referencianacional_filas": {
     "val": 2,

@@ -61,6 +61,15 @@ CREDITO_FUENTE = {
     "bcch": "",
 }
 LICENCIA_FUENTE = {"so": "ODbL 1.0 / DbCL 1.0", "dss": "ODbL 1.0 / DbCL 1.0"}
+
+
+def cita_texto(clave: str, nombre: str = None, credito: str = None) -> str:
+    """Cita de una fuente en texto plano (regla R105, ronda 23): la URL va siempre sola entre paréntesis, sin «;» ni
+    «,» pegados, porque Kaggle, los lectores de PDF y otros convierten la URL en enlace y meten esa puntuación en él
+    (los enlaces de la procedencia de Kaggle daban 404). Forma: «Nombre (URL), crédito»."""
+    n = nombre or NOMBRE_FUENTE[clave]
+    cred = CREDITO_FUENTE.get(clave, "") if credito is None else credito
+    return f"{n} ({URL_FUENTE[clave]})" + (f", {cred}" if cred else "")
 URL_GOB = URL_FUENTE["gob"]
 URL_SO = URL_FUENTE["so"]
 URL_DSS = URL_FUENTE["dss"]
@@ -80,7 +89,7 @@ def renglon_fuentes(claves, formato: str = "md") -> str:
         if formato == "md":
             partes.append(f"[{n}]({u})" + (f" ({cred})" if cred else ""))
         else:
-            partes.append(f"{n} ({u}" + (f"; {cred}" if cred else "") + ")")
+            partes.append(f"{n} ({u})" + (f", {cred}" if cred else ""))
     return ("Fuentes: " + " • ".join(partes) + ".") if partes else ""
 
 
@@ -160,7 +169,7 @@ def escribir_csv_publico(df: pd.DataFrame, ruta, fuentes=None, normalizar: bool 
     filas que no la revelan por sí mismas (p. ej. {"gob"} en una tabla de agregados de Get on Board)."""
     # Las tablas de resumen se escriben con decimales uniformes (R99); los datos limpios fila a fila conservan la
     # precisión de su fuente (normalizar=False en la fase 3), para no alterar los cálculos que salen de ellos.
-    sellado = sellar_fuentes(df, Path(ruta).name, fuentes)
+    sellado = normalizar_formato(sellar_fuentes(df, Path(ruta).name, fuentes))
     if normalizar:
         sellado = normalizar_decimales(sellado)
     sellado.to_csv(ruta, index=False, encoding="utf-8")
@@ -171,6 +180,27 @@ RX_COL_CLP = re.compile(r"(^|_)clp(_|$)", re.I)
 RX_COL_PCT = re.compile(r"(^|_)(pct|porcentaje)(_|$)", re.I)
 RX_COL_USD = re.compile(r"(^|_)usd(_|$)", re.I)
 RX_COL_N = re.compile(r"^n$|^n_|_n$|_n_|^conteo|_conteo$|registros$", re.I)
+
+
+RX_COL_BOOL = re.compile(r"^(cumple|es|tiene)_", re.I)
+
+
+def normalizar_formato(df: pd.DataFrame) -> pd.DataFrame:
+    """Regla R99 (ronda 23), para todas las tablas públicas, también las fila a fila: solo formato, sin cambiar ningún
+    valor. Las banderas (cumple_*, es_*, tiene_*) que vienen como 0/1 (p. ej. desde SQL) se escriben True/False, como
+    en el resto de las tablas; los montos en CLP y los conteos que son enteros se escriben sin «.0»."""
+    out = df.copy()
+    for c in out.columns:
+        col = str(c)
+        if not pd.api.types.is_numeric_dtype(out[c]) or pd.api.types.is_bool_dtype(out[c]):
+            continue
+        v = out[c].dropna()
+        if RX_COL_BOOL.search(col) and len(v) and set(v.unique()) <= {0, 1}:
+            out[c] = out[c].map(lambda x: None if pd.isna(x) else bool(x)).astype("boolean")
+        elif (RX_COL_CLP.search(col) or (RX_COL_N.search(col) and not RX_COL_USD.search(col) and not RX_COL_PCT.search(col))) \
+                and len(v) and (v.astype(float) % 1 == 0).all():
+            out[c] = out[c].astype(float).astype("Int64")
+    return out
 
 
 def normalizar_decimales(df: pd.DataFrame) -> pd.DataFrame:
