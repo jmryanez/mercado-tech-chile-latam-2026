@@ -4,6 +4,21 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.20.0] - 2026-12-07 — Tercera auditoría de cierre independiente
+
+### Corregido
+- **Enlaces de la procedencia en Kaggle:** la forma «Nombre (URL), crédito» de la versión 1.19.0 dejaba un «)» pegado a la URL y Kaggle lo metía dentro del enlace (daban error 404). Ahora toda cita en texto plano tiene una sola forma, «Nombre: URL (crédito)», con la URL siempre seguida de un espacio, y la arma una sola función usada por Kaggle, los documentos, los pies de los gráficos, la presentación, el manifiesto de gráficos, el Excel y el LEEME de licencias (la imagen de portada del sitio y el cuaderno escriben la misma forma). Toda fuente lleva crédito (también el INE y el Banco Central), así ninguna cita termina en la URL desnuda. La generación de los documentos, la procedencia, el LEEME y los textos de los gráficos se detiene si una URL trae puntuación pegada, y el validador revisa además el Excel, la presentación y las salidas del cuaderno. Las URL ya no se cortan entre líneas en los gráficos y la presentación.
+- **Conteo chico de Get on Board:** la matriz de validación publicaba cuántos salarios de Get on Board se anularon (un número menor que 5), y la versión 1.19.0 lo había agregado a las cifras públicas. Ahora dice «menos de 5» y el número queda interno, como exige la regla de no publicar conteos de 1 a 4 de Get on Board. El número sigue en el historial de git del repositorio público (commit de la versión 1.19.0).
+- **Banco Central de Chile:** la fila de coherencia de la matriz de validación, el README (P3), el Excel y las plantillas citan el Dólar Observado con el enlace completo del Banco Central. La procedencia de Kaggle también lo cita.
+- **Licencias junto a los datos:** el ZIP de datos y la carpeta de descargas traen `LEEME_Licencias.txt` (fuente, enlace, crédito y licencia de cada conjunto de datos), el Excel de Tableau trae una línea de licencias y la tarjeta del CSV de Stack Overflow en el sitio dice su licencia.
+- **Descargas del explorador idénticas a lo publicado:** las tres descargas bajan el CSV publicado y copian sus líneas tal cual (sin BOM); con un filtro, copian el encabezado y las filas elegidas en el orden del archivo.
+- **Sitio:** las imágenes, el JSON del explorador, el CHANGELOG y el script de limpieza llevan la versión (`?v=`), para que el navegador no muestre una copia vieja. El rótulo «Variable Confusora Descubierta» pasa a «Posible variable de composición», que no afirma causa.
+- **Excel de Tableau:** la hoja `LEEME_Poblaciones` explica que `P4_Tamano_DSS` conserva su nombre porque el tablero la usa, y qué contiene. La sección de celdas vacías se numera a continuación de las reglas (antes tenía un número fijo).
+- **Diccionario de columnas de Kaggle:** se quitó un texto viejo de `fuente_url`.
+- **Validador externo:** reglas nuevas R108 a R113 (cada una falla sobre la versión 1.19.0); R107 acepta solo «menos de 5» como exclusión sin número y R61 también busca «salarios».
+
+---
+
 ## [1.19.0] - 2026-12-07 — Segunda auditoría de cierre independiente
 
 ### Corregido

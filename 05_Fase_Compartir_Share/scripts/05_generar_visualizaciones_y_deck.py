@@ -32,7 +32,7 @@ import pandas as pd
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from politica_publicacion import volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, cita_texto, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
+from politica_publicacion import volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, cita_texto, renglon_texto, exigir_urls_seguras, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
 import celdas_vacias  # noqa: E402
 from formato_dinero import dinero, numero  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages
@@ -113,10 +113,10 @@ def estilizar_ejes(ax, grid_axis: str = "x") -> None:
     ax.set_axisbelow(True)
 
 
-FUENTE_GOB = "Fuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública."
+FUENTE_GOB = f"Fuente de las ofertas: {cita_texto('gob', credito='API pública')}."
 URL_TABLEAU = "https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios"
 URL_SITIO = "https://jmryanez.github.io/mercado-tech-chile-latam-2026/"
-FUENTE_SO = "Fuente de la encuesta: Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/)."
+FUENTE_SO = f"Fuente de la encuesta: {cita_texto('so')}."
 
 
 def plan_de_accion():
@@ -203,12 +203,13 @@ def _cajas_texto(fig):
 
 # Fuentes de cada diapositiva: se detectan en su propio texto (y en los gráficos que incrusta), de modo que toda
 # diapositiva con datos de una fuente lleva su enlace (regla R76, ronda 20)
+# R108 (ronda 24): la cita sale del registro único (cita_texto), con la URL seguida de un espacio
 _FUENTES_DIAPO = [
-    ("gob", r"Get on Board|\bGOB\b", "Get on Board (https://www.getonbrd.com), API pública"),
-    ("so", r"Stack Overflow|\bSO\b", "Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/)"),
+    ("gob", r"Get on Board|\bGOB\b", cita_texto("gob", credito="API pública")),
+    ("so", r"Stack Overflow|\bSO\b", cita_texto("so")),
     ("dss", r"Data Science Salaries|\bDSS\b", cita_texto("dss")),
-    ("ine", r"\bINE\b", "INE, ESI 2025 (https://www.ine.gob.cl/)"),
-    ("bcch", r"BCCh|Dólar Observado", "Banco Central de Chile, Dólar Observado (https://www.bcentral.cl/)"),
+    ("ine", r"\bINE\b", cita_texto("ine")),
+    ("bcch", r"BCCh|Dólar Observado", cita_texto("bcch")),
 ]
 
 
@@ -224,12 +225,17 @@ def _sin_corte(t: str) -> str:
     return t
 
 
+# R108 (ronda 24): una URL nunca se parte entre líneas (textwrap cortaba «…/data-» / «science-salaries» en los
+# guiones); ni en los guiones ni en palabras largas. Todo texto dibujado pasa además por exigir_urls_seguras.
+_SIN_PARTIR = {"break_on_hyphens": False, "break_long_words": False}
+
+
 def envolver(t: str, width: int = 70, **kw) -> str:
-    return textwrap.fill(_sin_corte(t), width, **kw)
+    return textwrap.fill(exigir_urls_seguras(_sin_corte(t), "texto dibujado"), width, **{**_SIN_PARTIR, **kw})
 
 
 def envolver_lineas(t: str, width: int = 70, **kw) -> list:
-    return textwrap.wrap(_sin_corte(t), width, **kw)
+    return textwrap.wrap(exigir_urls_seguras(_sin_corte(t), "texto dibujado"), width, **{**_SIN_PARTIR, **kw})
 
 
 FUENTES_PNG = {}  # fuentes que nombra cada PNG (las hereda la diapositiva que lo incrusta)
@@ -825,7 +831,7 @@ def fig_05_modalidades_y_causalidad() -> Path:
         ha="left",
         y=0.97,
     )
-    pie_fuente(fig, f"Dólar Observado del Banco Central de Chile (https://www.bcentral.cl/) al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD. Referencia INE ESI 2025 (https://www.ine.gob.cl/): {CIFRAS['ine_esi_mediana_clp']['str']}/mes. Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).", gob=True, so=True)
+    pie_fuente(fig, f"Dólar Observado al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD; mediana nacional INE ESI 2025 = {CIFRAS['ine_esi_mediana_clp']['str']}/mes. Fuentes: {cita_texto('bcch')} • {cita_texto('ine')}. Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).", gob=True, so=True)
     fig.text(0.02, 0.925, f"Estratificación por Seniority (Q14): Senior + Lead Remoto sin país {CIFRAS['pub_rem_senior_lead_mediana']['str']} ({CIFRAS['pub_rem_senior_lead_n']['str']}) vs. Chile Local {CIFRAS['pub_cl_senior_lead_mediana']['str']} ({CIFRAS['pub_cl_senior_lead_n']['str']})", fontsize=8.2, color=NAVY, fontweight="bold", ha="left")
     ajustar_con_pie(fig, 0.90)
     leyenda_bajo_titulo_x(fig, ax2, leg2, 0.38)
@@ -1078,7 +1084,7 @@ def generar_og_image() -> Path:
         ax.text(x + 117, 132, lbl, ha="center", fontsize=12, color="#CBD5E1")
 
     ax.text(95, 62, "Manuel Yáñez Orellana  •  jmryanez.github.io", fontsize=13, color=GRAY_MID)
-    ax.text(95, 34, f"Fuentes: Get on Board ({URL_GOB}) y Stack Overflow Developer Survey 2024 ({URL_SO})", fontsize=11, color=GRAY_MID)
+    ax.text(95, 34, f"Fuentes: Get on Board: {URL_GOB} y Stack Overflow Developer Survey 2024: {URL_SO}", fontsize=11, color=GRAY_MID)
 
     out = BASE_DIR / "og_image_1200x630.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
@@ -1143,7 +1149,9 @@ def exportar_excel_tableau() -> Path:
                 "2. ¿Qué es N y N ≥ 30 (Curso 4)? N es el conteo exacto de observaciones válidas en un grupo; 30 es el mínimo práctico del curso para concluir; no corrige sesgos de la muestra.",
                 f"3. Derivadas de N: (a) N total de universo vs. N salarios válidos (ej. GOB N={CIFRAS['gob_total_scope']['val']} ofertas vs. N={CIFRAS['gob_salarios_validos']['val']} con sueldo válido); (b) N < 30 / cumple_n30=False = exploratorio sin inferencia (ej. Junior + Trainee Chile Local N={CIFRAS['pub_cl_junior_trainee_n']['val']}); (c) grupo sin observaciones = sin datos; (d) en Get on Board no se publican mínimos, máximos ni promedios; los grupos con N < 15 solo muestran su N y los conteos de 1 a 4 ofertas no se publican, para no exponer ofertas individuales. Fuente de las ofertas: https://www.getonbrd.com (cada hoja trae su columna fuente_url).",
                 "4. Usar las hojas como fuentes independientes o tablas complementarias.",
-                f"5. Tipo de cambio referencial oficial: Dólar Observado BCCh al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD.",
+                f"5. Tipo de cambio referencial oficial: Dólar Observado al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD. Fuente: {cita_texto('bcch')}.",
+                "6. Licencias: Stack Overflow y Data Science Salaries se comparten con ODbL 1.0 (la base) / DbCL 1.0 (los contenidos); de Get on Board solo se publican estadísticas agregadas, por los términos de su API pública. Detalle de cada fuente: descargas/LEEME_Licencias.txt del repositorio.",
+                "7. La hoja P4_Tamano_DSS conserva su nombre porque el tablero publicado en Tableau Public la usa como tabla de datos; contiene la serie anual 2020-2024 del dataset Data Science Salaries 2024 (Kaggle), solo residentes en EE.UU.",
             ]
         }
     )
@@ -1220,7 +1228,10 @@ def exportar_excel_tableau() -> Path:
         raise ValueError(f"celdas_vacias.json explica hojas que el Excel no tiene: {', '.join(_sobran)}")
     for _nombre, _df in sheets.items():
         celdas_vacias.comprobar(_df, _reg_vac["tableau"].get(_nombre, {}), _nombre)
-    _num = _reg_vac["numero_regla_tableau"]
+    # ronda 24: el número de la sección de celdas vacías sigue a la última regla escrita (no un número fijo que choca)
+    _num = str(len(sheets["LEEME_Poblaciones"]) + 1)
+    if any(str(x).startswith(f"{_num}.") for x in sheets["LEEME_Poblaciones"].iloc[:, 0]):
+        raise ValueError(f"LEEME_Poblaciones: la sección {_num} ya existe")
     _filas = [f"{_num}. {_reg_vac['encabezado_tableau']}"]
     for _nombre in sheets:
         for _col, _e in _reg_vac["tableau"].get(_nombre, {}).items():
@@ -1528,7 +1539,6 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png",
                 "usa_get_on_board": True,
-                "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow Survey 2024.",
                 "series": [
                     {"nombre": "Demanda GOB", "fuente": "Get on Board 2026", "puntos": p1_pts_gob},
                     {"nombre": "Uso SO LatAm", "fuente": "Stack Overflow LatAm 2024", "puntos": p1_pts_so},
@@ -1537,7 +1547,6 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png",
                 "usa_get_on_board": True,
-                "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow 2024.",
                 "series": [
                     {"nombre": "Salarios GOB", "fuente": "Get on Board 2026", "puntos": q11_pts_gob},
                     {"nombre": "Salarios SO LatAm", "fuente": "Stack Overflow LatAm 2024", "puntos": q11_pts_so},
@@ -1546,7 +1555,6 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png",
                 "usa_get_on_board": True,
-                "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow Survey 2024.",
                 "series": [
                     {"nombre": "Tecnologías GOB", "fuente": "Get on Board 2026", "puntos": p3_pts},
                 ]
@@ -1554,7 +1562,6 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png",
                 "usa_get_on_board": True,
-                "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow LatAm 2024.",
                 "series": [
                     {"nombre": "Bandas GOB", "fuente": "Get on Board 2026", "puntos": p4_pts_gob},
                     {"nombre": "Bandas SO LatAm", "fuente": "Stack Overflow LatAm 2024", "puntos": p4_pts_so},
@@ -1563,7 +1570,6 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png",
                 "usa_get_on_board": True,
-                "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com), Stack Overflow 2024 e INE ESI 2025.",
                 "series": [
                     {"nombre": "Modalidades GOB", "fuente": "Get on Board 2026", "puntos": p5_pts_gob},
                 ]
@@ -1571,7 +1577,6 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png",
                 "usa_get_on_board": False,
-                "texto_fuente": "Fuente: Stack Overflow Survey 2024.",
                 "series": [
                     {"nombre": "Países LatAm", "fuente": "Stack Overflow LatAm 2024", "puntos": p6_pts},
                 ]
@@ -1579,13 +1584,11 @@ def generar_manifiesto_graficos() -> Path:
             {
                 "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
                 "usa_get_on_board": False,
-                "texto_fuente": f"Fuente: {cita_texto('dss')}.",
                 "series": g7_series,
             },
             {
                 "archivo": "og_image_1200x630.png",
                 "usa_get_on_board": True,
-                "texto_fuente": "Fuente: Get on Board 2026 (https://www.getonbrd.com) y Stack Overflow 2024.",
                 "series": [
                     {"nombre": "Métricas Portada", "fuente": "Get on Board 2026", "puntos": og_pts},
                 ]
@@ -1598,7 +1601,9 @@ def generar_manifiesto_graficos() -> Path:
         g["fuentes"] = claves
         g["usa_get_on_board"] = "gob" in claves
         g["textos"] = TEXTOS_FIG.get(Path(g["archivo"]).name, [])
-        g["texto_fuente"] = "Fuentes: " + " • ".join(cita_texto(c) if c == "dss" else f"{NOMBRE_FUENTE[c]} ({URL_FUENTE[c]})" for c in claves) + "."
+        g["texto_fuente"] = renglon_texto(claves)  # R108: el mismo productor que docx, diapositivas y Kaggle
+        for _t in g["textos"]:
+            exigir_urls_seguras(_t, g["archivo"])
     man_path = VIZ_DIR / "manifiesto_graficos.json"
     with open(man_path, "w", encoding="utf-8") as f:
         volcar_json(manifiesto, f)

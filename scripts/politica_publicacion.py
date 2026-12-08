@@ -57,19 +57,63 @@ CREDITO_FUENTE = {
     "gob": "API pública, corte 2026-11-10",
     "so": "ODbL 1.0 / DbCL 1.0",
     "dss": "Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0",
-    "ine": "",
-    "bcch": "",
+    # Ronda 24: toda fuente lleva crédito no vacío, para que ninguna cita termine en la URL desnuda
+    "ine": "Instituto Nacional de Estadísticas de Chile",
+    "bcch": "serie oficial al 2026-11-10",
 }
 LICENCIA_FUENTE = {"so": "ODbL 1.0 / DbCL 1.0", "dss": "ODbL 1.0 / DbCL 1.0"}
 
 
 def cita_texto(clave: str, nombre: str = None, credito: str = None) -> str:
-    """Cita de una fuente en texto plano (regla R105, ronda 23): la URL va siempre sola entre paréntesis, sin «;» ni
-    «,» pegados, porque Kaggle, los lectores de PDF y otros convierten la URL en enlace y meten esa puntuación en él
-    (los enlaces de la procedencia de Kaggle daban 404). Forma: «Nombre (URL), crédito»."""
+    """Cita de una fuente en texto plano (regla R108, ronda 24). Forma única: «Nombre: URL (crédito)».
+    La URL va siempre seguida de un espacio ASCII: Kaggle (Provenance), los visores de PDF y los lectores de
+    texto convierten la URL en enlace y meten en él la puntuación pegada («)», «;», «»»...). En la ronda 23 la
+    forma «Nombre (URL)» dejó los enlaces de la procedencia de Kaggle en 404 por el «)». El crédito nunca es vacío."""
     n = nombre or NOMBRE_FUENTE[clave]
-    cred = CREDITO_FUENTE.get(clave, "") if credito is None else credito
-    return f"{n} ({URL_FUENTE[clave]})" + (f", {cred}" if cred else "")
+    cred = CREDITO_FUENTE[clave] if credito is None else credito
+    if not cred:
+        raise ValueError(f"R108: la cita de {clave} necesita crédito, si no termina en la URL desnuda")
+    return f"{n}: {URL_FUENTE[clave]} ({cred})"
+
+
+def renglon_texto(claves, prefijo: str = "Fuentes: ", nombres: dict = None, creditos: dict = None, cierre: str = ".") -> str:
+    """Renglón de fuentes en texto plano (R108): único productor para docx, diapositivas, pies de gráficos,
+    manifiesto, procedencia de Kaggle y LEEME. Citas en el orden del registro, separadas por « • »."""
+    nombres, creditos = nombres or {}, creditos or {}
+    partes = [cita_texto(c, nombre=nombres.get(c), credito=creditos.get(c)) for c, *_ in FUENTES if c in claves]
+    return (prefijo + " • ".join(partes) + cierre) if partes else ""
+
+
+# R108 (ronda 24): una URL en texto plano es «https?://» más todo lo que no sea espacio ASCII ni salto de línea
+# (así la ve un enlazador). Debe terminar en un carácter que no sea puntuación de cierre y seguirla un espacio
+# ASCII, un salto de línea o el fin del texto.
+URL_TEXTO_RX = re.compile(r"https?://[^ \n\r\t]+", re.I)
+FIN_URL_PROHIBIDO = ")]}>.,;:!?'\"»”’…"
+
+
+# Caracteres que puede llevar una URL (RFC 3986); el último debe ser letra, número o «/».
+_URL_CARACTERES = re.compile(r"^[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+$")
+
+
+def urls_inseguras(texto: str) -> list:
+    """URL de un texto plano que un enlazador cortaría mal (R108). Vacía si todas son seguras: cada URL termina en
+    letra, número o «/» y no trae nada fuera de los caracteres de una URL (espacio duro, raya, «»», «|»...)."""
+    malas = []
+    for m in URL_TEXTO_RX.finditer(texto or ""):
+        u = m.group(0)
+        if u[-1] in FIN_URL_PROHIBIDO or not re.search(r"[A-Za-z0-9/]$", u) or not _URL_CARACTERES.match(u):
+            malas.append(u)
+    return malas
+
+
+def exigir_urls_seguras(texto: str, donde: str) -> str:
+    """Corta la generación si un texto plano trae una URL con puntuación pegada (R108)."""
+    malas = urls_inseguras(texto)
+    if malas:
+        raise ValueError(f"R108 {donde}: URL con puntuación o espacio duro pegados: {malas[:3]}")
+    return texto
+
+
 URL_GOB = URL_FUENTE["gob"]
 URL_SO = URL_FUENTE["so"]
 URL_DSS = URL_FUENTE["dss"]
@@ -78,18 +122,45 @@ URL_BCCH = URL_FUENTE["bcch"]
 SEP_URLS = " ; "
 
 
+# Ronda 24 (licencias en las descargas): qué permite cada fuente, en texto plano y sin datos internos (ni nombre
+# del archivo crudo de Get on Board, ni huella, ni conteos). Lo usan LEEME_Licencias.txt (descargas/ y el ZIP) y el
+# Excel de Tableau.
+USO_FUENTE = {
+    "gob": "Términos de la API pública de Get on Board: citar a Get on Board con un enlace y no ofrecer sus ofertas "
+           "como dataset. Por eso solo se publican estadísticas agregadas; las ofertas individuales no se publican.",
+    "so": "Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. "
+          "Atribución: Stack Exchange Inc., Annual Developer Survey 2024. Los derivados se comparten con ODbL 1.0.",
+    "dss": "Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. "
+           "Atribución: Data Science Salaries 2024, Sazidul Islam (Kaggle), con datos de ai-jobs.net. Los derivados se "
+           "comparten con ODbL 1.0.",
+    "ine": "Estadísticas oficiales del Estado de Chile: se usan solo los tabulados publicados, citando a la fuente "
+           "institucional (Instituto Nacional de Estadísticas, ESI 2025).",
+    "bcch": "Serie oficial de acceso público: se usa el Dólar Observado al 2026-11-10 citando al Banco Central de Chile.",
+}
+
+
+def texto_licencias(version: str) -> str:
+    """LEEME_Licencias.txt: una sección por fuente del registro, con su cita (R108) y lo que permite su licencia."""
+    out = ["LICENCIAS DE LOS DATOS - Mercado Tech Chile y LatAm 2024-2026 (versión " + version + ")", "",
+           "Cada archivo CSV trae en su columna fuente_url el enlace de las fuentes de sus filas.", ""]
+    for i, (c, *_r) in enumerate(FUENTES, 1):
+        out += [f"{i}. {cita_texto(c)}", f"   {USO_FUENTE[c]}", ""]
+    out += ["El código del repositorio usa la licencia MIT (archivo LICENSE). Esa licencia no cubre los datos: cada",
+            "conjunto de datos sigue los términos de su fuente, como se indica arriba.", ""]
+    return exigir_urls_seguras("\n".join(out), "LEEME_Licencias.txt")
+
+
 def renglon_fuentes(claves, formato: str = "md") -> str:
     """Renglón «Fuentes: …» con nombre, enlace y crédito de cada fuente, en el orden del registro (regla R81).
-    formato "md" (README) escribe enlaces Markdown; "texto" escribe el enlace entre paréntesis (documentos)."""
+    Solo Markdown (README, LEEME .md); el texto plano lo arma renglon_texto() (R108)."""
+    if formato != "md":
+        raise ValueError("renglon_fuentes solo escribe Markdown; para texto plano use renglon_texto()")
     partes = []
     for c, n, u, _, _ in FUENTES:
         if c not in claves:
             continue
         cred = CREDITO_FUENTE.get(c, "")
-        if formato == "md":
-            partes.append(f"[{n}]({u})" + (f" ({cred})" if cred else ""))
-        else:
-            partes.append(f"{n} ({u})" + (f", {cred}" if cred else ""))
+        partes.append(f"[{n}]({u})" + (f" ({cred})" if cred else ""))
     return ("Fuentes: " + " • ".join(partes) + ".") if partes else ""
 
 

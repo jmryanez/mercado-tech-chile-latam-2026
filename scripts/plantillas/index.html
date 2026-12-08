@@ -2464,7 +2464,7 @@
             <a href="03_Fase_Procesar_Process/03_Documentacion_Limpieza_y_Changelog.docx?v={{meta_version.str}}" download class="phase-dl-btn phase-dl-primary">
               Descargar Informe de Limpieza (.docx)
             </a>
-            <a href="03_Fase_Procesar_Process/scripts/03_limpieza_y_validacion.py" target="_blank" rel="noopener noreferrer" class="phase-dl-btn phase-dl-secondary">
+            <a href="03_Fase_Procesar_Process/scripts/03_limpieza_y_validacion.py?v={{meta_version.str}}" target="_blank" rel="noopener noreferrer" class="phase-dl-btn phase-dl-secondary">
               Ver Script Python de Limpieza (.py)
             </a>
           </div>
@@ -2518,7 +2518,7 @@
             <ul class="pillar-list">
               <li><strong>Regla de Oro de Google:</strong> Correlación no implica Causalidad (Correlation does not equal Causation).</li>
               <li><strong>La Paradoja Inicial:</strong> Las ofertas remotas mostraban una mediana salarial superior a las presenciales.</li>
-              <li><strong>Variable Confusora Descubierta:</strong> Un {{gob_remoto_local_senior_lead_pct.str}} de las posiciones en Remoto Local corresponden a cargos Senior + Lead (N={{gob_modalidad_remoto_local_mediana.n}} ofertas con salario válido). Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>.</li>
+              <li><strong>Posible variable de composición:</strong> Un {{gob_remoto_local_senior_lead_pct.str}} de las posiciones en Remoto Local corresponden a cargos Senior + Lead (N={{gob_modalidad_remoto_local_mediana.n}} ofertas con salario válido). Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>.</li>
               <li><strong>Dentro del mismo grupo de seniority:</strong> en cargos Senior + Lead las ofertas remotas sin país superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}). Es una asociación, no un efecto aislado: modalidad y alcance no se pueden separar con estos datos.</li>
             </ul>
           </div>
@@ -2676,7 +2676,7 @@
     <!-- VISUAL 1 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Demanda vs Adopción Top {{gob_tecnologias_sobre_20_n.palabra_titulo}} Tecnologías" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png" alt="Gráfico de barras agrupadas: Solo {{gob_tecnologias_sobre_20_n.palabra}} tecnologías superan el 20% de demanda (SQL {{gob_sql_pct.str}}, AWS {{gob_aws_pct.str}} y Python {{gob_python_pct.str}}); Azure queda en {{gob_azure_pct.str}} y JavaScript en {{gob_javascript_pct.str}}.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png?v={{meta_version.str}}" alt="Gráfico de barras agrupadas: Solo {{gob_tecnologias_sobre_20_n.palabra}} tecnologías superan el 20% de demanda (SQL {{gob_sql_pct.str}}, AWS {{gob_aws_pct.str}} y Python {{gob_python_pct.str}}); Azure queda en {{gob_azure_pct.str}} y JavaScript en {{gob_javascript_pct.str}}.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Pregunta de Investigación 1 de 4 • Demanda vs. Adopción</span>
@@ -2716,7 +2716,7 @@
     <!-- VISUAL 2 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Matriz Volumen vs Salario Cloud" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png" alt="Gráfico de dispersión en dos paneles: demanda o adopción de cada tecnología frente a su mediana salarial; Azure, AWS y Google Cloud tienen las medianas más altas en las ofertas de Get on Board y SQL, la más demandada, la más baja.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png?v={{meta_version.str}}" alt="Gráfico de dispersión en dos paneles: demanda o adopción de cada tecnología frente a su mediana salarial; Azure, AWS y Google Cloud tienen las medianas más altas en las ofertas de Get on Board y SQL, la más demandada, la más baja.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Profundización Analítica Q11 (Derivada de P1) • Volumen vs. Retorno Salarial</span>
@@ -2757,7 +2757,7 @@
     <!-- VISUAL 3 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Mapa de Calor de Tecnologías por Segmento de Mercado" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png" alt="Mapa de Calor de Tecnologías por Segmento de Mercado">
+        <img src="05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png?v={{meta_version.str}}" alt="Mapa de Calor de Tecnologías por Segmento de Mercado">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Profundización Visual • Mapa de Calor Tecnologías por Mercado</span>
@@ -2797,7 +2797,7 @@
     <!-- VISUAL 4 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Bandas Salariales por Seniority" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png" alt="Gráfico de rangos p25-p75 en dos paneles: en Get on Board la mediana pasa de {{pub_tot_resto_mediana.str}} USD (Junior + Trainee + Semi-Senior) a {{pub_tot_senior_lead_mediana.str}} USD en Senior + Lead (salto de {{pub_tot_salto_pct.str}}); en Stack Overflow LatAm sube con cada tramo de años de experiencia.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png?v={{meta_version.str}}" alt="Gráfico de rangos p25-p75 en dos paneles: en Get on Board la mediana pasa de {{pub_tot_resto_mediana.str}} USD (Junior + Trainee + Semi-Senior) a {{pub_tot_senior_lead_mediana.str}} USD en Senior + Lead (salto de {{pub_tot_salto_pct.str}}); en Stack Overflow LatAm sube con cada tramo de años de experiencia.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Pregunta de Investigación 2 de 4 • Experiencia y Progresión Salarial</span>
@@ -2837,7 +2837,7 @@
     <!-- VISUAL 5 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Modalidades vs INE y Causalidad" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png" alt="Gráfico comparativo de modalidades y composición: Remoto Local alcanza mediana de {{gob_remoto_local_salario_mediano.str}} USD con {{gob_remoto_local_senior_lead_pct.pct_str}} de cargos Senior o Lead; el panel B muestra la composición por seniority de cada modalidad.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png?v={{meta_version.str}}" alt="Gráfico comparativo de modalidades y composición: Remoto Local alcanza mediana de {{gob_remoto_local_salario_mediano.str}} USD con {{gob_remoto_local_senior_lead_pct.pct_str}} de cargos Senior o Lead; el panel B muestra la composición por seniority de cada modalidad.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Pregunta de Investigación 3 de 4 • Modalidad y Correlación vs. Causalidad</span>
@@ -2877,7 +2877,7 @@
     <!-- VISUAL 6 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Posicionamiento Regional y Tamaño de Empresa" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png" alt="Gráfico de barras con IC 95% bootstrap: Uruguay lidera en LatAm ({{so_uruguay_mediana.str}} USD), mientras Chile ({{so_chile_mediana.str}} USD, {{so_chile_salarios_validos.n_str}}) no se diferencia concluyentemente de Argentina, México y Colombia.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png?v={{meta_version.str}}" alt="Gráfico de barras con IC 95% bootstrap: Uruguay lidera en LatAm ({{so_uruguay_mediana.str}} USD), mientras Chile ({{so_chile_mediana.str}} USD, {{so_chile_salarios_validos.n_str}}) no se diferencia concluyentemente de Argentina, México y Colombia.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Pregunta de Investigación 4 de 4 • Posicionamiento Regional y Tamaño de Empresa</span>
@@ -2917,7 +2917,7 @@
     <!-- VISUAL 7 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Evolución Salarial Tech en EE.UU. y Tamaño de Empresa (2020-2024)" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png" alt="Gráfico de líneas temporales: Data Science Salaries para residentes en EE.UU. 2020-2024, con 2020 en trazo punteado por N menor a 30 y 2024 parcial.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png?v={{meta_version.str}}" alt="Gráfico de líneas temporales: Data Science Salaries para residentes en EE.UU. 2020-2024, con 2020 en trazo punteado por N menor a 30 y 2024 parcial.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Referencia Internacional • Benchmark Histórico EE.UU. 2020–2024</span>
@@ -3242,9 +3242,18 @@
         <div>
           <div class="hub-icon">🌎</div>
           <h3 class="hub-name">Stack Overflow LatAm 2024 (CSV)</h3>
-          <p class="hub-desc">Dataset con {{so_latam_total.str}} desarrolladores encuestados en los {{so_latam_paises_total.val}} países de la región con variables de salarios y tecnologías.</p>
+          <p class="hub-desc">Dataset con {{so_latam_total.str}} desarrolladores encuestados en los {{so_latam_paises_total.val}} países de la región con variables de salarios y tecnologías. Licencia de Stack Overflow: ODbL 1.0 (la base) / DbCL 1.0 (los contenidos); detalle en «Licencias de los datos».</p>
         </div>
         <div class="hub-link">Descargar CSV →</div>
+      </a>
+
+      <a href="descargas/LEEME_Licencias.txt?v={{meta_version.str}}" download class="hub-card">
+        <div>
+          <div class="hub-icon">⚖️</div>
+          <h3 class="hub-name">Licencias de los datos (TXT)</h3>
+          <p class="hub-desc">Fuente, enlace, crédito y licencia de cada conjunto de datos que usa el estudio, y qué se publica de Get on Board.</p>
+        </div>
+        <div class="hub-link">Descargar →</div>
       </a>
 
       <a href="descargas/Explorador_Datasets_Consolidados.json?v={{meta_version.str}}" download class="hub-card">
@@ -3342,7 +3351,7 @@
               Contactar por Email (jmryanez@gmail.com)
             </a></li>
         <li><span style="color: var(--text-muted);">Ubicación: Santiago, Chile</span></li>
-        <li><a href="CHANGELOG.md" target="_blank" rel="noopener noreferrer">Registro de Cambios (Changelog v{{meta_version.str}})</a></li>
+        <li><a href="CHANGELOG.md?v={{meta_version.str}}" target="_blank" rel="noopener noreferrer">Registro de Cambios (Changelog v{{meta_version.str}})</a></li>
       </ul>
       <p style="margin-bottom: 0.5rem; color: #FFF; font-weight: 600;">
         Caso Práctico • Certificado Profesional de Análisis de Datos de Google
@@ -3424,7 +3433,7 @@
 
     async function cargarDatasets() {
       try {
-        const resp = await fetch('explorador_datasets.json');
+        const resp = await fetch('explorador_datasets.json?v={{meta_version.str}}');
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         DATASETS = await resp.json();
         n30Data = [...(DATASETS.paises_matrix || [])];
@@ -3614,25 +3623,39 @@
       });
     }
 
-    // Regla R96 (ronda 22): todas las descargas del explorador salen de una sola función. Copian las columnas de los
-    // datos publicados (incluida fuente_url); un dato vacío queda como celda vacía, nunca como 0 ni como «null».
-    function descargarCSV(filas, nombre) {
-      if (!filas || !filas.length) return;
-      const cols = Object.keys(filas[0]).filter(c => !['flag', 'motivos'].includes(c));
-      const esc = v => (v === null || v === undefined) ? '' : (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-      let csv = cols.join(',') + '\n';
-      filas.forEach(f => { csv += cols.map(c => esc(f[c])).join(',') + '\n'; });
-      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.setAttribute('href', url);
-      link.setAttribute('download', nombre);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    // Regla R96 (ronda 22) y ronda 24: todas las descargas del explorador salen de una sola función, que baja el CSV
+    // publicado en descargas/ y copia sus líneas tal cual (sin BOM ni reescritura). Con un filtro, copia el encabezado
+    // y las filas elegidas por su índice en el archivo, en el orden del archivo (el JSON del explorador tiene las
+    // mismas filas en el mismo orden que el CSV, regla R106). Los CSV publicados no traen campos multilínea.
+    async function descargarCSV(nombre, indices) {
+      try {
+        const resp = await fetch('descargas/' + nombre + '?v={{meta_version.str}}');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const texto = await resp.text();
+        let salida = texto;
+        if (Array.isArray(indices)) {
+          const lineas = texto.split('\n');
+          const total = texto.endsWith('\n') ? lineas.length - 2 : lineas.length - 1;
+          const orden = [...new Set(indices)].filter(i => Number.isInteger(i) && i >= 0 && i < total).sort((a, b) => a - b);
+          if (!orden.length) return;
+          salida = [lineas[0], ...orden.map(i => lineas[i + 1])].join('\n') + '\n';
+        }
+        const blob = new Blob([salida], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', nombre);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        console.error('No se pudo descargar ' + nombre + ':', err);
+      }
     }
     function exportN30CSV() {
-      descargarCSV((DATASETS.matriz_n30 || []).filter(m => n30Filtered.some(r => r.pais === m.pais)), 'Matriz_N30_19_Paises_LatAm.csv');
+      const filasN30 = DATASETS.matriz_n30 || [];
+      descargarCSV('Matriz_N30_19_Paises_LatAm.csv', filasN30.map((m, i) => n30Filtered.some(r => r.pais === m.pais) ? i : -1).filter(i => i >= 0));
     }
 
     // RENDER SALARIOS TABLE
@@ -3716,11 +3739,12 @@
     }
 
     function exportValCSV() {
-      descargarCSV(DATASETS.validacion_matrix, 'Matriz_Validacion_Integridad_Calidad.csv');
+      descargarCSV('Matriz_Validacion_Integridad_Calidad.csv', null);
     }
 
     function exportSalCSV() {
-      descargarCSV(salFiltered, 'Bandas_Salariales_y_Saltos_Seniority.csv');
+      const filasSal = DATASETS.salarios_saltos || [];
+      descargarCSV('Bandas_Salariales_y_Saltos_Seniority.csv', salFiltered.map(r => filasSal.indexOf(r)).filter(i => i >= 0));
     }
 
     // RENDER VALIDACION TABLE

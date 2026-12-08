@@ -23,7 +23,7 @@ Las 4 poblaciones se analizan **de forma estrictamente separada** (sin promediar
 
 ---
 
-*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Data Science Salaries 2024 (Kaggle)](https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0) • [INE, ESI 2025](https://www.ine.gob.cl/) • [Banco Central de Chile, Dólar Observado](https://www.bcentral.cl/).*
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Data Science Salaries 2024 (Kaggle)](https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0) • [INE, ESI 2025](https://www.ine.gob.cl/) (Instituto Nacional de Estadísticas de Chile) • [Banco Central de Chile, Dólar Observado](https://www.bcentral.cl/) (serie oficial al 2026-11-10).*
 
 ## Conclusiones Estratégicas del Negocio (Fase 6 • Actuar)
 
@@ -42,11 +42,11 @@ Bajo la regla única de publicación, las ofertas de Get on Board se presentan c
 *Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
 
 ### 3. Modalidad Laboral, Alcance y Comparación INE (P3)
-Medianas mensuales por modalidad en Get on Board: Presencial $2.250 USD (N=34), Híbrido $2.300 USD (N=103), Remoto Local $3.750 USD (N=45) y Remoto Total $2.600 USD (N=53). La mayor proporción de cargos Senior o Lead en remoto no explica toda la diferencia: dentro del grupo Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en una diferencia observada de +$975 USD (IC 95%: [$500, $1.600], concluyente). Modalidad y alcance no se pueden separar con estos datos, y no se sabe si las ofertas remotas admiten residentes en Chile. Frente a la mediana nacional del INE ESI 2025 ($680.000 CLP / $701 USD), los cargos Semi-Senior en Chile Local ($2.250 USD mediana) representan 3,21x la mediana del INE (+220,9% sobre ella).
+Medianas mensuales por modalidad en Get on Board: Presencial $2.250 USD (N=34), Híbrido $2.300 USD (N=103), Remoto Local $3.750 USD (N=45) y Remoto Total $2.600 USD (N=53). La mayor proporción de cargos Senior o Lead en remoto no explica toda la diferencia: dentro del grupo Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en una diferencia observada de +$975 USD (IC 95%: [$500, $1.600], concluyente). Modalidad y alcance no se pueden separar con estos datos, y no se sabe si las ofertas remotas admiten residentes en Chile. Frente a la mediana nacional del INE ESI 2025 ($680.000 CLP / $701 USD, convertida al Dólar Observado del Banco Central de Chile de $969,80 CLP/USD al 2026-11-10), los cargos Semi-Senior en Chile Local ($2.250 USD mediana) representan 3,21x la mediana del INE (+220,9% sobre ella).
 
 ![Modalidades vs INE y Causalidad](05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png)
 
-*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [INE, ESI 2025](https://www.ine.gob.cl/).*
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [INE, ESI 2025](https://www.ine.gob.cl/) (Instituto Nacional de Estadísticas de Chile) • [Banco Central de Chile, Dólar Observado](https://www.bcentral.cl/) (serie oficial al 2026-11-10).*
 
 ### 4. Posicionamiento Regional y Serie Temporal (P4)
 En Latinoamérica (Stack Overflow 2024, N ≥ 30), Uruguay registra la mayor mediana muestral ($6.416 USD, N=36). Chile ($3.064 USD, N=46) no muestra diferencias concluyentes frente a Argentina ($2.958 USD, N=124), México ($2.633 USD, N=164) y Colombia ($2.500 USD, N=83) (todos los intervalos de confianza bootstrap del 95% de las diferencias con Chile incluyen el 0). Brasil registra $2.020 USD (N=673) y Venezuela $1.000 USD (N=33). Por tamaño de empresa (Stack Overflow LatAm), la mediana mensual es $1.799 USD en empresas pequeñas (1-99 empleados) (N=622), $2.424 USD en empresas medianas (100-999 empleados) (N=342) y $2.785 USD en empresas grandes (1.000+ empleados) (N=343); es una asociación descriptiva, no un efecto calculado del tamaño. En Data Science Salaries (residentes en EE.UU.), la mediana pasó de $9.917 USD en 2020 (N=28 < 30) a $12.500 USD en 2023 (N=3.854) y $11.673 USD en 2024 (N=506).
@@ -92,7 +92,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   └── scripts/ (1 elementos)
 │       └── 02_descargar_getonboard.py (3,3 KB)
 ├── 03_Fase_Procesar_Process/ (3 elementos)
-│   ├── 03_Documentacion_Limpieza_y_Changelog.docx (45,4 KB)
+│   ├── 03_Documentacion_Limpieza_y_Changelog.docx (45,5 KB)
 │   ├── datos_limpios_processed/ (5 elementos)
 │   │   ├── DataScienceSalaries_2020_2024_20261111_v01_clean.csv (1.527,8 KB)
 │   │   ├── INE_ESI_2025_ReferenciaNacional_20261111_v01_clean.csv (0,7 KB)
@@ -148,36 +148,36 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   │   ├── sql_q14b_gob_salarios_estratificados_seniority_modalidad.csv (0,6 KB)
 │   │   └── sql_q15_gob_tecnologia_estratificada_seniority.csv (0,4 KB)
 │   ├── scripts/ (1 elementos)
-│   │   └── 04_analisis_estadistico_python.py (98,8 KB)
+│   │   └── 04_analisis_estadistico_python.py (99,1 KB)
 │   └── sql/ (1 elementos)
 │       └── 04_consultas_analisis.sql (23,5 KB)
 ├── 05_Fase_Compartir_Share/ (5 elementos)
-│   ├── 05_Diseno_Visual_Tableau_y_Presentacion.docx (50,0 KB)
-│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.210,8 KB)
-│   ├── Datos_Consolidados_Tableau_Public.xlsx (29,5 KB)
+│   ├── 05_Diseno_Visual_Tableau_y_Presentacion.docx (50,1 KB)
+│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.256,7 KB)
+│   ├── Datos_Consolidados_Tableau_Public.xlsx (29,8 KB)
 │   ├── scripts/ (1 elementos)
-│   │   └── 05_generar_visualizaciones_y_deck.py (93,4 KB)
+│   │   └── 05_generar_visualizaciones_y_deck.py (93,8 KB)
 │   └── visualizaciones/ (8 elementos)
-│       ├── 01_demanda_vs_adopcion_p1.png (554,6 KB)
-│       ├── 02_matriz_volumen_vs_salario_q11.png (699,4 KB)
-│       ├── 03_mapa_calor_tecnologias_mercado.png (622,3 KB)
-│       ├── 04_bandas_salariales_experiencia_p2.png (414,0 KB)
-│       ├── 05_modalidades_vs_ine_y_causalidad_p3_q12.png (487,3 KB)
-│       ├── 06_paises_latam_y_tamano_empresa_p4.png (485,7 KB)
-│       ├── 07_evolucion_dss_2020_2024_p4.png (420,5 KB)
-│       └── manifiesto_graficos.json (35,6 KB)
+│       ├── 01_demanda_vs_adopcion_p1.png (556,2 KB)
+│       ├── 02_matriz_volumen_vs_salario_q11.png (703,2 KB)
+│       ├── 03_mapa_calor_tecnologias_mercado.png (624,1 KB)
+│       ├── 04_bandas_salariales_experiencia_p2.png (418,0 KB)
+│       ├── 05_modalidades_vs_ine_y_causalidad_p3_q12.png (517,9 KB)
+│       ├── 06_paises_latam_y_tamano_empresa_p4.png (489,8 KB)
+│       ├── 07_evolucion_dss_2020_2024_p4.png (420,8 KB)
+│       └── manifiesto_graficos.json (36,2 KB)
 ├── 06_Fase_Actuar_Act/ (2 elementos)
 │   ├── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (45,6 KB)
-│   └── kaggle_notebook_portafolio.ipynb (709,7 KB)
+│   └── kaggle_notebook_portafolio.ipynb (732,2 KB)
 ├── apple-touch-icon.png (41,3 KB)
-├── CHANGELOG.md (47,4 KB)
+├── CHANGELOG.md (50,3 KB)
 ├── DATA_LICENSES.md (3,3 KB)
-├── descargas/ (11 elementos)
-│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.210,8 KB)
+├── descargas/ (12 elementos)
+│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.256,7 KB)
 │   ├── Bandas_Salariales_y_Saltos_Seniority.csv (2,2 KB)
-│   ├── Datos_Consolidados_Tableau_Public.xlsx (29,5 KB)
-│   ├── Datos_Limpios_Completos_GitHub.zip (292,0 KB)
-│   ├── Explorador_Datasets_Consolidados.json (38,0 KB)
+│   ├── Datos_Consolidados_Tableau_Public.xlsx (29,8 KB)
+│   ├── Datos_Limpios_Completos_GitHub.zip (292,9 KB)
+│   ├── Explorador_Datasets_Consolidados.json (38,1 KB)
 │   ├── kaggle_dataset/ (13 elementos)
 │   │   ├── DataScienceSalaries_2020_2024_20261111_v01_clean.csv (1.527,8 KB)
 │   │   ├── dataset-metadata.json (41,5 KB)
@@ -192,36 +192,37 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   │   ├── Matriz_N30_19_Paises_LatAm.csv (3,3 KB)
 │   │   ├── StackOverflow_LatAm_2024_20261111_v01_clean.csv (741,6 KB)
 │   │   └── StackOverflow_Tecnologias_2024_20261111_v01_clean.csv (2.675,1 KB)
-│   ├── kaggle_notebook_portafolio.ipynb (709,7 KB)
+│   ├── kaggle_notebook_portafolio.ipynb (732,2 KB)
 │   ├── LEEME_Celdas_Vacias.md (11,8 KB)
+│   ├── LEEME_Licencias.txt (1,8 KB)
 │   ├── Matriz_N30_19_Paises_LatAm.csv (3,3 KB)
-│   ├── Matriz_Validacion_Integridad_Calidad.csv (3,1 KB)
+│   ├── Matriz_Validacion_Integridad_Calidad.csv (3,2 KB)
 │   └── StackOverflow_LatAm_19_Paises_2024.csv (741,6 KB)
-├── DIARIO_DE_DATOS_BITACORA.docx (42,1 KB)
-├── explorador_datasets.json (38,0 KB)
+├── DIARIO_DE_DATOS_BITACORA.docx (42,2 KB)
+├── explorador_datasets.json (38,1 KB)
 ├── favicon-32x32.png (2,6 KB)
 ├── favicon-512x512.png (209,0 KB)
 ├── favicon.ico (0,9 KB)
 ├── favicon.png (576,2 KB)
-├── index.html (184,5 KB)
+├── index.html (186,9 KB)
 ├── LICENSE (1,1 KB)
-├── og_image_1200x630.png (103,7 KB)
+├── og_image_1200x630.png (103,3 KB)
 ├── README.md
 ├── requirements.txt (0,2 KB)
-└── scripts/ (16 elementos)
-    ├── actualizar_documentos_docx.py (6,7 KB)
+└── scripts/ (17 elementos)
+    ├── actualizar_documentos_docx.py (7,2 KB)
     ├── actualizar_index_html.py (4,9 KB)
     ├── actualizar_readme.py (4,6 KB)
     ├── celdas_vacias.json (21,2 KB)
     ├── celdas_vacias.py (4,1 KB)
-    ├── diccionario_columnas_kaggle.json (20,1 KB)
+    ├── diccionario_columnas_kaggle.json (20,5 KB)
     ├── ejecutar_todo.py (5,1 KB)
     ├── formato_dinero.py (3,0 KB)
-    ├── generar_descargas.py (31,0 KB)
+    ├── generar_descargas.py (31,5 KB)
     ├── generar_y_ejecutar_cuaderno.py (5,7 KB)
     ├── kaggle_descripcion_dataset.md (2,3 KB)
-    ├── kaggle_pagina_publicada.json (30,2 KB)
-    ├── kaggle_procedencia.json (1,1 KB)
+    ├── kaggle_pagina_publicada.json (33,0 KB)
+    ├── kaggle_procedencia.json (1,3 KB)
     ├── plantillas/ (10 elementos)
     │   ├── 01_Fase_Preguntar_Ask/ (2 elementos)
     │   │   ├── 01_Alcance_del_Trabajo_SOW.docx (41,5 KB)
@@ -236,11 +237,12 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     │   │   └── 05_Diseno_Visual_Tableau_y_Presentacion.docx (49,7 KB)
     │   ├── 06_Fase_Actuar_Act/ (1 elementos)
     │   │   └── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (45,2 KB)
-    │   ├── cuaderno_plantillas.json (26,4 KB)
+    │   ├── cuaderno_plantillas.json (26,6 KB)
     │   ├── DIARIO_DE_DATOS_BITACORA.docx (41,7 KB)
-    │   ├── index.html (181,3 KB)
-    │   └── README.md (12,4 KB)
-    ├── politica_publicacion.py (21,8 KB)
+    │   ├── index.html (182,8 KB)
+    │   └── README.md (12,5 KB)
+    ├── politica_publicacion.py (26,2 KB)
+    ├── tableau_textos_publicados.json (4,3 KB)
     └── validar_consistencia.py (8,5 KB)
 ```
 
@@ -275,4 +277,4 @@ python3 scripts/ejecutar_todo.py
 
 **Importante:** una descarga nueva no reproduce las cifras de Get on Board de este estudio: la API entrega solo las ofertas vigentes al día de la descarga y la limpieza conserva únicamente las publicadas entre el 2026-01-01 y el 2026-11-10. Para verificar el archivo original, su huella sha256 está en `DATA_LICENSES.md`. Stack Overflow, Data Science Salaries e INE vienen incluidos y se reproducen tal cual. Sin el archivo de Get on Board, el orquestador se detiene en el paso 1 porque todas las fases lo usan; para revisar las cifras publicadas sin descargar nada, el cuaderno de Kaggle trabaja solo con los agregados.
 
-*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Data Science Salaries 2024 (Kaggle)](https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0) • [INE, ESI 2025](https://www.ine.gob.cl/).*
+*Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Data Science Salaries 2024 (Kaggle)](https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0) • [INE, ESI 2025](https://www.ine.gob.cl/) (Instituto Nacional de Estadísticas de Chile).*

@@ -1,0 +1,21 @@
+LICENCIAS DE LOS DATOS - Mercado Tech Chile y LatAm 2024-2026 (versión 1.20.0)
+
+Cada archivo CSV trae en su columna fuente_url el enlace de las fuentes de sus filas.
+
+1. Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10)
+   Términos de la API pública de Get on Board: citar a Get on Board con un enlace y no ofrecer sus ofertas como dataset. Por eso solo se publican estadísticas agregadas; las ofertas individuales no se publican.
+
+2. Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)
+   Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. Atribución: Stack Exchange Inc., Annual Developer Survey 2024. Los derivados se comparten con ODbL 1.0.
+
+3. Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0)
+   Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. Atribución: Data Science Salaries 2024, Sazidul Islam (Kaggle), con datos de ai-jobs.net. Los derivados se comparten con ODbL 1.0.
+
+4. INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile)
+   Estadísticas oficiales del Estado de Chile: se usan solo los tabulados publicados, citando a la fuente institucional (Instituto Nacional de Estadísticas, ESI 2025).
+
+5. Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10)
+   Serie oficial de acceso público: se usa el Dólar Observado al 2026-11-10 citando al Banco Central de Chile.
+
+El código del repositorio usa la licencia MIT (archivo LICENSE). Esa licencia no cubre los datos: cada
+conjunto de datos sigue los términos de su fuente, como se indica arriba.

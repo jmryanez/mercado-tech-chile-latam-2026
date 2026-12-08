@@ -3,7 +3,6 @@
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/01_demanda_vs_adopcion_p1.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Demanda GOB",
@@ -320,7 +319,7 @@
       "textos": [
         "Solo 3 Tecnologías Superan el 20% de Demanda en Ofertas GOB: SQL (32,8%), AWS (30,0%) y Python (28,4%)",
         "Top 4 por categoría • Demanda en Get on Board (2026) vs. Adopción en Stack Overflow (2024) • Barras de error en pp",
-        "Fuente: Get on Board API v0 (01-ene a 10-nov-2026, zona America/Santiago, N=679) y Stack Overflow Survey 2024 (Chile N=133; LatAm 19 países N=3.074). Poblaciones separadas.\nFuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública.  Fuente de la encuesta: Stack Overflow Developer Survey 2024\n(https://survey.stackoverflow.co/2024/).",
+        "Fuente: Get on Board API v0 (01-ene a 10-nov-2026, zona America/Santiago, N=679) y Stack Overflow Survey 2024 (Chile N=133; LatAm 19 países N=3.074). Poblaciones separadas.\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/\n(ODbL 1.0 / DbCL 1.0).",
         "Meta ≥ 20% (Obj. Métrico #1)",
         "3,1%",
         "17,1%",
@@ -371,12 +370,12 @@
         "TypeScript  [LEN]",
         "Python  [LEN]",
         "SQL  [LEN]"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Salarios GOB",
@@ -492,7 +491,7 @@
       ],
       "textos": [
         "Cloud: medianas más altas en las ofertas, pero sin diferencia concluyente dentro de Senior + Lead",
-        "Tamaño de burbuja proporcional a N de salarios válidos (Q11A/B). Regla N ≥ 30 cumplida en todos los puntos. Líneas punteadas indican medianas calculadas de referencia. Panel A: Microsoft Azure\n(17,08%), Google Cloud (17,23%) y TypeScript (17,23%) se superponen (el punto marca el centro de cada burbuja). Panel B: Microsoft Azure (22,28%) y Google Cloud (22,74%) se superponen (el punto\nmarca el centro de cada burbuja).  Fuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública.  Fuente de la encuesta: Stack Overflow Developer Survey 2024\n(https://survey.stackoverflow.co/2024/).",
+        "Tamaño de burbuja proporcional a N de salarios válidos (Q11A/B). Regla N ≥ 30 cumplida en todos los puntos. Líneas punteadas indican medianas calculadas de referencia. Panel A: Microsoft Azure\n(17,08%), Google Cloud (17,23%) y TypeScript (17,23%) se superponen (el punto marca el centro de cada burbuja). Panel B: Microsoft Azure (22,28%) y Google Cloud (22,74%) se superponen (el punto\nmarca el centro de cada burbuja).  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "Meta ≥ 20%",
         "Python\n($2.600)",
         "AWS\n($2.850)",
@@ -554,12 +553,12 @@
         "$2.500",
         "$3.000",
         "$3.500"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/03_mapa_calor_tecnologias_mercado.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Tecnologías GOB",
@@ -684,7 +683,7 @@
       ],
       "textos": [
         "En vacantes remotas sin país declarado destacan AWS (34,9%) y SQL (29,9%), mientras en Chile Local predomina SQL (34,9%)",
-        "Mapa de calor (Curso 6, pág. 5). Poblaciones independientes sin suma conjunta: columnas GOB miden vacantes 2026 y columnas SO miden uso declarado en 2024. «no\npublicado»: celda de 1 a 4 ofertas, o la que permitiría deducirla restando del total.  Fuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública.\nFuente de la encuesta: Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
+        "Mapa de calor (Curso 6, pág. 5). Poblaciones independientes sin suma conjunta: columnas GOB miden vacantes 2026 y columnas SO miden uso declarado en 2024. «no\npublicado»: celda de 1 a 4 ofertas, o la que permitiría deducirla restando del total.  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).\nFuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "32,8%",
         "34,9%",
         "29,9%",
@@ -789,12 +788,12 @@
         "50%",
         "60%",
         "70%"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/04_bandas_salariales_experiencia_p2.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Bandas GOB",
@@ -845,7 +844,7 @@
       ],
       "textos": [
         "El salto a Senior + Lead en Get on Board (+60,7%) y a 10+ años en LatAm (+566,6%) ensancha la banda p25–p75",
-        "Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la\nmediana.  Fuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública.  Fuente de la encuesta: Stack Overflow Developer Survey 2024\n(https://survey.stackoverflow.co/2024/).",
+        "Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la\nmediana.  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "Med: $2.100\n(N=115)",
         "Med: $3.375\n(N=120)",
         "Salario Mensual USD (Barra = p25–p75 | Punto = Mediana)",
@@ -875,12 +874,12 @@
         "2-4 años",
         "5-9 años",
         "10+ años"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/) • INE, ESI 2025 (https://www.ine.gob.cl/) • Banco Central de Chile, Dólar Observado (https://www.bcentral.cl/).",
       "series": [
         {
           "nombre": "Modalidades GOB",
@@ -917,7 +916,7 @@
       ],
       "textos": [
         "Remoto Local: mediana $3.750 con 68,9% de cargos Senior o Lead",
-        "Dólar Observado del Banco Central de Chile (https://www.bcentral.cl/) al 2026-11-10 = $969,80 CLP/USD. Referencia INE ESI 2025 (https://www.ine.gob.cl/): $680.000 CLP/mes. Panel B: composición\npor seniority de cada modalidad (correlación no implica causalidad).  Fuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública.  Fuente de la encuesta: Stack Overflow\nDeveloper Survey 2024 (https://survey.stackoverflow.co/2024/).",
+        "Dólar Observado al 2026-11-10 = $969,80 CLP/USD; mediana nacional INE ESI 2025 = $680.000 CLP/mes. Fuentes: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al\n2026-11-10) • INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile). Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL\n1.0).",
         "Estratificación por Seniority (Q14): Senior + Lead Remoto sin país $3.800 (62) vs. Chile Local $2.825 (58)",
         "INE ESI 2025 ref.: $701 USD ($680.000 CLP)",
         "$1.146",
@@ -960,12 +959,12 @@
         "Híbrido",
         "Remoto Total",
         "Remoto Local"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0) • INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile) • Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10)."
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png",
       "usa_get_on_board": false,
-      "texto_fuente": "Fuentes: Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Países LatAm",
@@ -1074,7 +1073,7 @@
       ],
       "textos": [
         "Uruguay lidera; Chile ($3.064, N=46) no se distingue estadísticamente de Argentina, México y Colombia",
-        "Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N = 60. Barras de error: IC 95%\nbootstrap.  Fuente de la encuesta: Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
+        "Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N = 60. Barras de error: IC 95%\nbootstrap.  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "$1.000 (N=33)",
         "$2.020 (N=673)",
         "$2.500 (N=83)",
@@ -1123,12 +1122,12 @@
         "$2.000",
         "$3.000",
         "$4.000"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
       "archivo": "05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png",
       "usa_get_on_board": false,
-      "texto_fuente": "Fuentes: Data Science Salaries 2024 (Kaggle) (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries), Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0.",
       "series": [
         {
           "nombre": "Total EE.UU.",
@@ -1274,7 +1273,7 @@
       ],
       "textos": [
         "Data Science Salaries, residentes en EE.UU. (2020–2024): Serie\nAnual de Referencia",
-        "Fuente: Data Science Salaries 2024 (Kaggle) (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries), Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 /\nDbCL 1.0. Solo residentes en EE.UU., N=5.305. Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado,\ncomo exploratorios.",
+        "Fuente: Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 /\nDbCL 1.0). Solo residentes en EE.UU., N=5.305. Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado,\ncomo exploratorios.",
         "$9.917 (N<30)",
         "$11.667",
         "$12.008",
@@ -1301,12 +1300,12 @@
         "$12.000",
         "$14.000",
         "$16.000"
-      ]
+      ],
+      "texto_fuente": "Fuentes: Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0)."
     },
     {
       "archivo": "og_image_1200x630.png",
       "usa_get_on_board": true,
-      "texto_fuente": "Fuentes: Get on Board (https://www.getonbrd.com) • Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/).",
       "series": [
         {
           "nombre": "Métricas Portada",
@@ -1343,8 +1342,9 @@
         "N=1.341",
         "Salarios SO LatAm",
         "Manuel Yáñez Orellana  •  jmryanez.github.io",
-        "Fuentes: Get on Board (https://www.getonbrd.com) y Stack Overflow Developer Survey 2024 (https://survey.stackoverflow.co/2024/)"
-      ]
+        "Fuentes: Get on Board: https://www.getonbrd.com y Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/"
+      ],
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     }
   ]
 }

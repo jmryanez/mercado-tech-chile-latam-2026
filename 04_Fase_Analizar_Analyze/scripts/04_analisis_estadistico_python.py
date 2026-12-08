@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from politica_publicacion import (  # noqa: E402
     volcar_json,
+    N_MIN_CONTEO,
     CHILE_LOCAL,
     SEMI_SENIOR,
     SENIOR_LEAD,
@@ -788,7 +789,7 @@ def main() -> None:
 
     # Metadata
     cifras["meta_fecha_estudio"] = {"val": "2026-12-07", "str": "2026-12-07"}
-    cifras["meta_version"] = {"val": "1.19.0", "str": "1.19.0"}
+    cifras["meta_version"] = {"val": "1.20.0", "str": "1.20.0"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -1391,7 +1392,10 @@ def main() -> None:
     _conteo("so_latam_anulados_bajo_n", _st_so["latam_salarios_anulados_bajo"])
     _conteo("so_latam_anulados_alto_n", _st_so["latam_salarios_anulados_alto"])
     _conteo("so_latam_anulados_n", _st_so["latam_salarios_anulados_bajo"] + _st_so["latam_salarios_anulados_alto"])
-    _conteo("gob_salarios_anulados_n", n_gob_sal_anul)  # ronda 23: la matriz de validación da el número, no solo el texto
+    # Ronda 24: el conteo de salarios GOB anulados queda interno; si es menor que N_MIN_CONTEO se publica solo
+    # «menos de 5» (clave sin «val»: no es una cifra calculable sino un texto de supresión). Nunca un 1 a 4 de GOB.
+    _conteo("gob_salarios_anulados_n", n_gob_sal_anul)
+    cifras["gob_salarios_anulados_txt"] = {"str": f"menos de {N_MIN_CONTEO}" if n_gob_sal_anul < N_MIN_CONTEO else _fi(n_gob_sal_anul)}
     _conteo("so_latam_salario_no_valido_n", _st_so["latam_total"] - _st_so["latam_salarios_validos"])
     _conteo("so_latam_sin_tecnologias_n", _st_so["latam_sin_tecnologias"])
     for _k in ("so_paises_n30_n", "so_paises_bajo_n30_n", "so_latam_paises_total"):
@@ -1527,7 +1531,7 @@ def main() -> None:
         # un «salto» de Get on Board solo se publica entre grupos publicados (hacia «Senior + Lead»)
         salto_suelto = "salto" in k and k.startswith(("gob_", "pub_")) and "senior_lead" not in k and k != "pub_tot_salto_pct"
         # ofertas con sueldo antes de anular: junto a los válidos deja deducir el grupo (chico) de salarios anulados
-        antes_de_anular = k in ("gob_salarios_raw", "gob_pct_declara_salario", "gob_pct_sin_salario_publicado")
+        antes_de_anular = k in ("gob_salarios_raw", "gob_pct_declara_salario", "gob_pct_sin_salario_publicado", "gob_salarios_anulados_n")
         # Promedios de Get on Board (y su diferencia) nunca se publican: solo medianas
         antes_de_anular = antes_de_anular or k in ("gob_media_sin_dup", "gob_media_con_dup", "gob_sesgo_dup")
         if not es_suelto and not es_minmax and not nivel_fuera_de_cl and not salto_suelto and not antes_de_anular:

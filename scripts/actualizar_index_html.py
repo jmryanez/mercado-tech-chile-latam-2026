@@ -55,7 +55,7 @@ def render_texto(texto: str, cifras: dict) -> str:
 # las fuentes que nombra el propio bloque (registro único de scripts/politica_publicacion.py).
 MARCA_FUENTES = '<p class="vis-fuente" data-fuentes-auto></p>'
 UNIDADES = ("vis-card", "explorer-tab-pane", "pillar-card", "phase-card", "hero", "stats-strip", "hub-section", "rec-card")
-DETALLE = {c: f" ({v})" for c, v in CREDITO_FUENTE.items() if v and c in ("gob", "dss")}
+DETALLE = {c: f" ({v})" for c, v in CREDITO_FUENTE.items() if v}  # ronda 24: el mismo crédito que en todas las piezas
 
 
 def unidad_de(tag):

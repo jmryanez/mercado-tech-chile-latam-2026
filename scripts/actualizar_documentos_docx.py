@@ -18,7 +18,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from politica_publicacion import FUENTES, CREDITO_FUENTE, fuentes_en_texto  # noqa: E402
+from politica_publicacion import FUENTES, CREDITO_FUENTE, URL_FUENTE, cita_texto, exigir_urls_seguras, fuentes_en_texto  # noqa: E402
 PLANTILLAS_DIR = ROOT / "scripts" / "plantillas"
 CIFRAS_PATH = ROOT / "04_Fase_Analizar_Analyze" / "resumenes" / "cifras_oficiales.json"
 
@@ -93,8 +93,7 @@ def _parrafo_fuentes(doc, claves):
         h = OxmlElement("w:hyperlink"); h.set(qn("r:id"), rid)
         h.append(run(n, enlace=True))
         p.append(h)
-        cred = CREDITO_FUENTE.get(c, "")
-        p.append(run(f" ({u})" + (f", {cred}" if cred else "")))  # R105: nada pegado a la URL
+        p.append(run(f": {URL_FUENTE[c]} ({CREDITO_FUENTE[c]})"))  # R108: «: URL (crédito)», la URL seguida de un espacio
     p.append(run("."))
     return p
 
@@ -134,8 +133,13 @@ def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
     # Atribución que exigen los términos de la API pública de Get on Board (regla R42 del validador)
     textos = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]
     if any("Get on Board" in x for x in textos):
-        doc.add_paragraph("Fuente de las ofertas: Get on Board (https://www.getonbrd.com), API pública. Por los términos de "
+        doc.add_paragraph(f"Fuente de las ofertas: {cita_texto('gob', credito='API pública')}. Por los términos de "
                           "su API, este documento y el repositorio publican solo estadísticas agregadas de esas ofertas.")
+    # R108: ningún texto del documento (cuerpo, tablas, encabezados y pies) deja una URL con puntuación pegada
+    _todo = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]
+    for sec in doc.sections:
+        _todo += [p.text for p in sec.header.paragraphs] + [p.text for p in sec.footer.paragraphs]
+    exigir_urls_seguras("\n".join(_todo), f"docx {destino.name}")
     doc.core_properties.author = "Manuel Yáñez Orellana"
     destino.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(destino))

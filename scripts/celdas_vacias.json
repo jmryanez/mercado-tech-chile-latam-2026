@@ -1,7 +1,6 @@
 {
   "_explicacion": "Registro único de las celdas vacías de los datos publicados. Para cada columna con celdas vacías dice qué significan y en qué filas ocurren (condición sobre otras columnas de la misma fila, con la tabla leída como texto: empieza_con, no_empieza_con, igual_a, menor_que, combinadas con todas o alguna; null cuando ninguna columna publicada permite comprobarla). El script del Excel de Tableau lo escribe en la hoja LEEME_Poblaciones; el script de descargas lo agrega a la descripción de cada columna en Kaggle y escribe descargas/LEEME_Celdas_Vacias.md para los archivos de GitHub. Un mismo nombre de archivo tiene las mismas columnas en descargas/, en el zip de GitHub y en Kaggle. Si aparece una columna con celdas vacías que no esté aquí, los dos scripts se detienen y el validador externo (R37) rechaza.",
   "encabezado_tableau": "Celdas vacías: Tableau las muestra como NULL. No son datos perdidos: cada columna con celdas vacías tiene su motivo, explicado a continuación por hoja y columna.",
-  "numero_regla_tableau": "6",
   "tableau": {
     "P1_Tecnologias_Largo": {
       "moe_pp": {

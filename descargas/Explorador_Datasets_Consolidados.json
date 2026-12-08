@@ -552,12 +552,12 @@
       "tipo": "4. Coherencia de datos (Data consistency)",
       "fuentes_validadas": "Get on Board y Stack Overflow",
       "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
-      "descripcion": "Salario mínimo ≤ salario máximo en cada oferta e integridad referencial de las tablas 1:N; tipo de cambio único de referencia ($969,80 CLP/USD).",
+      "descripcion": "Salario mínimo ≤ salario máximo en cada oferta e integridad referencial de las tablas 1:N; tipo de cambio único de referencia: dólar observado BCCh de $969,80 CLP/USD al 2026-11-10.",
       "poblacion": "235 vacantes con salario GOB",
       "excluidos": "0 inconsistencias lógicas",
       "resultado": "100% de claves foráneas válidas",
       "impacto": "Las tablas largas (tecnologías) se unen sin filas huérfanas.",
-      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/"
+      "fuente_url": "https://www.getonbrd.com ; https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/"
     },
     {
       "tipo": "5. Estructura de datos (Data structure)",

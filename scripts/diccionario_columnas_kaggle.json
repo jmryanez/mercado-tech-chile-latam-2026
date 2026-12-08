@@ -95,7 +95,7 @@
     "cumple_n30": "Indica si el grupo tiene al menos 30 ofertas, regla práctica del estudio (booleano).",
     "fuente": "Fuente de los datos: Get on Board (texto).",
     "nota": "Nota metodológica del agregado (texto).",
-    "fuente_url": "Enlace a la plataforma de origen (https://www.getonbrd.com)."
+    "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_bandas_remoto_sin_pais.csv": {
     "__archivo__": "Bandas salariales (mediana, p25, p75) por nivel de seniority agrupado (Junior + Trainee + Semi-Senior, Senior + Lead) en ofertas remotas sin país declarado de Get on Board 2026. Los grupos con N < 15 publican solo su N; sin mínimos, máximos ni medias.",
@@ -109,7 +109,7 @@
     "cumple_n30": "Indica si el grupo tiene al menos 30 ofertas, regla práctica del estudio (booleano).",
     "fuente": "Fuente de los datos: Get on Board (texto).",
     "nota": "Nota metodológica del agregado (texto).",
-    "fuente_url": "Enlace a la plataforma de origen (https://www.getonbrd.com)."
+    "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_control_integridad.csv": {
     "__archivo__": "Control de la relación 1:N oferta–tecnología: registros únicos, filas expandidas y efecto de contar duplicados en la media salarial.",
@@ -118,7 +118,7 @@
     "filas_expandidas_1aN": "Filas que resultan al unir cada registro con sus tecnologías en una relación 1 a N (conteo). Muestra cuánto se multiplica la tabla.",
     "registros_sin_tecnologia_coalesce": "Registros sin ninguna tecnología declarada, que se conservan en la unión gracias a COALESCE (conteo).",
     "media_con_duplicacion_join_1aN": "Media salarial que resultaría si se calculara sobre las filas expandidas por la unión 1 a N (USD mensual). Se muestra solo para evidenciar el sesgo por duplicación; no es la media válida.",
-    "fuente_url": "Enlace a la plataforma de origen (https://www.getonbrd.com)."
+    "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_ic_diferencias.csv": {
     "__archivo__": "Intervalos bootstrap al 95% para diferencias de medianas salariales entre segmentos, con indicador de si la diferencia es concluyente.",
@@ -141,7 +141,7 @@
     "pct_senior_lead": "Porcentaje de las ofertas de la modalidad que piden nivel Senior o Lead (porcentaje).",
     "pct_junior_trainee_semi_senior": "Porcentaje de las ofertas de la modalidad que piden nivel Junior, Trainee o Semi-Senior (porcentaje). Suma 100 con pct_senior_lead.",
     "pct_alcance_remoto_global": "Porcentaje de las ofertas de la modalidad que pertenecen al alcance Remoto sin país declarado (porcentaje): 100 en Remoto Local y Remoto Total, 0 en Híbrido y Presencial.",
-    "fuente_url": "Enlace a la plataforma de origen (https://www.getonbrd.com)."
+    "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_modalidad_vs_ine.csv": {
     "__archivo__": "Medianas salariales por modalidad en Get on Board 2026 comparadas con la mediana nacional del INE ESI 2025 (comparación referencial: el INE es ingreso neto).",
@@ -159,7 +159,7 @@
     "nota": "Nota metodológica del segmento (texto).",
     "ratio_mediana_vs_ine_esi_2025": "Mediana del segmento dividida por la mediana nacional de ingresos del INE ESI 2025 expresada en USD (veces). El INE mide ingreso líquido de todos los ocupados, por lo que es una referencia, no un comparable directo.",
     "brecha_pct_vs_ine_esi_2025": "Cuánto supera la mediana del segmento a la mediana del INE ESI 2025, calculado como (razón − 1) × 100 (porcentaje).",
-    "fuente_url": "Enlace a la plataforma de origen (https://www.getonbrd.com)."
+    "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_tecnologias.csv": {
     "__archivo__": "Por tecnología: porcentaje de ofertas de Get on Board 2026 que la piden y porcentaje de desarrolladores que la usan según Stack Overflow 2024 (Chile y Latinoamérica). Solo grupos con N ≥ 5.",
@@ -178,6 +178,6 @@
     "pct_gob_remoto": "Porcentaje de las ofertas remotas sin país declarado de Get on Board 2026 que mencionan la tecnología (porcentaje).",
     "moe95_pp_chile": "Margen de error al 95% de la adopción en Chile (puntos porcentuales).",
     "moe95_pp_latam": "Margen de error al 95% de la adopción en LatAm (puntos porcentuales).",
-    "fuente_url": "Enlace a la plataforma de origen (https://www.getonbrd.com)."
+    "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   }
 }

@@ -269,7 +269,7 @@ def generar_explorador_y_descargas():
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
             "descripcion": f"Ventana de publicación 2026-01-01 a 2026-11-10; piso salarial propio de {_c('salario_min_filtro_usd')} USD mensuales en GOB; salarios anuales entre {_c('so_filtro_anual_min_usd')} y {_c('so_filtro_anual_max_usd')} USD en SO LatAm.",
             "poblacion": f"{_c('so_latam_total')} SO LatAm / {_c('gob_total_scope')} GOB",
-            "excluidos": f"{_c('gob_salarios_anulados_n')} salarios GOB bajo el piso anulados / {n_so_sal_raw - int(redondear(_c('so_latam_salarios_validos', 'val'), 0))} respuestas SO fuera del rango anual",
+            "excluidos": f"{_c('gob_salarios_anulados_txt')} salarios GOB bajo el piso anulados / {n_so_sal_raw - int(redondear(_c('so_latam_salarios_validos', 'val'), 0))} respuestas SO fuera del rango anual",
             "resultado": f"{_c('gob_salarios_validos')} salarios válidos GOB / {_c('so_latam_salarios_validos')} salarios válidos SO (de {_miles(n_so_sal_raw)})",
             "impacto": "Los valores imposibles no entran a las medianas.",
         },
@@ -287,7 +287,7 @@ def generar_explorador_y_descargas():
             "tipo": "4. Coherencia de datos (Data consistency)",
             "fuentes_validadas": "Get on Board y Stack Overflow",
             "ambito": "🇨🇱 Chile & 🌎 19 Países LatAm",
-            "descripcion": f"Salario mínimo ≤ salario máximo en cada oferta e integridad referencial de las tablas 1:N; tipo de cambio único de referencia ({_c('dolar_observado_bcch')} CLP/USD).",
+            "descripcion": f"Salario mínimo ≤ salario máximo en cada oferta e integridad referencial de las tablas 1:N; tipo de cambio único de referencia: dólar observado BCCh de {_c('dolar_observado_bcch')} CLP/USD al 2026-11-10.",
             "poblacion": f"{_c('gob_salarios_validos')} vacantes con salario GOB",
             "excluidos": "0 inconsistencias lógicas",
             "resultado": "100% de claves foráneas válidas",
@@ -375,6 +375,9 @@ def generar_explorador_y_descargas():
 
     # 1.G Empaquetar Datos_Limpios_Completos_GitHub.zip (solo para GitHub; no es un dataset de Kaggle)
     zip_path = DESC_DIR / "Datos_Limpios_Completos_GitHub.zip"
+    from politica_publicacion import texto_licencias
+    _licencias = texto_licencias(_c("meta_version"))
+    (DESC_DIR / "LEEME_Licencias.txt").write_text(_licencias, encoding="utf-8")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for fname in [
             "StackOverflow_LatAm_2024_20261111_v01_clean.csv",
@@ -385,6 +388,8 @@ def generar_explorador_y_descargas():
             zf.write(CLEAN_DIR / fname, arcname=fname)
         zf.write(DESC_DIR / "Matriz_N30_19_Paises_LatAm.csv", arcname="Matriz_N30_19_Paises_LatAm.csv")
         zf.write(RES_DIR / "resumen_ic_diferencias.csv", arcname="resumen_ic_diferencias.csv")
+        # Ronda 24: las licencias viajan con los datos (ODbL exige avisarla junto a los derivados)
+        zf.writestr("LEEME_Licencias.txt", _licencias)
 
     # 1.G-bis Celdas vacías de los archivos de GitHub: se comprueban contra scripts/celdas_vacias.json y se explican
     # en descargas/LEEME_Celdas_Vacias.md (el mismo registro explica el Excel de Tableau y las columnas de Kaggle)
@@ -529,18 +534,15 @@ def generar_paquete_kaggle():
     # Procedencia que muestra la página de Kaggle (Provenance: Sources y Collection Methodology). La API de Kaggle no la
     # recibe: se escribe aquí desde el registro único de fuentes y se copia a la página; la regla R100 compara la
     # captura de la página con este archivo (ronda 22: la página atribuía Data Science Salaries a foorilla / CC0).
-    from politica_publicacion import FUENTES, CREDITO_FUENTE, cita_texto
+    # R108 (ronda 24): un solo productor de texto plano (renglon_texto), con la URL seguida de un espacio
+    from politica_publicacion import CREDITO_FUENTE, renglon_texto, exigir_urls_seguras
     _det = {"so": "Stack Overflow Annual Developer Survey 2024", "dss": "Data Science Salaries 2024, de Sazidul Islam en Kaggle",
-            "ine": "INE Chile, Encuesta Suplementaria de Ingresos 2025", "gob": "Get on Board, API pública"}
-    _fuentes = []
-    for c, _n, u, _rx, _fs in FUENTES:
-        if c not in _det:
-            continue
-        cred = {"gob": "solo como estadísticas agregadas", "dss": "con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0",
-                "so": CREDITO_FUENTE["so"], "ine": "cita de la fuente oficial"}[c]
-        _fuentes.append(cita_texto(c, nombre=_det[c], credito=cred))  # R105: la URL sola entre paréntesis
+            "ine": "INE Chile, Encuesta Suplementaria de Ingresos 2025", "gob": "Get on Board, API pública",
+            "bcch": "Banco Central de Chile, Dólar Observado"}
+    _cred = {"gob": "solo como estadísticas agregadas", "dss": "con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0",
+             "so": CREDITO_FUENTE["so"], "ine": CREDITO_FUENTE["ine"], "bcch": CREDITO_FUENTE["bcch"]}
     procedencia = {
-        "fuentes": "; ".join(_fuentes) + ".",
+        "fuentes": renglon_texto(set(_det), prefijo="", nombres=_det, creditos=_cred),
         "metodologia": ("Las ofertas de Get on Board se descargaron de su API pública con corte 2026-11-10; la encuesta de "
                         "Stack Overflow y la tabla del INE se descargaron de sus sitios oficiales, y Data Science Salaries, "
                         "del dataset de Sazidul Islam en Kaggle. Un pipeline reproducible en Python limpia los datos, "
@@ -549,6 +551,8 @@ def generar_paquete_kaggle():
                         "(grupos con N ≥ 5; los grupos con N < 15 publican solo su N; sin mínimos ni máximos). Código y registro de cambios: "
                         "https://github.com/jmryanez/mercado-tech-chile-latam-2026"),
     }
+    for _k, _t in procedencia.items():
+        exigir_urls_seguras(_t, f"procedencia de Kaggle ({_k})")
     with open(BASE_DIR / "scripts" / "kaggle_procedencia.json", "w", encoding="utf-8") as f:
         volcar_json(procedencia, f)
 
