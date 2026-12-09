@@ -1,7 +1,7 @@
 {
   "_que_es": "Textos y enlaces (href) de las 2 pestañas publicadas del tablero de Tableau Public, leídos de las vistas públicas (.tab-textRegion).",
-  "capturado": "2026-12-07, después de publicar el libro con los textos corregidos de la versión 1.20.0; la huella sha256 de cada pestaña (json.dumps({textos, hrefs}) compacto) se calculó en la propia página y coincide con esta captura.",
-  "version_estudio": "1.20.0",
+  "capturado": "2026-12-09, con Claude in Chrome y sin iniciar sesión en Tableau, en las vistas públicas (…/1_Brechadehabilidadesysalarios?:showVizHome=no y …/2_ExperienciamodalidadymapaLatAm?:showVizHome=no) del libro republicado para la versión 1.21.0. Textos: innerText.trim() de cada .tab-textRegion no vacío, en el orden del DOM (4 en la pestaña 1 y 6 en la pestaña 2); enlaces: getAttribute('href') de los <a> de esas regiones. Para sacarlos de la página se reemplazaron «=», «?», «://» y los espacios duros (U+00A0) por fichas que luego se decodificaron en Python; la huella sha256 de JSON.stringify({textos, hrefs}) de cada pestaña, calculada en la propia página, es igual a la de json.dumps(…, ensure_ascii=False, separators=(',', ':')) de lo reconstruido (pestaña 1: f4dbdd8c4f859edbba9aa4ecd5d41ddb0d149076fd01d15386a8efddc13fbf73; pestaña 2: bf18fbcf20c42faaf4ed3b6ec5f9b1d57d1b4a00cd33b6326091d677a69c0d41). La leyenda de la pestaña 2 se leyó aparte (.tabLegendTitle «Nivel agrupado», .tabLegendItemLabel «Junior + Trainee + Semi-Senior» y «Senior + Lead»); no forma parte de la huella.",
+  "version_estudio": "1.21.0",
   "vistas": {
     "1": "https://public.tableau.com/views/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios",
     "2": "https://public.tableau.com/views/MercadoTechChileyLatAm2024-2026/2_ExperienciamodalidadymapaLatAm"
@@ -9,14 +9,14 @@
   "pestanas": {
     "1": [
       "1. Demanda, adopción y salarios por tecnología",
-      "679 ofertas Get on Board 2026 (235 con sueldo válido)  |  3.074 desarrolladores Stack Overflow LatAm 2024 (133 en Chile)  |  3 tecnologías superan el 20% de la demanda: SQL 32,84%, AWS 30,04%, Python 28,42%  |  Chile, mediana Stack Overflow: $3.064 USD/mes (N=46)\nFuentes: Get on Board: https://www.getonbrd.com (ofertas publicadas, corte 10-11-2026) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0). Las poblaciones no se mezclan ni se promedian entre sí. Tipo de cambio: Dólar Observado al 10-11-2026 = $969,80 CLP/USD; fuente: Banco Central de Chile: https://www.bcentral.cl/ (serie oficial al 2026-11-10). Autor: Manuel Yáñez Orellana.",
+      "679 ofertas Get on Board 2026 (235 con sueldo válido)  |  3.074 desarrolladores Stack Overflow LatAm 2024 (133 en Chile)  |  3 tecnologías superan el 20% de la demanda: SQL 32,84%, AWS 30,04%, Python 28,42%  |  Chile, mediana Stack Overflow: $3.064 USD/mes (N=46)\nFuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0). Las poblaciones no se mezclan ni se promedian entre sí. Tipo de cambio: Dólar Observado al 2026-11-10 = $969,80 CLP/USD; fuente: Banco Central de Chile: https://www.bcentral.cl/ (serie oficial al 2026-11-10). Autor: Manuel Yáñez Orellana.",
       "Demanda en ofertas vs. adopción entre desarrolladores (%)\n\nSolo SQL, AWS y Python superan la meta del 20% de las ofertas de Get on Board 2026 (línea vertical; la meta aplica solo a la demanda en ofertas). Stack Overflow 2024 mide uso entre encuestados.",
       "Salario mensual mediano por tecnología (USD)\n\nCloud muestra medianas mayores, pero la diferencia no es concluyente. Cada fuente se lee por separado."
     ],
     "2": [
       "2. Experiencia, modalidad y mapa LatAm",
-      "Fuentes: Get on Board: https://www.getonbrd.com (ofertas publicadas, corte 10-11-2026) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0) • Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0; solo residentes en EE.UU.). Cada fuente se grafica por separado; no se mezclan ni se promedian entre sí. N menor a 30 = exploratorio. Autor: Manuel Yáñez Orellana.",
-      "Bandas salariales P25-P75 por experiencia (USD mensuales)\n\nGet on Board: de Junior, Trainee o Semi-Senior a Senior o Lead la mediana sube de $2.100 a $3.375 (+60,7%). Cada barra es el rango entre P25 y P75 (no parte de cero); la etiqueta es la mediana. Grupos con N < 30 son exploratorios.",
+      "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0) • Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0; solo residentes en EE.UU.). Cada fuente se grafica por separado; no se mezclan ni se promedian entre sí. N menor a 30 = exploratorio. Autor: Manuel Yáñez Orellana.",
+      "Bandas salariales P25-P75 por experiencia (USD mensuales)\n\nGet on Board: de Junior + Trainee + Semi-Senior a Senior + Lead la mediana sube de $2.100 a $3.375 (+60,7%). Cada barra es el rango entre P25 y P75 (no parte de cero); la etiqueta es la mediana. Grupos con N < 30 son exploratorios.",
       "Seniority de las ofertas según modalidad (Get on Board 2026)\n\nRemoto Local tiene la mayor proporción de cargos Senior o Lead (68,9%). No se calculó cuánto de la diferencia explica esa composición; entre cargos Senior o Lead, las ofertas remotas sin país declarado tienen una mediana US$975 mayor que Chile Local (IC 95%: US$500 a US$1.600, concluyente).",
       "Salario mensual mediano por país (USD), Stack Overflow LatAm 2024\n\nRótulo y escala de color solo para los países con N ≥ 30 salarios válidos (si un rótulo no cabe, el valor está en la descripción emergente); los países en celeste pálido tienen N < 30 y son exploratorios. Fuente: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0). Autor: Manuel Yáñez Orellana.",
       "Tabla complementaria: N y cuartiles del salario mensual (USD)\n\nGet on Board se publica sin mínimos ni máximos para no exponer ofertas individuales. Sus 2 grupos suman las 235 ofertas con sueldo válido."
@@ -36,5 +36,5 @@
     ]
   },
   "como_se_calcula_el_sha": "sha256 de json.dumps({'pestanas': ..., 'hrefs': ...}, ensure_ascii=False, separators=(',', ':'), sort_keys=True)",
-  "sha256_captura": "6331d2e338417d99e3be11db7e2fb91515d02887d31cdac7bffb14528a72a1af"
+  "sha256_captura": "51aa9f4ad307d5ce0b69e00db9ea3f33c0d80dbb746c7501d9e065ca2c9170c3"
 }

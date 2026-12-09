@@ -23,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from politica_publicacion import (  # noqa: E402
     volcar_json,
     N_MIN_CONTEO,
+    N_MIN_INFERENCIA,
+    motivo_vacio,
     CHILE_LOCAL,
     SEMI_SENIOR,
     SENIOR_LEAD,
@@ -622,10 +624,19 @@ def main() -> None:
 
     df_pub_diff = pd.DataFrame(pub_rows)
     # Método: bootstrap con remuestreo independiente de cada grupo (no pareado). En «tecnología − SQL» una misma oferta
-    # puede pedir ambas tecnologías, así que los grupos no son independientes y el intervalo es solo aproximado.
+    # puede pedir ambas tecnologías, así que los grupos no son independientes y el intervalo sería solo aproximado.
     df_pub_diff["metodo"] = df_pub_diff["comparacion"].map(
         lambda c: "Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
         if "− SQL" in c else "Bootstrap independiente por grupo")
+    # Ronda 25 (bloqueante B2 de la cuarta auditoría de cierre): la regla N ≥ 30 del estudio (la misma de la matriz de
+    # países) vale para toda inferencia. Si algún grupo de la comparación tiene N < 30, se publica solo la diferencia
+    # observada, como exploratoria: sin intervalo (ic95_* vacíos), sin lectura concluyente / no concluyente
+    # (concluyente vacía) y con el motivo en «metodo». Los vacíos están explicados en scripts/celdas_vacias.json.
+    _sin_ic = df_pub_diff[["n_grupo_a", "n_grupo_b"]].min(axis=1) < N_MIN_INFERENCIA
+    df_pub_diff.loc[_sin_ic, ["ic95_inf_usd", "ic95_sup_usd"]] = np.nan
+    df_pub_diff["concluyente"] = df_pub_diff["concluyente"].astype(object).where(~_sin_ic, None)
+    # el motivo es el mismo de la matriz de países y del explorador (motivo_vacio): «No se calcula: N < 30»
+    df_pub_diff.loc[_sin_ic, "metodo"] = motivo_vacio("ic95_inf_usd", df_pub_diff.loc[_sin_ic, ["n_grupo_a", "n_grupo_b"]].min(axis=1).min(), False)
     escribir_csv_publico(df_pub_diff, RES_DIR / "resumen_pub_ic_diferencias.csv")
     escribir_csv_publico(df_pub_diff, RES_DIR / "resumen_ic_diferencias.csv")
 
@@ -788,8 +799,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-07", "str": "2026-12-07"}
-    cifras["meta_version"] = {"val": "1.20.0", "str": "1.20.0"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-08", "str": "2026-12-08"}
+    cifras["meta_version"] = {"val": "1.21.0", "str": "1.21.0"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -815,6 +826,10 @@ def main() -> None:
     n_gob_con_tech = int(vac["menciona_tecnologia_flag"].sum())
 
     cifras["gob_total_raw"] = {"val": n_gob_raw, "str": _fi(n_gob_raw)}
+    # Ronda 25: DATA_LICENSES.md se genera desde el registro y publica el nombre y la huella del archivo original
+    # (no son cifras de datos: textos de identificación del archivo, que la fase 3 calcula al leerlo)
+    cifras["gob_crudo_archivo"] = {"str": str(m_f3["st_gob"]["raw_archivo"])}
+    cifras["gob_crudo_sha256"] = {"str": str(m_f3["st_gob"]["raw_sha256"])}
     cifras["gob_total_scope"] = {"val": n_gob_scope, "str": _fi(n_gob_scope)}
     cifras["gob_salarios_raw"] = {"val": n_gob_sal_raw, "str": _fi(n_gob_sal_raw)}
     cifras["gob_salarios_validos"] = {"val": n_gob_sal_val, "str": _fi(n_gob_sal_val), "n_str": f"N={_fi(n_gob_sal_val)}"}

@@ -1,9 +1,11 @@
 {
   "cifras_oficiales_resumen": {
-    "meta_fecha_estudio": "2026-12-07",
-    "meta_version": "1.20.0",
+    "meta_fecha_estudio": "2026-12-08",
+    "meta_version": "1.21.0",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
+    "gob_crudo_archivo": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json",
+    "gob_crudo_sha256": "67748ef05044231faf17780abc2ee67cc35d4a0e079e3a7e50d59deef4312635",
     "gob_total_scope": "679",
     "gob_salarios_validos": "235",
     "gob_chile_local_total": "401",
@@ -1914,38 +1916,38 @@
     {
       "comparacion": "AWS − SQL (Senior + Lead GOB)",
       "diferencia_observada_usd": 675.0,
-      "ic95_inf_usd": -275.0,
-      "ic95_sup_usd": 1275.0,
-      "concluyente": false,
+      "ic95_inf_usd": null,
+      "ic95_sup_usd": null,
+      "concluyente": null,
       "n_grupo_a": 42,
       "n_grupo_b": 28,
       "etiqueta": "exploratorio (N < 30)",
       "fuente_url": "https://www.getonbrd.com",
-      "metodo": "Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
+      "metodo": "No se calcula: N < 30"
     },
     {
       "comparacion": "Microsoft Azure − SQL (Senior + Lead GOB)",
       "diferencia_observada_usd": 675.0,
-      "ic95_inf_usd": -250.0,
-      "ic95_sup_usd": 1400.0,
-      "concluyente": false,
+      "ic95_inf_usd": null,
+      "ic95_sup_usd": null,
+      "concluyente": null,
       "n_grupo_a": 25,
       "n_grupo_b": 28,
       "etiqueta": "exploratorio (N < 30)",
       "fuente_url": "https://www.getonbrd.com",
-      "metodo": "Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
+      "metodo": "No se calcula: N < 30"
     },
     {
       "comparacion": "Google Cloud − SQL (Senior + Lead GOB)",
       "diferencia_observada_usd": 675.0,
-      "ic95_inf_usd": -725.0,
-      "ic95_sup_usd": 1275.0,
-      "concluyente": false,
+      "ic95_inf_usd": null,
+      "ic95_sup_usd": null,
+      "concluyente": null,
       "n_grupo_a": 27,
       "n_grupo_b": 28,
       "etiqueta": "exploratorio (N < 30)",
       "fuente_url": "https://www.getonbrd.com",
-      "metodo": "Bootstrap independiente por grupo; los grupos comparten ofertas, intervalo aproximado"
+      "metodo": "No se calcula: N < 30"
     }
   ],
   "q14_estratificacion": [

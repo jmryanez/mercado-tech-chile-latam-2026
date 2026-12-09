@@ -25,6 +25,7 @@ import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
 import matplotlib.ticker as mtick
 from matplotlib.ticker import FuncFormatter
 import numpy as np
@@ -32,9 +33,9 @@ import pandas as pd
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from politica_publicacion import volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, cita_texto, renglon_texto, exigir_urls_seguras, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
+from politica_publicacion import patron_bcch, volcar_json, FUENTES, CREDITO_FUENTE, NOMBRE_FUENTE, cita_texto, renglon_texto, exigir_urls_seguras, SENIOR_LEAD, RESTO, URL_DSS, URL_FUENTE, URL_GOB, URL_SO, sellar_fuentes, suprimir_n_menor  # noqa: E402
 import celdas_vacias  # noqa: E402
-from formato_dinero import dinero, numero  # noqa: E402
+from formato_dinero import dinero, numero, redondear  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyBboxPatch
 
@@ -61,6 +62,13 @@ GRAY_DARK = "#334155"
 GRAY_MID = "#64748B"
 GRAY_LIGHT = "#CBD5E1"
 BG_PANEL = "#F8FAFC"
+# Ronda 25 (revisión del plan, corrección 13): el naranja y el verde azulado de la paleta Okabe-Ito sirven para barras,
+# líneas y bordes, pero como TEXTO sobre fondo claro no llegan al contraste mínimo WCAG AA de 4,5:1 (naranja 3,87;
+# verde azulado 3,42). Todo texto sobre fondo claro usa estas variantes oscuras del mismo tono (≥ 5:1 sobre blanco y
+# sobre BG_PANEL); el validador externo (R117) mide el contraste del texto en el PDF y en og_image.
+ORANGE_TEXTO = "#B34700"
+TEAL_TEXTO = "#00785A"
+COLOR_TEXTO = {ORANGE: ORANGE_TEXTO, TEAL: TEAL_TEXTO}
 
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial", "Helvetica"]
@@ -113,7 +121,7 @@ def estilizar_ejes(ax, grid_axis: str = "x") -> None:
     ax.set_axisbelow(True)
 
 
-FUENTE_GOB = f"Fuente de las ofertas: {cita_texto('gob', credito='API pública')}."
+FUENTE_GOB = f"Fuente de las ofertas: {cita_texto('gob')}."  # ronda 25: el crédito del registro, con el corte
 URL_TABLEAU = "https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios"
 URL_SITIO = "https://jmryanez.github.io/mercado-tech-chile-latam-2026/"
 FUENTE_SO = f"Fuente de la encuesta: {cita_texto('so')}."
@@ -205,7 +213,7 @@ def _cajas_texto(fig):
 # diapositiva con datos de una fuente lleva su enlace (regla R76, ronda 20)
 # R108 (ronda 24): la cita sale del registro único (cita_texto), con la URL seguida de un espacio
 _FUENTES_DIAPO = [
-    ("gob", r"Get on Board|\bGOB\b", cita_texto("gob", credito="API pública")),
+    ("gob", r"Get on Board|\bGOB\b", cita_texto("gob")),
     ("so", r"Stack Overflow|\bSO\b", cita_texto("so")),
     ("dss", r"Data Science Salaries|\bDSS\b", cita_texto("dss")),
     ("ine", r"\bINE\b", cita_texto("ine")),
@@ -239,6 +247,7 @@ def envolver_lineas(t: str, width: int = 70, **kw) -> list:
 
 
 FUENTES_PNG = {}  # fuentes que nombra cada PNG (las hereda la diapositiva que lo incrusta)
+CAJAS_OG = []  # cajas de texto de og_image (regla R117 del validador: contraste medido en la imagen)
 TEXTOS_FIG = {}  # todos los textos dibujados en cada PNG (regla R98: cada monto escrito debe salir de los datos publicados)
 
 
@@ -262,7 +271,11 @@ def fuentes_en_texto(fig) -> set:
     textos = " ".join(t.get_text() for a in [fig] + fig.axes for t in a.texts)
     textos += " " + " ".join(a.get_title() + " " + a.get_xlabel() + " " + a.get_ylabel() + " " +
                              " ".join(tl.get_text() for tl in a.get_yticklabels()) for a in fig.axes)
-    return {clave for clave, rx, _ in _FUENTES_DIAPO if re.search(rx, textos)}
+    claves = {clave for clave, rx, _ in _FUENTES_DIAPO if re.search(rx, textos)}
+    # Ronda 25 (B1): el Banco Central se cita donde se convierte moneda, con el mismo patrón del registro único
+    if re.search(patron_bcch(), textos.lower()):
+        claves.add("bcch")
+    return claves
 
 
 def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
@@ -460,7 +473,7 @@ def fig_01_demanda_vs_adopcion() -> Path:
     ax.barh(y - h, df["so_lat"], height=h, color=AMBER, alpha=0.9, label=f"Uso declarado LatAm SO 2024 (N={CIFRAS['so_latam_total']['str']})", zorder=3)
 
     ax.axvline(20.0, color=ORANGE, linestyle="--", linewidth=1.6, zorder=4)
-    ax.text(20.7, len(df) - 0.25, f"Meta ≥ {META_STR} (Obj. Métrico #1)", color=ORANGE, fontsize=9, fontweight="bold")
+    ax.text(20.7, len(df) - 0.25, f"Meta ≥ {META_STR} (Obj. Métrico #1)", color=ORANGE_TEXTO, fontsize=9, fontweight="bold")
 
     for i, val in enumerate(df["gob"]):
         ax.text(
@@ -730,7 +743,7 @@ def fig_04_bandas_experiencia() -> Path:
 
     cl_med = float(CIFRAS["so_chile_salario_mediano"]["val"])
     ax2.axvline(cl_med, color=ORANGE, linestyle="--", linewidth=1.5, zorder=4)
-    ax2.text(cl_med + 120, 1.48, f"Mediana Chile SO\n{dinero(cl_med)} (N={CIFRAS['so_chile_salarios_validos']['str']})", color=ORANGE, fontsize=8.3, fontweight="bold", zorder=6, bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92))
+    ax2.text(cl_med + 120, 1.48, f"Mediana Chile SO\n{dinero(cl_med)} (N={CIFRAS['so_chile_salarios_validos']['str']})", color=ORANGE_TEXTO, fontsize=8.3, fontweight="bold", zorder=6, bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92))
     ax2.set_yticks(range(4))
     ax2.set_yticklabels(so_order, fontsize=9.2, fontweight="bold", color=GRAY_DARK)
     ax2.set_xlim(0, ax2.dataLim.x1 * 1.22)
@@ -900,7 +913,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
     ax.barh(range(len(paises)), paises["mediana_usd"], color=cols_p, height=0.6, zorder=3, xerr=xerr, capsize=3.5, error_kw=dict(ecolor=NAVY, lw=1.2, capthick=1.2))
     for i, r in paises.iterrows():
         offset_x = xerr[1][i] + 130
-        ax.text(r["mediana_usd"] + offset_x, i, f"{dinero(r['mediana_usd'])} (N={r['n']})", va="center", fontsize=8.0, fontweight="bold", color=ORANGE if r["pais"] == "Chile" else GRAY_DARK)
+        ax.text(r["mediana_usd"] + offset_x, i, f"{dinero(r['mediana_usd'])} (N={r['n']})", va="center", fontsize=8.0, fontweight="bold", color=ORANGE_TEXTO if r["pais"] == "Chile" else GRAY_DARK)
     ax.set_yticks(range(len(paises)))
     ax.set_yticklabels(paises["pais"], fontsize=9.2, fontweight="bold", color=GRAY_DARK)
     ax.set_xlim(0, ax.dataLim.x1 * 1.25)
@@ -952,7 +965,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
     estilizar_ejes(ax2, "y")
 
     fig.suptitle(
-        f"Uruguay lidera; Chile ({CIFRAS['so_chile_salario_mediano']['str']}, N={CIFRAS['so_chile_salarios_validos']['str']}) no se distingue estadísticamente de Argentina, México y Colombia",
+        f"Uruguay lidera; Chile ({CIFRAS['so_chile_salario_mediano']['str']}, N={CIFRAS['so_chile_salarios_validos']['str']}) no muestra diferencias concluyentes con Argentina, México y Colombia",
         fontsize=11.2,
         fontweight="bold",
         color=NAVY,
@@ -1073,7 +1086,7 @@ def generar_og_image() -> Path:
     # Tarjetas métricas
     kpis = [
         (f"SQL {CIFRAS['gob_sql_pct']['str']}", "Tecnología #1 GOB"),
-        (CIFRAS['pub_tot_senior_lead_mediana']['str'], f"Senior + Lead ({CIFRAS['pub_tot_senior_lead_n']['str']})"),
+        (CIFRAS['pub_tot_senior_lead_mediana']['str'], f"Senior + Lead (N={CIFRAS['pub_tot_senior_lead_n']['str']})"),
         (f"{CIFRAS['pub_tot_salto_pct']['str']}", "Salto Senior + Lead"),
         (f"N={CIFRAS['so_latam_salarios_validos']['str']}", "Salarios SO LatAm"),
     ]
@@ -1083,11 +1096,25 @@ def generar_og_image() -> Path:
         ax.text(x + 117, 168, val, ha="center", fontsize=22, fontweight="bold", color=AMBER)
         ax.text(x + 117, 132, lbl, ha="center", fontsize=12, color="#CBD5E1")
 
-    ax.text(95, 62, "Manuel Yáñez Orellana  •  jmryanez.github.io", fontsize=13, color=GRAY_MID)
-    ax.text(95, 34, f"Fuentes: Get on Board: {URL_GOB} y Stack Overflow Developer Survey 2024: {URL_SO}", fontsize=11, color=GRAY_MID)
+    # Ronda 25 (mejora 6): el pie cita las fuentes con el productor único (renglon_texto), así Stack Overflow lleva su
+    # licencia, y va en un gris claro legible sobre el azul marino (GRAY_MID daba 2,55:1)
+    ax.text(95, 72, "Manuel Yáñez Orellana  •  jmryanez.github.io", fontsize=13, color="#CBD5E1")
+    ax.text(95, 22, exigir_urls_seguras(renglon_texto({"gob", "so"}).replace(" • ", " •\n"), "og_image"), fontsize=10.5,
+            color="#CBD5E1", va="bottom", linespacing=1.35)  # una cita por renglón, cortada en el separador
 
     out = BASE_DIR / "og_image_1200x630.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
+    # cajas de cada texto en píxeles (origen arriba a la izquierda), con su color y tamaño: el validador (R117) mide en
+    # la imagen guardada el fondo real de cada caja y el contraste del texto
+    fig.canvas.draw()
+    _r = fig.canvas.get_renderer()
+    _alto = fig.bbox.height
+    CAJAS_OG.clear()
+    for _t in ax.texts:
+        _b = _t.get_window_extent(_r)
+        CAJAS_OG.append({"texto": _t.get_text(), "caja": [float(redondear(v, 1)) for v in (_b.x0, _alto - _b.y1, _b.x1, _alto - _b.y0)],
+                         "color": mcolors.to_hex(_t.get_color()), "tamano_pt": float(_t.get_fontsize()),
+                         "negrita": str(_t.get_fontweight()) in ("bold", "700", "heavy", "black")})
     verificar_sin_solapes(fig, out.name)
     fig.savefig(out, dpi=100)
     plt.close(fig)
@@ -1241,6 +1268,10 @@ def exportar_excel_tableau() -> Path:
     with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
         for name, dframe in sheets.items():
             dframe.to_excel(writer, sheet_name=name[:31], index=False)
+        # Ronda 25 (revisión del plan, corrección 18): autor y título del libro (openpyxl dejaba «openpyxl» como autor)
+        writer.book.properties.creator = "Manuel Yáñez Orellana"
+        writer.book.properties.lastModifiedBy = "Manuel Yáñez Orellana"
+        writer.book.properties.title = "Datos consolidados para Tableau Public: Mercado Tech Chile y LatAm 2024-2026"
 
     _fijar_fecha_xlsx(xlsx_path)
     shutil.copyfile(xlsx_path, DESC_DIR / "Datos_Consolidados_Tableau_Public.xlsx")
@@ -1284,7 +1315,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
 
     def header(ax, kicker: str, title: str, page_num: int):
         ax.add_patch(FancyBboxPatch((0, 96.5), 100, 3.5, boxstyle="square,pad=0", facecolor=NAVY, edgecolor="none"))
-        ax.text(3.2, 92.2, kicker.upper(), fontsize=10.5, fontweight="bold", color=ORANGE)
+        ax.text(3.2, 92.2, kicker.upper(), fontsize=10.5, fontweight="bold", color=ORANGE_TEXTO)
         ax.text(3.2, 87.2, title, fontsize=17.0, fontweight="bold", color=NAVY)
         ax.plot([3.2, 96.8], [85.0, 85.0], color=GRAY_LIGHT, linewidth=1.2)
         ax.text(96.8, 2.0, f"Diapositiva {page_num} / 14  •  Manuel Yáñez Orellana  •  {CIFRAS['meta_fecha_estudio']['str']}", ha="right", fontsize=9.0, color=GRAY_MID)
@@ -1295,7 +1326,12 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         iax.imshow(plt.imread(img_path))
         iax.axis("off")
 
-    with PdfPages(tmp_pdf) as pdf:
+    # Ronda 25 (mejora 13): el PDF declara título, autor y asunto (antes solo traía Creator y Producer de Matplotlib)
+    _meta_pdf = {"Title": "Mercado Laboral y Salarios en Tecnología: Chile y Latinoamérica (2024–2026)",
+                 "Author": "Manuel Yáñez Orellana",
+                 "Subject": f"Presentación ejecutiva del estudio de caso, versión {CIFRAS['meta_version']['str']}",
+                 "Keywords": "Google Data Analytics; Get on Board; Stack Overflow; Chile; LatAm"}
+    with PdfPages(tmp_pdf, metadata=_meta_pdf) as pdf:
         # Slide 1: Portada
         f, ax = new_slide(NAVY)
         ax.add_patch(FancyBboxPatch((4, 18), 1.0, 62, boxstyle="square,pad=0", facecolor=AMBER, edgecolor="none"))
@@ -1317,7 +1353,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             y = 73 - i * 11.2
             ax.add_patch(FancyBboxPatch((4, y - 3.2), 92, 9.0, boxstyle="round,pad=0.4", facecolor=BG_PANEL, edgecolor=GRAY_LIGHT, linewidth=0.8))
             ax.text(6.5, y + 1.2, num, fontsize=14, fontweight="bold", color=BLUE)
-            ax.text(12.5, y + 1.2, dur, fontsize=11, fontweight="bold", color=ORANGE)
+            ax.text(12.5, y + 1.2, dur, fontsize=11, fontweight="bold", color=ORANGE_TEXTO)
             ax.text(21.5, y + 1.2, tit, fontsize=12.5, fontweight="bold", color=NAVY)
             ax.text(21.5, y - 1.5, desc, fontsize=10.5, color=GRAY_DARK)
         guardar_diapo(pdf, f, ax)
@@ -1333,7 +1369,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         for idx, (ctit, cbody, col) in enumerate(cards):
             x = 4 + idx * 31.5
             ax.add_patch(FancyBboxPatch((x, 38), 29.5, 42, boxstyle="round,pad=0.6", facecolor=BG_PANEL, edgecolor=col, linewidth=1.6))
-            ax.text(x + 1.8, 74, ctit, fontsize=12.0, fontweight="bold", color=col)
+            ax.text(x + 1.8, 74, ctit, fontsize=12.0, fontweight="bold", color=COLOR_TEXTO.get(col, col))
             wrapped_lines = "\n".join(envolver(line, 34) for line in cbody.split("\n"))
             ax.text(x + 1.8, 69, wrapped_lines, fontsize=10.2, color=GRAY_DARK, va="top", linespacing=1.42)
 
@@ -1345,9 +1381,10 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         ]
         for idx, (kval, klbl) in enumerate(kpis):
             x = 4 + idx * 23.5
-            ax.add_patch(FancyBboxPatch((x, 10.0), 21.5, 22.0, boxstyle="round,pad=0.5", facecolor=NAVY, edgecolor="none"))
-            ax.text(x + 10.75, 23.0, kval, ha="center", fontsize=15, fontweight="bold", color=AMBER)
-            ax.text(x + 10.75, 15.0, envolver(klbl, 22), ha="center", va="center", fontsize=9.8, color="white")
+            # ronda 25: las tarjetas empiezan sobre el pie de fuentes de 3 renglones (antes el pie quedaba sobre la tarjeta)
+            ax.add_patch(FancyBboxPatch((x, 13.0), 21.5, 20.0, boxstyle="round,pad=0.5", facecolor=NAVY, edgecolor="none"))
+            ax.text(x + 10.75, 25.0, kval, ha="center", fontsize=15, fontweight="bold", color=AMBER)
+            ax.text(x + 10.75, 17.5, envolver(klbl, 22), ha="center", va="center", fontsize=9.8, color="white")
         guardar_diapo(pdf, f, ax)
 
         # Slides 4..10: Los 7 visuales
@@ -1357,7 +1394,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             ("Pregunta 1 • Mapa de Intensidad por Mercado", "Visual 3: Mapa de Calor — Chile Local vs. Remoto sin País Declarado vs. LatAm", 6, viz_paths[2], ("gob", "so")),
             ("Pregunta 2 • Bandas Salariales por Experiencia", f"Visual 4: Progresión p25–p75 ({CIFRAS['pub_tot_salto_pct']['str']} a Senior + Lead) y Control N ≥ 30", 7, viz_paths[3], ("gob", "so")),
             ("Pregunta 3 + Q12 • Modalidad y Composición por Seniority", f"Visual 5: Remoto Local ({CIFRAS['gob_remoto_local_salario_mediano']['str']}) con {fmt_es_num(CIFRAS['gob_remoto_local_pct_senior_lead']['val'], 1)}% de Cargos Senior o Lead", 8, viz_paths[4], ("gob", "so", "ine", "bcch")),
-            ("Pregunta 4A • Chile en LatAm y Tamaño de Empresa", f"Visual 6: Uruguay Lidera; Chile ({CIFRAS['so_chile_salario_mediano']['str']}) no se Diferencia de Argentina, México y Colombia", 9, viz_paths[5], ("so",)),
+            ("Pregunta 4A • Chile en LatAm y Tamaño de Empresa", f"Visual 6: Chile ({CIFRAS['so_chile_salario_mediano']['str']}) no muestra diferencias concluyentes con Argentina, México y Colombia", 9, viz_paths[5], ("so",)),
             ("Pregunta 4B • Serie Histórica Internacional DSS", f"Visual 7: Data Science Salaries en EE.UU. 2020–2024 (2024 Parcial, N={CIFRAS['dss_eeuu_2024_n']['val']})", 10, viz_paths[6], ("dss",)),
         ]
         for kick, tit, pg, vpath, fuentes_img in slide_specs:
@@ -1423,7 +1460,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         for idx, (rtit, bullets, col) in enumerate(recs):
             x = 4 + idx * 31.5
             ax.add_patch(FancyBboxPatch((x, 14), 29.5, 66, boxstyle="round,pad=0.6", facecolor=BG_PANEL, edgecolor=col, linewidth=1.6))
-            ax.text(x + 1.8, 73.5, rtit, fontsize=11.2, fontweight="bold", color=col, linespacing=1.35)
+            ax.text(x + 1.8, 73.5, rtit, fontsize=11.2, fontweight="bold", color=COLOR_TEXTO.get(col, col), linespacing=1.35)
             y_cursor = 61.5
             for b in bullets:
                 wrapped = envolver(b, 36)
@@ -1448,7 +1485,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             x = 4 + col_i * 47
             y = 48 - row * 34
             ax.add_patch(FancyBboxPatch((x, y), 44.5, 30, boxstyle="round,pad=0.5", facecolor=BG_PANEL, edgecolor=icol, linewidth=1.4))
-            ax.text(x + 2.0, y + 23.5, itit, fontsize=12.2, fontweight="bold", color=icol)
+            ax.text(x + 2.0, y + 23.5, itit, fontsize=12.2, fontweight="bold", color=COLOR_TEXTO.get(icol, icol))
             ax.text(x + 2.0, y + 19.0, f"Plazo: {iplazo}", fontsize=9.5, fontweight="bold", color=GRAY_MID)
             ax.text(x + 2.0, y + 15.0, envolver(ibody, 50), fontsize=10.5, color=GRAY_DARK, va="top", linespacing=1.42)
         guardar_diapo(pdf, f, ax, ("gob",))
@@ -1602,6 +1639,8 @@ def generar_manifiesto_graficos() -> Path:
         g["usa_get_on_board"] = "gob" in claves
         g["textos"] = TEXTOS_FIG.get(Path(g["archivo"]).name, [])
         g["texto_fuente"] = renglon_texto(claves)  # R108: el mismo productor que docx, diapositivas y Kaggle
+        if g["archivo"] == "og_image_1200x630.png":
+            g["cajas_texto"] = list(CAJAS_OG)  # R117: contraste de cada texto medido en la imagen
         for _t in g["textos"]:
             exigir_urls_seguras(_t, g["archivo"])
     man_path = VIZ_DIR / "manifiesto_graficos.json"

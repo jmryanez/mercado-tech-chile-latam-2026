@@ -121,16 +121,16 @@
     "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_ic_diferencias.csv": {
-    "__archivo__": "Intervalos bootstrap al 95% para diferencias de medianas salariales entre segmentos, con indicador de si la diferencia es concluyente.",
+    "__archivo__": "Diferencias de medianas salariales entre segmentos (grupo A − grupo B). El intervalo bootstrap al 95% y la lectura concluyente / no concluyente se publican solo cuando ambos grupos tienen N ≥ 30; si algún grupo tiene N < 30 se publica solo la diferencia observada, como exploratoria.",
     "comparacion": "Par de grupos comparados, escrito como grupo A − grupo B; entre paréntesis va la fuente, SO LatAm (Stack Overflow 2024) o GOB (Get on Board 2026), y el nivel de seniority cuando la comparación se hace dentro de un nivel (texto).",
     "diferencia_observada_usd": "Mediana salarial del grupo A menos mediana del grupo B, observada en la muestra (USD mensual).",
-    "ic95_inf_usd": "Límite inferior del intervalo de confianza bootstrap al 95% de la diferencia de medianas (USD mensual).",
-    "ic95_sup_usd": "Límite superior del intervalo de confianza bootstrap al 95% de la diferencia de medianas (USD mensual).",
-    "concluyente": "True si el intervalo al 95% no incluye el cero, es decir, si la diferencia es estadísticamente concluyente (booleano).",
+    "ic95_inf_usd": "Límite inferior del intervalo de confianza bootstrap al 95% de la diferencia de medianas, solo cuando ambos grupos tienen N ≥ 30 (USD mensual).",
+    "ic95_sup_usd": "Límite superior del intervalo de confianza bootstrap al 95% de la diferencia de medianas, solo cuando ambos grupos tienen N ≥ 30 (USD mensual).",
+    "concluyente": "True si el intervalo al 95% no incluye el cero (la diferencia es estadísticamente concluyente) y False si lo incluye; solo se informa cuando ambos grupos tienen N ≥ 30 (booleano).",
     "n_grupo_a": "Cantidad de casos en el primer grupo de la comparación (conteo).",
     "n_grupo_b": "Cantidad de casos en el segundo grupo de la comparación (conteo).",
     "etiqueta": "Clasificación metodológica del resultado: concluyente, no concluyente o exploratorio (N < 30) (texto).",
-    "metodo": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado); en «tecnología − SQL» los grupos comparten ofertas y el intervalo es aproximado (texto).",
+    "metodo": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado). Si algún grupo tiene N < 30 dice «No se calcula: N < 30» y no hay intervalo (texto).",
     "fuente_url": "Enlace a la fuente de datos de la comparación (texto)."
   },
   "gob_agregado_modalidad.csv": {

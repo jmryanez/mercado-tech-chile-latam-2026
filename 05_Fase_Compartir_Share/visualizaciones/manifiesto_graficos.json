@@ -319,7 +319,7 @@
       "textos": [
         "Solo 3 Tecnologías Superan el 20% de Demanda en Ofertas GOB: SQL (32,8%), AWS (30,0%) y Python (28,4%)",
         "Top 4 por categoría • Demanda en Get on Board (2026) vs. Adopción en Stack Overflow (2024) • Barras de error en pp",
-        "Fuente: Get on Board API v0 (01-ene a 10-nov-2026, zona America/Santiago, N=679) y Stack Overflow Survey 2024 (Chile N=133; LatAm 19 países N=3.074). Poblaciones separadas.\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/\n(ODbL 1.0 / DbCL 1.0).",
+        "Fuente: Get on Board API v0 (01-ene a 10-nov-2026, zona America/Santiago, N=679) y Stack Overflow Survey 2024 (Chile N=133; LatAm 19 países N=3.074). Poblaciones separadas.\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "Meta ≥ 20% (Obj. Métrico #1)",
         "3,1%",
         "17,1%",
@@ -491,7 +491,7 @@
       ],
       "textos": [
         "Cloud: medianas más altas en las ofertas, pero sin diferencia concluyente dentro de Senior + Lead",
-        "Tamaño de burbuja proporcional a N de salarios válidos (Q11A/B). Regla N ≥ 30 cumplida en todos los puntos. Líneas punteadas indican medianas calculadas de referencia. Panel A: Microsoft Azure\n(17,08%), Google Cloud (17,23%) y TypeScript (17,23%) se superponen (el punto marca el centro de cada burbuja). Panel B: Microsoft Azure (22,28%) y Google Cloud (22,74%) se superponen (el punto\nmarca el centro de cada burbuja).  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
+        "Tamaño de burbuja proporcional a N de salarios válidos (Q11A/B). Regla N ≥ 30 cumplida en todos los puntos. Líneas punteadas indican medianas calculadas de referencia. Panel A: Microsoft Azure\n(17,08%), Google Cloud (17,23%) y TypeScript (17,23%) se superponen (el punto marca el centro de cada burbuja). Panel B: Microsoft Azure (22,28%) y Google Cloud (22,74%) se superponen (el punto\nmarca el centro de cada burbuja).  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "Meta ≥ 20%",
         "Python\n($2.600)",
         "AWS\n($2.850)",
@@ -683,7 +683,7 @@
       ],
       "textos": [
         "En vacantes remotas sin país declarado destacan AWS (34,9%) y SQL (29,9%), mientras en Chile Local predomina SQL (34,9%)",
-        "Mapa de calor (Curso 6, pág. 5). Poblaciones independientes sin suma conjunta: columnas GOB miden vacantes 2026 y columnas SO miden uso declarado en 2024. «no\npublicado»: celda de 1 a 4 ofertas, o la que permitiría deducirla restando del total.  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).\nFuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
+        "Mapa de calor (Curso 6, pág. 5). Poblaciones independientes sin suma conjunta: columnas GOB miden vacantes 2026 y columnas SO miden uso declarado en 2024. «no\npublicado»: celda de 1 a 4 ofertas, o la que permitiría deducirla restando del total.  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública,\ncorte 2026-11-10).  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "32,8%",
         "34,9%",
         "29,9%",
@@ -844,7 +844,7 @@
       ],
       "textos": [
         "El salto a Senior + Lead en Get on Board (+60,7%) y a 10+ años en LatAm (+566,6%) ensancha la banda p25–p75",
-        "Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la\nmediana.  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
+        "Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la\nmediana.  Fuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "Med: $2.100\n(N=115)",
         "Med: $3.375\n(N=120)",
         "Salario Mensual USD (Barra = p25–p75 | Punto = Mediana)",
@@ -916,7 +916,7 @@
       ],
       "textos": [
         "Remoto Local: mediana $3.750 con 68,9% de cargos Senior o Lead",
-        "Dólar Observado al 2026-11-10 = $969,80 CLP/USD; mediana nacional INE ESI 2025 = $680.000 CLP/mes. Fuentes: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al\n2026-11-10) • INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile). Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública).  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL\n1.0).",
+        "Dólar Observado al 2026-11-10 = $969,80 CLP/USD; mediana nacional INE ESI 2025 = $680.000 CLP/mes. Fuentes: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al\n2026-11-10) • INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile). Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "Estratificación por Seniority (Q14): Senior + Lead Remoto sin país $3.800 (62) vs. Chile Local $2.825 (58)",
         "INE ESI 2025 ref.: $701 USD ($680.000 CLP)",
         "$1.146",
@@ -1072,7 +1072,7 @@
         "so"
       ],
       "textos": [
-        "Uruguay lidera; Chile ($3.064, N=46) no se distingue estadísticamente de Argentina, México y Colombia",
+        "Uruguay lidera; Chile ($3.064, N=46) no muestra diferencias concluyentes con Argentina, México y Colombia",
         "Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N = 60. Barras de error: IC 95%\nbootstrap.  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "$1.000 (N=33)",
         "$2.020 (N=673)",
@@ -1336,15 +1336,185 @@
         "SQL 32,8%",
         "Tecnología #1 GOB",
         "$3.375",
-        "Senior + Lead (120)",
+        "Senior + Lead (N=120)",
         "+60,7%",
         "Salto Senior + Lead",
         "N=1.341",
         "Salarios SO LatAm",
         "Manuel Yáñez Orellana  •  jmryanez.github.io",
-        "Fuentes: Get on Board: https://www.getonbrd.com y Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/"
+        "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) •\nStack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
       ],
-      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
+      "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
+      "cajas_texto": [
+        {
+          "texto": "ESTUDIO DE CASO  •  CERTIFICADO DE ANÁLISIS DE DATOS DE GOOGLE",
+          "caja": [
+            95.0,
+            130.7,
+            927.8,
+            155.0
+          ],
+          "color": "#e69f00",
+          "tamano_pt": 15.0,
+          "negrita": true
+        },
+        {
+          "texto": "Mercado Laboral & Salarios Tech",
+          "caja": [
+            95.0,
+            199.9,
+            1065.6,
+            252.7
+          ],
+          "color": "#ffffff",
+          "tamano_pt": 38.0,
+          "negrita": true
+        },
+        {
+          "texto": "Chile & Latinoamérica (2024–2026)",
+          "caja": [
+            95.0,
+            264.5,
+            972.1,
+            310.7
+          ],
+          "color": "#93c5fd",
+          "tamano_pt": 32.0,
+          "negrita": true
+        },
+        {
+          "texto": "Habilidades Críticas • Bandas Salariales p25–p75 • Remoto y Chile Local • Regla N ≥ 30",
+          "caja": [
+            95.0,
+            357.2,
+            1076.9,
+            380.3
+          ],
+          "color": "#e2e8f0",
+          "tamano_pt": 16.0,
+          "negrita": false
+        },
+        {
+          "texto": "SQL 32,8%",
+          "caja": [
+            119.9,
+            438.8,
+            304.1,
+            469.3
+          ],
+          "color": "#e69f00",
+          "tamano_pt": 22.0,
+          "negrita": true
+        },
+        {
+          "texto": "Tecnología #1 GOB",
+          "caja": [
+            131.8,
+            484.7,
+            292.2,
+            502.0
+          ],
+          "color": "#cbd5e1",
+          "tamano_pt": 12.0,
+          "negrita": false
+        },
+        {
+          "texto": "$3.375",
+          "caja": [
+            413.0,
+            438.8,
+            531.0,
+            469.3
+          ],
+          "color": "#e69f00",
+          "tamano_pt": 22.0,
+          "negrita": true
+        },
+        {
+          "texto": "Senior + Lead (N=120)",
+          "caja": [
+            374.9,
+            485.3,
+            569.1,
+            502.0
+          ],
+          "color": "#cbd5e1",
+          "tamano_pt": 12.0,
+          "negrita": false
+        },
+        {
+          "texto": "+60,7%",
+          "caja": [
+            666.2,
+            438.8,
+            797.8,
+            469.3
+          ],
+          "color": "#e69f00",
+          "tamano_pt": 22.0,
+          "negrita": true
+        },
+        {
+          "texto": "Salto Senior + Lead",
+          "caja": [
+            649.4,
+            485.3,
+            814.6,
+            502.0
+          ],
+          "color": "#cbd5e1",
+          "tamano_pt": 12.0,
+          "negrita": false
+        },
+        {
+          "texto": "N=1.341",
+          "caja": [
+            918.1,
+            438.8,
+            1065.9,
+            469.3
+          ],
+          "color": "#e69f00",
+          "tamano_pt": 22.0,
+          "negrita": true
+        },
+        {
+          "texto": "Salarios SO LatAm",
+          "caja": [
+            915.0,
+            485.3,
+            1069.0,
+            502.0
+          ],
+          "color": "#cbd5e1",
+          "tamano_pt": 12.0,
+          "negrita": false
+        },
+        {
+          "texto": "Manuel Yáñez Orellana  •  jmryanez.github.io",
+          "caja": [
+            95.0,
+            543.5,
+            502.7,
+            562.3
+          ],
+          "color": "#cbd5e1",
+          "tamano_pt": 13.0,
+          "negrita": false
+        },
+        {
+          "texto": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) •\nStack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
+          "caja": [
+            95.0,
+            568.6,
+            832.5,
+            608.0
+          ],
+          "color": "#cbd5e1",
+          "tamano_pt": 10.5,
+          "negrita": false
+        }
+      ]
     }
   ]
 }

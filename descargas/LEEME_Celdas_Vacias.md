@@ -72,6 +72,18 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 
 *Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
 
+### resumen_ic_diferencias.csv
+
+- `ic95_inf_usd`: Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada.
+- `ic95_sup_usd`: Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada.
+- `concluyente`: Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): sin intervalo de confianza no se dice si la diferencia es concluyente.
+
+### gob_agregado_ic_diferencias.csv
+
+- `ic95_inf_usd`: Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada.
+- `ic95_sup_usd`: Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada.
+- `concluyente`: Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): sin intervalo de confianza no se dice si la diferencia es concluyente.
+
 ## Excel de Tableau Public (Datos_Consolidados_Tableau_Public.xlsx)
 
 ### Hoja P1_Tecnologias_Largo

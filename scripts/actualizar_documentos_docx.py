@@ -133,7 +133,7 @@ def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
     # Atribución que exigen los términos de la API pública de Get on Board (regla R42 del validador)
     textos = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]
     if any("Get on Board" in x for x in textos):
-        doc.add_paragraph(f"Fuente de las ofertas: {cita_texto('gob', credito='API pública')}. Por los términos de "
+        doc.add_paragraph(f"Fuente de las ofertas: {cita_texto('gob')}. Por los términos de "
                           "su API, este documento y el repositorio publican solo estadísticas agregadas de esas ofertas.")
     # R108: ningún texto del documento (cuerpo, tablas, encabezados y pies) deja una URL con puntuación pegada
     _todo = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]

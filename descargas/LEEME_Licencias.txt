@@ -1,9 +1,9 @@
-LICENCIAS DE LOS DATOS - Mercado Tech Chile y LatAm 2024-2026 (versión 1.20.0)
+LICENCIAS DE LOS DATOS - Mercado Tech Chile y LatAm 2024-2026 (versión 1.21.0)
 
 Cada archivo CSV trae en su columna fuente_url el enlace de las fuentes de sus filas.
 
 1. Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10)
-   Términos de la API pública de Get on Board: citar a Get on Board con un enlace y no ofrecer sus ofertas como dataset. Por eso solo se publican estadísticas agregadas; las ofertas individuales no se publican.
+   Términos de uso de Get on Board, sección 7.1 (uso de la API pública): https://www.getonbrd.com/about/tos (consultados el 2026-12-08). Este proyecto cumple tres de sus condiciones así: (a) cita a Get on Board como fuente, con un enlace a https://www.getonbrd.com junto a cada estadística que muestra; (e) no vende, no licencia ni entrega a terceros los Datos Públicos de la API (las ofertas, los perfiles de empresas y las estadísticas que devuelve la API) como dataset, exportación masiva o feed; (i) usa el nombre Get on Board solo para esa atribución y no sugiere respaldo ni alianza con Get on Board. Los archivos gob_agregado_* del dataset de Kaggle y las demás tablas de Get on Board de este proyecto son agregados calculados por el autor (medianas, cuartiles y conteos de grupos con N ≥ 5; los grupos con N < 15 publican solo su N), no ofertas ni Datos Públicos de la API; esa es la lectura del autor de los términos, no una autorización de Get on Board. La condición (d) pide refrescar al menos cada 24 horas los Datos Públicos que se muestran; según esa misma lectura del autor, no se aplica a este estudio, que publica agregados propios de un corte fijo (2026-11-10) y no anuncios, así que esas cifras no se actualizan. Las ofertas individuales no se publican.
 
 2. Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)
    Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. Atribución: Stack Exchange Inc., Annual Developer Survey 2024. Los derivados se comparten con ODbL 1.0.
@@ -17,5 +17,4 @@ Cada archivo CSV trae en su columna fuente_url el enlace de las fuentes de sus f
 5. Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10)
    Serie oficial de acceso público: se usa el Dólar Observado al 2026-11-10 citando al Banco Central de Chile.
 
-El código del repositorio usa la licencia MIT (archivo LICENSE). Esa licencia no cubre los datos: cada
-conjunto de datos sigue los términos de su fuente, como se indica arriba.
+La licencia MIT (archivo LICENSE) cubre solo el código del repositorio. La copia del cuaderno publicada en Kaggle queda bajo la licencia que Kaggle asigna a los cuadernos públicos (Apache 2.0). Ninguna de las dos licencias cubre los datos: cada conjunto de datos sigue los términos de su fuente.

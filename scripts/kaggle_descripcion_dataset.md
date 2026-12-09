@@ -5,7 +5,7 @@ Contenido
 - DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).
 - INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.
 - Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) e IC 95% de la mediana solo para los que la cumplen.
-- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.
+- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas; los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.
 
 Celdas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).
 

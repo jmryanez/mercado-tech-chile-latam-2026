@@ -3,10 +3,10 @@
   "id": "manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026",
   "licenses": [
     {
-      "name": "ODbL-1.0"
+      "name": "DbCL-1.0"
     }
   ],
-  "description": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) e IC 95% de la mediana solo para los que la cumplen.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas, los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2024, de Sazidul Islam en Kaggle, con datos de ai-jobs.net (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) — ODbL 1.0 / DbCL 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
+  "description": "Datos limpios y validados del estudio de caso \"Mercado laboral y salarios en tecnología (Chile y Latinoamérica 2024–2026)\", desarrollado para el Certificado Profesional de Análisis de Datos de Google.\n\nContenido\n- StackOverflow_LatAm_2024 y StackOverflow_Tecnologias_2024: encuestados de 19 países de Latinoamérica de la Stack Overflow Developer Survey 2024, con salario mensual normalizado y tecnologías usadas.\n- DataScienceSalaries_2020_2024: serie salarial de analítica y ciencia de datos 2020–2024 (en el estudio se usa solo Estados Unidos).\n- INE_ESI_2025: indicadores oficiales de ingreso neto mensual de la Encuesta Suplementaria de Ingresos 2025 del INE de Chile.\n- Matriz_N30_19_Paises_LatAm: por país, tamaño de muestra, si cumple la regla práctica N ≥ 30, mediana, p25 y p75 de los 19 países (exploratorias si N < 30) e IC 95% de la mediana solo para los que la cumplen.\n- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10): bandas salariales por nivel de seniority agrupado, demanda de tecnologías, modalidad e intervalos bootstrap. Los niveles de seniority se agrupan para que ningún grupo de menos de 5 ofertas pueda deducirse cruzando tablas; los grupos con N menor a 15 publican solo su N. Los términos de la API de Get on Board no permiten publicar sus ofertas como dataset, por eso aquí solo hay agregados.\n\nCeldas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).\n\nFuentes y licencias\n- Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.\n- Data Science Salaries 2024, de Sazidul Islam en Kaggle, con datos de ai-jobs.net (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) — ODbL 1.0 / DbCL 1.0.\n- INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.\n- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.\n\nAnálisis completo, código y documentación:\nhttps://github.com/jmryanez/mercado-tech-chile-latam-2026\nSitio del estudio:\nhttps://jmryanez.github.io/mercado-tech-chile-latam-2026/",
   "resources": [
     {
       "path": "DataScienceSalaries_2020_2024_20261111_v01_clean.csv",
@@ -70,7 +70,7 @@
           },
           {
             "name": "salario_mensual_clp_ref",
-            "description": "Salario mensual equivalente en pesos chilenos con el dólar observado BCCh del 2026-11-10 (CLP mensual, referencial). Población: profesionales analíticos globales.",
+            "description": "Salario mensual equivalente en pesos chilenos con el dólar observado BCCh del 2026-11-10 (CLP mensual, referencial). Población: profesionales analíticos globales. Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10).",
             "type": "integer"
           },
           {
@@ -133,12 +133,12 @@
           },
           {
             "name": "dolar_observado_20261110",
-            "description": "Dólar observado del Banco Central de Chile del 2026-11-10, usado para convertir montos (CLP por USD).",
+            "description": "Dólar observado del Banco Central de Chile del 2026-11-10, usado para convertir montos (CLP por USD). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10).",
             "type": "number"
           },
           {
             "name": "monto_usd_ref_20261110",
-            "description": "Ingreso neto mensual convertido a dólares con el dólar observado del 2026-11-10 (USD mensual, referencial). Población: personas ocupadas en Chile.",
+            "description": "Ingreso neto mensual convertido a dólares con el dólar observado del 2026-11-10 (USD mensual, referencial). Población: personas ocupadas en Chile. Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10).",
             "type": "number"
           },
           {
@@ -201,7 +201,7 @@
           },
           {
             "name": "med_clp",
-            "description": "Mediana del salario mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
+            "description": "Mediana del salario mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10).",
             "type": "integer"
           },
           {
@@ -309,7 +309,7 @@
           },
           {
             "name": "salario_mensual_clp_ref",
-            "description": "Compensación mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).",
+            "description": "Compensación mensual convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10). Vacío cuando no hay salario válido: la remuneración no viene convertida a USD en la encuesta o se anuló (el motivo está en motivo_exclusion_salario).",
             "type": "number"
           },
           {
@@ -430,7 +430,7 @@
           },
           {
             "name": "mediana_clp_ref",
-            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
+            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10). Vacío en el grupo con menos de 15 ofertas con sueldo válido: de ese grupo solo se publica el N.",
             "type": "number"
           },
           {
@@ -493,7 +493,7 @@
           },
           {
             "name": "mediana_clp_ref",
-            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
+            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10).",
             "type": "integer"
           },
           {
@@ -559,7 +559,7 @@
     },
     {
       "path": "gob_agregado_ic_diferencias.csv",
-      "description": "Intervalos bootstrap al 95% para diferencias de medianas salariales entre segmentos, con indicador de si la diferencia es concluyente.",
+      "description": "Diferencias de medianas salariales entre segmentos (grupo A − grupo B). El intervalo bootstrap al 95% y la lectura concluyente / no concluyente se publican solo cuando ambos grupos tienen N ≥ 30; si algún grupo tiene N < 30 se publica solo la diferencia observada, como exploratoria.",
       "schema": {
         "fields": [
           {
@@ -574,17 +574,17 @@
           },
           {
             "name": "ic95_inf_usd",
-            "description": "Límite inferior del intervalo de confianza bootstrap al 95% de la diferencia de medianas (USD mensual).",
+            "description": "Límite inferior del intervalo de confianza bootstrap al 95% de la diferencia de medianas, solo cuando ambos grupos tienen N ≥ 30 (USD mensual). Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada.",
             "type": "number"
           },
           {
             "name": "ic95_sup_usd",
-            "description": "Límite superior del intervalo de confianza bootstrap al 95% de la diferencia de medianas (USD mensual).",
+            "description": "Límite superior del intervalo de confianza bootstrap al 95% de la diferencia de medianas, solo cuando ambos grupos tienen N ≥ 30 (USD mensual). Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada.",
             "type": "number"
           },
           {
             "name": "concluyente",
-            "description": "True si el intervalo al 95% no incluye el cero, es decir, si la diferencia es estadísticamente concluyente (booleano).",
+            "description": "True si el intervalo al 95% no incluye el cero (la diferencia es estadísticamente concluyente) y False si lo incluye; solo se informa cuando ambos grupos tienen N ≥ 30 (booleano). Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): sin intervalo de confianza no se dice si la diferencia es concluyente.",
             "type": "boolean"
           },
           {
@@ -604,7 +604,7 @@
           },
           {
             "name": "metodo",
-            "description": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado); en «tecnología − SQL» los grupos comparten ofertas y el intervalo es aproximado (texto).",
+            "description": "Cómo se calculó el intervalo: bootstrap con remuestreo independiente de cada grupo (no pareado). Si algún grupo tiene N < 30 dice «No se calcula: N < 30» y no hay intervalo (texto).",
             "type": "string"
           },
           {
@@ -695,12 +695,12 @@
           },
           {
             "name": "mediana_clp_ref",
-            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial).",
+            "description": "Mediana convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10).",
             "type": "integer"
           },
           {
             "name": "media_clp_ref",
-            "description": "Media convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Vacío en las filas de Get on Board: los promedios de Get on Board no se publican, porque combinando promedios de grupos que se solapan se deduce el de un grupo pequeño; se publican la mediana y los cuartiles.",
+            "description": "Media convertida a pesos chilenos con el dólar observado del 2026-11-10 (CLP mensual, referencial). Tipo de cambio: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10). Vacío en las filas de Get on Board: los promedios de Get on Board no se publican, porque combinando promedios de grupos que se solapan se deduce el de un grupo pequeño; se publican la mediana y los cuartiles.",
             "type": "number"
           },
           {

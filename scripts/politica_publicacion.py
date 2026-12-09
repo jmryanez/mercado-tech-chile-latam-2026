@@ -48,8 +48,41 @@ FUENTES = [
     ("so", "Stack Overflow Developer Survey 2024", "https://survey.stackoverflow.co/2024/", r"stack overflow|\bso\b", ("so", "stackoverflow")),
     ("dss", "Data Science Salaries 2024 (Kaggle)", "https://www.kaggle.com/datasets/sazidthe1/data-science-salaries", r"data science salaries|\bdss\b", ("dss", "datasciencesalaries")),
     ("ine", "INE, ESI 2025", "https://www.ine.gob.cl/", r"\bine\b|\besi\b", ("ine",)),
-    ("bcch", "Banco Central de Chile, Dólar Observado", "https://www.bcentral.cl/", r"bcch|d[óo]lar observado|banco central", ("bcch", "clp")),
+    ("bcch", "Banco Central de Chile, Dólar Observado", "https://www.bcentral.cl/", None, ("bcch", "clp")),
 ]
+# Ronda 25 (bloqueante B1 de la cuarta auditoría de cierre): el Banco Central aporta solo el tipo de cambio, así que un
+# texto lo usa cuando CONVIERTE moneda, no cuando solo nombra la unidad CLP o un monto propio en CLP (la mediana del INE):
+# un monto «~X CLP», «CLP/USD» o «USD/CLP», «Ref. CLP» / «CLP (Ref.», «tipo de cambio», un monto en CLP junto a un monto
+# en USD en la misma frase y el valor del dólar observado leído de cifras_oficiales.json (sin teclearlo; ver
+# patron_bcch). El validador externo (R81_FUENTES y R114) usa el mismo patrón.
+# Revisión de los cambios (ronda 25): «tipo de cambio» cuenta solo si lo sigue un valor o su referencia (la agenda
+# que nombra el tema «tipo de cambio» no convierte nada); se agregan los montos en pesos escritos en palabras («unos
+# 1.959.000 pesos», «convertido a pesos») y la conversión «$680.000 / $701,18» (un monto de 100.000 o más junto a uno
+# menor que 1.000.000, unidos por «/» o «=»).
+RX_BCCH = (r"bcch|d[óo]lar observado|banco central|tipo de cambio\b[^.\n]{0,40}?(?:\d|referencia|oficial|observado)"
+           r"|\bclp\s?/\s?usd\b|\busd\s?/\s?clp\b|\bref\.?\s?clp\b|\bclp\s?\(?ref\b|~\s?\$?\d[\d.,]*\s?clp\b"
+           r"|\d[\d.,]*\s?clp\b[^\n!?•|]{0,40}?\d[\d.,]*\s?usd\b|\d[\d.,]*\s?usd\b[^\n!?•|]{0,40}?\d[\d.,]*\s?clp\b"
+           r"|(?:~|\bunos|\bunas|\baprox\.?|\baproximadamente|\bequivalentes? a|\bcerca de)\s*\$?\d[\d.,]*\s*(?:de\s+)?pesos\b"
+           r"|convertid[oa]s? a (?:pesos|d[óo]lares)"
+           r"|\$\s?(?:\d{3}(?:\.\d{3})+|\d{1,3}(?:\.\d{3}){2,})(?:,\d+)?\s*[/=]\s*\$\s?\d{1,3}(?:\.\d{3})?(?:,\d+)?(?![\d.])")
+_CIFRAS_PUBLICAS = Path(__file__).resolve().parent.parent / "04_Fase_Analizar_Analyze" / "resumenes" / "cifras_oficiales.json"
+
+
+def patron_bcch() -> str:
+    """Patrón del BCCh más el valor publicado del dólar observado (p. ej. «969,80»), leído de cifras_oficiales.json.
+    Antes de la fase 4 (las cifras aún no existen) ningún texto trae ese valor, así que el patrón base basta."""
+    rx = RX_BCCH
+    try:
+        import json as _json
+        s = str(_json.loads(_CIFRAS_PUBLICAS.read_text(encoding="utf-8"))["dolar_observado_bcch"]["str"])
+        rx += "|" + re.escape(s.lstrip("$").strip().lower())
+    except (OSError, KeyError, ValueError):
+        pass
+    return rx
+
+
+def _patron(clave: str, rx):
+    return patron_bcch() if clave == "bcch" else rx
 URL_FUENTE = {c: u for c, _, u, _, _ in FUENTES}
 NOMBRE_FUENTE = {c: n for c, n, _, _, _ in FUENTES}
 # Crédito y licencia de cada fuente, tal como se escriben junto al enlace en todas las piezas
@@ -120,14 +153,26 @@ URL_DSS = URL_FUENTE["dss"]
 URL_INE = URL_FUENTE["ine"]
 URL_BCCH = URL_FUENTE["bcch"]
 SEP_URLS = " ; "
+# Ronda 25 (mejora 10): página de los términos de uso de Get on Board, cuya sección 7.1 resume USO_FUENTE["gob"]
+URL_TOS_GOB = "https://www.getonbrd.com/about/tos"
 
 
 # Ronda 24 (licencias en las descargas): qué permite cada fuente, en texto plano y sin datos internos (ni nombre
 # del archivo crudo de Get on Board, ni huella, ni conteos). Lo usan LEEME_Licencias.txt (descargas/ y el ZIP) y el
 # Excel de Tableau.
 USO_FUENTE = {
-    "gob": "Términos de la API pública de Get on Board: citar a Get on Board con un enlace y no ofrecer sus ofertas "
-           "como dataset. Por eso solo se publican estadísticas agregadas; las ofertas individuales no se publican.",
+    "gob": "Términos de uso de Get on Board, sección 7.1 (uso de la API pública): " + URL_TOS_GOB + " (consultados el "
+           "2026-12-08). Este proyecto cumple tres de sus condiciones así: (a) cita a Get on Board como fuente, con un enlace "
+           "a " + "https://www.getonbrd.com" + " junto a cada estadística que muestra; (e) no vende, no licencia ni entrega a "
+           "terceros los Datos Públicos de la API (las ofertas, los perfiles de empresas y las estadísticas que devuelve la "
+           "API) como dataset, exportación masiva o feed; (i) usa el nombre Get on Board solo para esa atribución y no "
+           "sugiere respaldo ni alianza con Get on Board. Los archivos gob_agregado_* del dataset de Kaggle y las demás "
+           "tablas de Get on Board de este proyecto son agregados calculados por el autor (medianas, cuartiles y conteos de "
+           "grupos con N ≥ 5; los grupos con N < 15 publican solo su N), no ofertas ni Datos Públicos de la API; esa es la "
+           "lectura del autor de los términos, no una autorización de Get on Board. La condición (d) pide refrescar al "
+           "menos cada 24 horas los Datos Públicos que se muestran; según esa misma lectura del autor, no se aplica a este "
+           "estudio, que publica agregados propios de un corte fijo (2026-11-10) y no anuncios, así que esas cifras no se "
+           "actualizan. Las ofertas individuales no se publican.",
     "so": "Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. "
           "Atribución: Stack Exchange Inc., Annual Developer Survey 2024. Los derivados se comparten con ODbL 1.0.",
     "dss": "Base de datos bajo Open Database License (ODbL) 1.0 y contenidos bajo Database Contents License (DbCL) 1.0. "
@@ -145,9 +190,42 @@ def texto_licencias(version: str) -> str:
            "Cada archivo CSV trae en su columna fuente_url el enlace de las fuentes de sus filas.", ""]
     for i, (c, *_r) in enumerate(FUENTES, 1):
         out += [f"{i}. {cita_texto(c)}", f"   {USO_FUENTE[c]}", ""]
-    out += ["El código del repositorio usa la licencia MIT (archivo LICENSE). Esa licencia no cubre los datos: cada",
-            "conjunto de datos sigue los términos de su fuente, como se indica arriba.", ""]
+    out += [NOTA_LICENCIA_CODIGO, ""]
     return exigir_urls_seguras("\n".join(out), "LEEME_Licencias.txt")
+
+
+# Ronda 25 (mejora 4): el código del repositorio es MIT, pero Kaggle publica la copia del cuaderno con la licencia que
+# asigna a los cuadernos públicos (Apache 2.0). Lo dicen con el mismo texto el LEEME, DATA_LICENSES.md y el cuaderno.
+NOTA_LICENCIA_CODIGO = ("La licencia MIT (archivo LICENSE) cubre solo el código del repositorio. La copia del cuaderno publicada en "
+                        "Kaggle queda bajo la licencia que Kaggle asigna a los cuadernos públicos (Apache 2.0). Ninguna de "
+                        "las dos licencias cubre los datos: cada conjunto de datos sigue los términos de su fuente.")
+
+
+def texto_data_licenses(version: str, gob: dict) -> str:
+    """DATA_LICENSES.md (ronda 25, corrección 5 de la revisión del plan): se genera desde el registro único (FUENTES,
+    CREDITO_FUENTE y USO_FUENTE), igual que LEEME_Licencias.txt, así que nombra las mismas fuentes, con su URL, crédito y
+    licencia. `gob` trae lo que solo sabe el pipeline: nombre y huella sha256 del archivo original de Get on Board, su
+    número de ofertas, las categorías descargadas y las filas del crudo de Data Science Salaries."""
+    out = ["# Licencias de los Datos (Data Licenses)", "",
+           f"Versión del estudio: {version}. Este archivo se genera desde el registro único de fuentes "
+           "(scripts/politica_publicacion.py), el mismo que produce descargas/LEEME_Licencias.txt. El proyecto usa "
+           f"{len(FUENTES)} fuentes, cada una con sus propios términos de uso:", ""]
+    extra = {
+        "gob": [f"El archivo original de la descarga (`{gob['archivo']}`, {gob['ofertas']} ofertas) se conserva fuera del "
+                f"repositorio. Su huella sha256 es `{gob['sha256']}`: quien reciba ese archivo puede comprobar que es "
+                "exactamente el que usó el análisis.",
+                f"Cómo se descargó: `02_Fase_Preparar_Prepare/scripts/02_descargar_getonboard.py` ({gob['categorias']} "
+                "categorías tech, en inglés). Al ejecutarlo hoy trae las ofertas vigentes de ese día, no las del corte del estudio."],
+        "dss": [f"Archivo crudo del estudio: `data_science_salaries.csv` del dataset de Kaggle ({gob['dss_filas']} registros)."],
+        "ine": ["El Secreto Estadístico (Ley N° 17.374) protege los datos individuales de las personas encuestadas; aquí "
+                "solo se usan los tabulados publicados."],
+        "bcch": ["Solo aporta el tipo de cambio: cada pieza que convierte montos entre CLP y USD lo cita en el mismo bloque."],
+    }
+    for i, (c, n, u, _rx, _f) in enumerate(FUENTES, 1):
+        out += [f"{i}. **{n}**: [{u}]({u}) ({CREDITO_FUENTE[c]})", f"   - {USO_FUENTE[c]}"]
+        out += [f"   - {x}" for x in extra.get(c, [])] + [""]
+    out += ["---", f"*Nota de licenciamiento*: {NOTA_LICENCIA_CODIGO}", ""]
+    return "\n".join(out)
 
 
 def renglon_fuentes(claves, formato: str = "md") -> str:
@@ -164,9 +242,11 @@ def renglon_fuentes(claves, formato: str = "md") -> str:
     return ("Fuentes: " + " • ".join(partes) + ".") if partes else ""
 
 
-def fuentes_por_seccion_md(md: str, sin=()) -> str:
+def fuentes_por_seccion_md(md: str, sin=(), graficos: dict = None) -> str:
     """Regla R81/R102 (ronda 22): cada sección de un Markdown público (README, LEEME) que nombra una fuente termina con su renglón «Fuentes:» con
-    enlace (como los bloques del sitio y las celdas del cuaderno). El texto de los bloques de código no cuenta."""
+    enlace (como los bloques del sitio y las celdas del cuaderno). El texto de los bloques de código no cuenta.
+    Ronda 25 (mejora 12): `graficos` (ruta del PNG → claves de sus fuentes, del manifiesto de gráficos) suma las
+    fuentes de los gráficos que muestra la sección, igual que en el sitio."""
     lineas = md.split("\n")
     secciones, actual, en_codigo = [], [], False
     for ln in lineas:
@@ -188,6 +268,10 @@ def fuentes_por_seccion_md(md: str, sin=()) -> str:
             if not en_codigo and not ln.startswith("*Fuentes:"):
                 cuerpo.append(re.sub(r"\(https?://[^)]*\)|https?://\S+", " ", ln))
         claves = fuentes_en_texto("\n".join(cuerpo)) if not any(x in titulo for x in sin) else []
+        if graficos and not any(x in titulo for x in sin):
+            imgs = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", "\n".join(sec))
+            extra = set().union(*[set(graficos.get(i.split("?")[0], [])) for i in imgs]) if imgs else set()
+            claves = [c for c, *_ in FUENTES if c in set(claves) | extra]
         while sec and sec[-1].strip() == "":
             sec = sec[:-1]
         out.extend(sec)
@@ -200,7 +284,7 @@ def fuentes_por_seccion_md(md: str, sin=()) -> str:
 def fuentes_en_texto(texto: str) -> list:
     """Claves de las fuentes que nombra un texto, en el orden del registro."""
     t = str(texto).lower()
-    return [c for c, _, _, rx, _ in FUENTES if re.search(rx, t)]
+    return [c for c, _, _, rx, _ in FUENTES if re.search(_patron(c, rx), t)]
 
 
 def _fuentes_en_nombre(nombre: str) -> set:

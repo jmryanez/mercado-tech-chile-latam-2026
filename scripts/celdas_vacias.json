@@ -533,6 +533,112 @@
         },
         "texto": "Vacía en la fila de Get on Board: sus promedios no se publican en las tablas (combinando promedios se deducen grupos pequeños). El efecto de la duplicación 1:N se muestra en la fila de Stack Overflow; en Get on Board se aplicó el mismo control (cálculo por oferta única) sin publicar sus promedios."
       }
+    },
+    "resumen_ic_diferencias.csv": {
+      "ic95_inf_usd": {
+        "condicion": {
+          "alguna": [
+            {
+              "columna": "n_grupo_a",
+              "operador": "menor_que",
+              "valor": 30
+            },
+            {
+              "columna": "n_grupo_b",
+              "operador": "menor_que",
+              "valor": 30
+            }
+          ]
+        },
+        "texto": "Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada."
+      },
+      "ic95_sup_usd": {
+        "condicion": {
+          "alguna": [
+            {
+              "columna": "n_grupo_a",
+              "operador": "menor_que",
+              "valor": 30
+            },
+            {
+              "columna": "n_grupo_b",
+              "operador": "menor_que",
+              "valor": 30
+            }
+          ]
+        },
+        "texto": "Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada."
+      },
+      "concluyente": {
+        "condicion": {
+          "alguna": [
+            {
+              "columna": "n_grupo_a",
+              "operador": "menor_que",
+              "valor": 30
+            },
+            {
+              "columna": "n_grupo_b",
+              "operador": "menor_que",
+              "valor": 30
+            }
+          ]
+        },
+        "texto": "Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): sin intervalo de confianza no se dice si la diferencia es concluyente."
+      }
+    },
+    "gob_agregado_ic_diferencias.csv": {
+      "ic95_inf_usd": {
+        "condicion": {
+          "alguna": [
+            {
+              "columna": "n_grupo_a",
+              "operador": "menor_que",
+              "valor": 30
+            },
+            {
+              "columna": "n_grupo_b",
+              "operador": "menor_que",
+              "valor": 30
+            }
+          ]
+        },
+        "texto": "Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada."
+      },
+      "ic95_sup_usd": {
+        "condicion": {
+          "alguna": [
+            {
+              "columna": "n_grupo_a",
+              "operador": "menor_que",
+              "valor": 30
+            },
+            {
+              "columna": "n_grupo_b",
+              "operador": "menor_que",
+              "valor": 30
+            }
+          ]
+        },
+        "texto": "Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): por la regla N ≥ 30 del estudio no se calcula el intervalo de confianza; se publica solo la diferencia observada."
+      },
+      "concluyente": {
+        "condicion": {
+          "alguna": [
+            {
+              "columna": "n_grupo_a",
+              "operador": "menor_que",
+              "valor": 30
+            },
+            {
+              "columna": "n_grupo_b",
+              "operador": "menor_que",
+              "valor": 30
+            }
+          ]
+        },
+        "texto": "Vacía cuando algún grupo de la comparación tiene N < 30 (comparación exploratoria): sin intervalo de confianza no se dice si la diferencia es concluyente."
+      }
     }
   }
 }

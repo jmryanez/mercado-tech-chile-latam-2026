@@ -1,11 +1,11 @@
 {
   "meta_fecha_estudio": {
-    "val": "2026-12-07",
-    "str": "2026-12-07"
+    "val": "2026-12-08",
+    "str": "2026-12-08"
   },
   "meta_version": {
-    "val": "1.20.0",
-    "str": "1.20.0"
+    "val": "1.21.0",
+    "str": "1.21.0"
   },
   "dolar_observado_bcch": {
     "val": 969.8,
@@ -16,6 +16,12 @@
   "gob_total_raw": {
     "val": 759,
     "str": "759"
+  },
+  "gob_crudo_archivo": {
+    "str": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json"
+  },
+  "gob_crudo_sha256": {
+    "str": "67748ef05044231faf17780abc2ee67cc35d4a0e079e3a7e50d59deef4312635"
   },
   "gob_total_scope": {
     "val": 679,

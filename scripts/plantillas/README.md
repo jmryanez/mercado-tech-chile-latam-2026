@@ -47,7 +47,7 @@ En Latinoamérica (Stack Overflow 2024, N ≥ 30), Uruguay registra la mayor med
 ![Evolución Temporal DSS EE.UU.](05_Fase_Compartir_Share/visualizaciones/07_evolucion_dss_2020_2024_p4.png)
 
 ### 5. Matriz Volumen vs. Compensación y Efecto Cloud (Q11)
-Al cruzar volumen de demanda con salarios en el grupo Senior + Lead de Get on Board, las vacantes que solicitan plataformas Cloud presentan una diferencia observada de {{pub_sl_cloud_diff.str}} USD frente a vacantes sin Cloud ({{pub_sl_cloud_diff.ic}}). Los intervalos de confianza bootstrap del 95% incluyen el 0, por lo que la diferencia no resulta concluyente al controlar por seniority.
+Al cruzar volumen de demanda con salarios en el grupo Senior + Lead de Get on Board, las vacantes que solicitan plataformas Cloud presentan una diferencia observada de {{pub_sl_cloud_diff.str}} USD frente a vacantes sin Cloud ({{pub_sl_cloud_diff.ic}}). El intervalo de confianza bootstrap del 95% incluye el 0, por lo que la diferencia no resulta concluyente al controlar por seniority.
 
 ![Matriz Volumen vs Salario](05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png)
 

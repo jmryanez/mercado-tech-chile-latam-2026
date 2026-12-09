@@ -329,6 +329,14 @@
       color: #60A5FA;
     }
 
+    /* Ronda 25 (bloqueante B3): todo enlace de texto del contenido (sin clase propia) usa el color de enlace del tema,
+       también ya visitado. :not([class]) deja fuera los botones, tarjetas y saltos con clase (.btn-primary, .hub-card,
+       .stat-card, .phase-jump-link...), que tienen su propio color; una regla «main a:visited» les ganaría. */
+    #main-content a:not([class]),
+    #main-content a:not([class]):visited {
+      color: #60A5FA;
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1121,7 +1129,7 @@
       white-space: nowrap;
     }
     .explorer-tab-btn.active .tab-count {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.3);
       color: #FFFFFF;
     }
     .explorer-tab-pane {
@@ -1150,11 +1158,13 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       align-items: center;
-      flex: 1 1 320px;
+      flex: 1 1 min(320px, 100%);
+      min-width: 0;
     }
     .dt-input-wrapper {
       position: relative;
-      flex: 1 1 240px;
+      flex: 1 1 min(240px, 100%);
+      min-width: 0;
     }
     .dt-search-icon {
       position: absolute;
@@ -1196,6 +1206,8 @@
       padding: 0.55rem 0.85rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
+      max-width: 100%;
+      min-width: 0;
     }
     .dt-select:focus {
       outline: none;
@@ -1346,6 +1358,14 @@
     }
 
     /* FOOTER & PAGINATION */
+    .dt-aviso {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      border-left: 3px solid #FBBF24;
+      background: rgba(251, 191, 36, 0.08);
+      color: #F9FAFB;
+      font-size: 0.85rem;
+    }
     .dt-footer {
       display: flex;
       flex-wrap: wrap;
@@ -1443,12 +1463,12 @@
     .phase-num {
       font-size: 1.6rem;
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.12);
+      color: #9CA3AF;
       font-family: var(--font-mono);
       line-height: 1;
     }
     .phase-card-interactive.active-phase .phase-num {
-      color: rgba(96, 165, 250, 0.45);
+      color: #60A5FA;
     }
     .phase-doc-badge {
       display: inline-flex;
@@ -1901,7 +1921,7 @@
             Matriz de la regla N ≥ 30 por país
           </h3>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
-            Qué países cumplen la regla entre los <strong>{{so_latam_paises_total.str}} países de América Latina</strong> de Stack Overflow 2024 (la matriz no incluye Get on Board; las cifras de ofertas de esta sección provienen de Get on Board, <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>). Según el Curso 4 (Módulo 1) de Google Data Analytics, un tamaño muestral de <strong>N ≥ 30</strong> es la regla práctica del curso: con menos observaciones las medianas son demasiado inestables. No vuelve representativa una muestra ni corrige sesgos.
+            Qué países cumplen la regla entre los <strong>{{so_latam_paises_total.str}} países de América Latina</strong> de Stack Overflow 2024. Según el Curso 4 (Módulo 1) de Google Data Analytics, un tamaño muestral de <strong>N ≥ 30</strong> es la regla práctica del curso: con menos observaciones las medianas son demasiado inestables. No vuelve representativa una muestra ni corrige sesgos.
           </p>
         </div>
 
@@ -1945,12 +1965,13 @@
             </tbody>
           </table>
         </div>
+        <p class="dt-aviso" id="n30Aviso" role="status" aria-live="polite" hidden></p>
 
         <div class="callout-box">
           <strong>Directriz Metodológica de Google Data Analytics:</strong> En la inferencia de compensaciones, solo {{so_paises_n30_n.val}} países cuentan con un tamaño muestral de salarios válidos N_sal ≥ 30 ({{so_paises_n30_lista.str}}). Los restantes {{so_paises_bajo_n30_n.val}} países presentan un tamaño menor a {{umbral_n30_n.val}} respuestas salariales ({{so_paises_bajo30_lista.str}}). Según la regla N ≥ 30 del curso, estos países se clasifican estrictamente como <em>Muestra Exploratoria (N < 30)</em> para no sacar conclusiones con muestras demasiado pequeñas.
         </div>
 
-        <p class="vis-fuente" data-fuentes-auto></p>
+        <p class="vis-fuente" data-fuentes-auto data-fuentes-datos="matriz_n30"></p>
       </div>
 
       <!-- TAB 3: BANDAS SALARIALES Y SALTOS % -->
@@ -1960,7 +1981,7 @@
             Estructura Salarial, Cuartiles (p25–p75) y Salto Porcentual por Nivel
           </h3>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
-            Análisis de dispersión no paramétrica para neutralizar el impacto de valores atípicos (outliers). Destaca el salto salarial de {{pub_tot_salto_pct.str}} hacia Senior + Lead en Get on Board Total (mediana {{pub_tot_senior_lead_mediana.str}} USD). Por su parte, en Chile Local la mediana para Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD. En vacantes remotas sin país declarado, la mediana para Senior + Lead es de {{pub_rem_senior_lead_mediana.str}} USD. Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>.
+            Análisis de dispersión no paramétrica para neutralizar el impacto de valores atípicos (outliers). Destaca el salto salarial de {{pub_tot_salto_pct.str}} hacia Senior + Lead en Get on Board Total (mediana {{pub_tot_senior_lead_mediana.str}} USD). Por su parte, en Chile Local la mediana para Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD. En vacantes remotas sin país declarado, la mediana para Senior + Lead es de {{pub_rem_senior_lead_mediana.str}} USD. Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).
           </p>
         </div>
 
@@ -1973,9 +1994,8 @@
             </div>
             <select id="salFuenteFilter" class="dt-select" aria-label="Filtrar por fuente o ámbito de compensación" onchange="filterSalTable()">
               <option value="ALL">Ámbito / Fuente: Todos los Registros</option>
-              <option value="Get on Board 2026">🇨🇱 Chile Local & Remoto (Get on Board)</option>
-              <option value="Stack Overflow LatAm 2024">🌎 América Latina (Stack Overflow {{so_latam_paises_total.val}} Países)</option>
-              <option value="Data Science Salaries">🌐 Referencia Internacional (Data Science Salaries)</option>
+              <!-- Ronda 25 (mejora 2): las demás opciones se crean desde las filas de la tabla (opcionesFuenteSal), así
+                   ningún filtro deja la tabla vacía -->
             </select>
           </div>
           <div class="dt-filters-group">
@@ -2006,12 +2026,13 @@
             </tbody>
           </table>
         </div>
+        <p class="dt-aviso" id="salAviso" role="status" aria-live="polite" hidden></p>
 
         <div class="callout-box">
           <strong>Fundamento Estadístico Google Data Analytics:</strong> En distribuciones de ingresos con asimetría positiva (sesgo a la derecha), la media aritmética sobreestima sistemáticamente la remuneración típica de mercado. Por ello, el análisis se sustenta en la <strong>mediana</strong> y el <strong>rango intercuartílico (p25–p75)</strong>, que son menos sensibles que la media a ofertas atípicas.
         </div>
 
-        <p class="vis-fuente" data-fuentes-auto></p>
+        <p class="vis-fuente" data-fuentes-auto data-fuentes-datos="salarios_saltos"></p>
       </div>
 
       <!-- TAB 4: INTEGRIDAD RELACIONAL 1:N Y 6 VALIDACIONES -->
@@ -2052,7 +2073,7 @@
           <strong>Auditoría de Integridad Relacional 1:N (SQL):</strong> Una oferta o un encuestado con varias tecnologías se repite en varias filas de la tabla larga (relación 1:N): en <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> las {{gob_total_scope.val}} vacantes únicas generan {{gob_habilidades_rows.str}} filas vacante × tecnología, y en Stack Overflow LatAm {{so_latam_total.str}} encuestados generan {{so_tecnologias_rows.str}} filas encuestado × tecnología. Si el promedio salarial se calcula sobre esa tabla larga, cada persona pesa tantas veces como tecnologías declara: en Stack Overflow LatAm el promedio sube {{so_sesgo_dup.str}} USD ({{so_media_con_dup.str}} USD con duplicación frente a {{so_media_sin_dup.str}} USD por persona única), inflado por quienes declaran más tecnologías. En Get on Board se aplicó el mismo control, pero sus promedios no se publican (solo medianas). Este estudio auditó y controló cada cruce relacional mediante subconsultas y funciones agregadas a nivel de entidad.
         </div>
 
-        <p class="vis-fuente" data-fuentes-auto></p>
+        <p class="vis-fuente" data-fuentes-auto data-fuentes-datos="validacion_matrix"></p>
       </div>
 
     </div>
@@ -2518,7 +2539,7 @@
             <ul class="pillar-list">
               <li><strong>Regla de Oro de Google:</strong> Correlación no implica Causalidad (Correlation does not equal Causation).</li>
               <li><strong>La Paradoja Inicial:</strong> Las ofertas remotas mostraban una mediana salarial superior a las presenciales.</li>
-              <li><strong>Posible variable de composición:</strong> Un {{gob_remoto_local_senior_lead_pct.str}} de las posiciones en Remoto Local corresponden a cargos Senior + Lead (N={{gob_modalidad_remoto_local_mediana.n}} ofertas con salario válido). Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>.</li>
+              <li><strong>Posible variable de composición:</strong> Un {{gob_remoto_local_senior_lead_pct.str}} de las posiciones en Remoto Local corresponden a cargos Senior + Lead (N={{gob_modalidad_remoto_local_mediana.n}} ofertas con salario válido). Fuente: <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> (API pública, corte 2026-11-10).</li>
               <li><strong>Dentro del mismo grupo de seniority:</strong> en cargos Senior + Lead las ofertas remotas sin país superan a Chile Local en {{pub_ic_senior_lead_diff.str}} USD ({{pub_ic_senior_lead_diff.ic}}). Es una asociación, no un efecto aislado: modalidad y alcance no se pueden separar con estos datos.</li>
             </ul>
           </div>
@@ -2877,7 +2898,7 @@
     <!-- VISUAL 6 -->
     <div class="vis-card">
       <div class="vis-media" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ampliar visualización: Posicionamiento Regional y Tamaño de Empresa" onclick="openModal('05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png')" onkeydown="if(event.key==='Enter'||event.key===' '){openModal('05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png');event.preventDefault();}">
-        <img src="05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png?v={{meta_version.str}}" alt="Gráfico de barras con IC 95% bootstrap: Uruguay lidera en LatAm ({{so_uruguay_mediana.str}} USD), mientras Chile ({{so_chile_mediana.str}} USD, {{so_chile_salarios_validos.n_str}}) no se diferencia concluyentemente de Argentina, México y Colombia.">
+        <img src="05_Fase_Compartir_Share/visualizaciones/06_paises_latam_y_tamano_empresa_p4.png?v={{meta_version.str}}" alt="Gráfico de barras con IC 95% bootstrap: Uruguay lidera en LatAm ({{so_uruguay_mediana.str}} USD), mientras Chile ({{so_chile_mediana.str}} USD, {{so_chile_salarios_validos.n_str}}) no muestra diferencias concluyentes con Argentina, México y Colombia.">
       </div>
       <div class="vis-content">
         <span class="vis-tag">Pregunta de Investigación 4 de 4 • Posicionamiento Regional y Tamaño de Empresa</span>
@@ -3440,6 +3461,7 @@
         n30Filtered = [...n30Data];
         salData = [...(DATASETS.salarios_saltos || [])];
         salFiltered = [...salData];
+        opcionesFuenteSal();
         renderN30Table();
         renderSalTable();
         renderValTable();
@@ -3524,11 +3546,32 @@
       }
     }
 
+    // Ronda 25 (mejora 2 de la cuarta auditoría de cierre): el filtro de fuente de las bandas ofrece solo las fuentes
+    // que tienen filas (se crean desde los datos), y si una búsqueda deja la tabla vacía se avisa y no se descarga nada.
+    function opcionesFuenteSal() {
+      const sel = document.getElementById('salFuenteFilter');
+      if (!sel) return;
+      [...sel.querySelectorAll('option:not([value="ALL"])')].forEach(o => o.remove());
+      [...new Set(salData.map(r => r.fuente))].forEach(f => {
+        const o = document.createElement('option');
+        o.value = f;
+        o.textContent = f;
+        sel.appendChild(o);
+      });
+    }
+    function avisoSinFilas(id, hay) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.hidden = hay;
+      el.textContent = hay ? '' : 'Ninguna fila coincide con la búsqueda o el filtro elegido: no hay filas para mostrar ni para descargar.';
+    }
+
     // RENDER TABLA N30 (PAISES LATAM + CHILE)
     function renderN30Table() {
       const tbody = document.getElementById('n30TableBody');
       if (!tbody) return;
       tbody.innerHTML = '';
+      avisoSinFilas('n30Aviso', n30Filtered.length > 0 || !n30Data.length);
 
       n30Filtered.forEach(r => {
         const tr = document.createElement('tr');
@@ -3654,6 +3697,7 @@
       }
     }
     function exportN30CSV() {
+      if (!n30Filtered.length) { avisoSinFilas('n30Aviso', false); return; }
       const filasN30 = DATASETS.matriz_n30 || [];
       descargarCSV('Matriz_N30_19_Paises_LatAm.csv', filasN30.map((m, i) => n30Filtered.some(r => r.pais === m.pais) ? i : -1).filter(i => i >= 0));
     }
@@ -3663,6 +3707,7 @@
       const tbody = document.getElementById('salTableBody');
       if (!tbody) return;
       tbody.innerHTML = '';
+      avisoSinFilas('salAviso', salFiltered.length > 0 || !salData.length);
 
       salFiltered.forEach(r => {
         const tr = document.createElement('tr');
@@ -3743,6 +3788,7 @@
     }
 
     function exportSalCSV() {
+      if (!salFiltered.length) { avisoSinFilas('salAviso', false); return; }
       const filasSal = DATASETS.salarios_saltos || [];
       descargarCSV('Bandas_Salariales_y_Saltos_Seniority.csv', salFiltered.map(r => filasSal.indexOf(r)).filter(i => i >= 0));
     }

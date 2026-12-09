@@ -1,6 +1,8 @@
 {
   "st_gob": {
     "raw_total": 759,
+    "raw_archivo": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json",
+    "raw_sha256": "67748ef05044231faf17780abc2ee67cc35d4a0e079e3a7e50d59deef4312635",
     "dup_job_id": 0,
     "excl_2025": 20,
     "excl_fuera_pais": 60,

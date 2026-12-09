@@ -11,7 +11,7 @@ from nbclient import NotebookClient
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from politica_publicacion import FUENTES, CREDITO_FUENTE, fuentes_en_texto  # noqa: E402
+from politica_publicacion import FUENTES, fuentes_en_texto, renglon_fuentes, renglon_texto  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PLANTILLA_PATH = BASE_DIR / "scripts" / "plantillas" / "cuaderno_plantillas.json"
@@ -63,7 +63,19 @@ def render_texto(texto: str, cifras: dict, prosa: bool = False) -> str:
     return res
 
 
-DETALLE = {"gob": ", API pública (solo agregados)", "dss": f" ({CREDITO_FUENTE['dss']})"}
+# Ronda 25 (mejora 5): el renglón de fuentes de las celdas de texto es el mismo del README (renglon_fuentes, con el
+# crédito y la licencia de cada fuente); antes el cuaderno usaba su propio detalle y Stack Overflow quedaba sin licencia.
+# En las celdas de código, «[[fuentes:gob,so]]» se reemplaza por el renglón en texto plano del registro (renglon_texto).
+RX_FUENTES_CODIGO = re.compile(r"\[\[fuentes:([a-z,]+)\]\]")
+
+
+def fuentes_en_codigo(src: str) -> str:
+    def _rep(m):
+        claves = set(m.group(1).split(","))
+        if not claves or not claves <= {c for c, *_ in FUENTES}:
+            raise ValueError(f"Clave de fuente desconocida en el cuaderno: {m.group(0)}")
+        return renglon_texto(claves)
+    return RX_FUENTES_CODIGO.sub(_rep, src)
 
 
 def escapar_montos(md: str) -> str:
@@ -85,8 +97,7 @@ def con_fuentes(md: str) -> str:
     faltan = [c for c, _, u, _, _ in FUENTES if c in claves and u.rstrip("/") not in md]
     if not faltan:
         return md
-    partes = [f"[{n}]({u}){DETALLE.get(c, '')}" for c, n, u, _, _ in FUENTES if c in claves]
-    return md.rstrip() + "\n\n*Fuentes: " + " • ".join(partes) + ".*"
+    return md.rstrip() + "\n\n*" + renglon_fuentes(claves, "md") + "*"
 
 
 def build_notebook() -> nbformat.NotebookNode:
@@ -105,7 +116,7 @@ def build_notebook() -> nbformat.NotebookNode:
         cell_type = item.get("cell_type", "markdown")
         raw_src = item.get("source", "")
         if cell_type == "code":
-            cells.append(new_code_cell(render_texto(raw_src, cifras)))
+            cells.append(new_code_cell(fuentes_en_codigo(render_texto(raw_src, cifras))))
         else:
             cells.append(new_markdown_cell(escapar_montos(con_fuentes(render_texto(raw_src, cifras, prosa=True)))))
     nb.cells = cells

@@ -24,8 +24,14 @@ import sys  # noqa: E402
 sys.path.insert(0, str(BASE_DIR / "scripts"))
 from politica_publicacion import fuentes_por_seccion_md  # noqa: E402
 
+MANIFIESTO = BASE_DIR / "05_Fase_Compartir_Share" / "visualizaciones" / "manifiesto_graficos.json"
+
+
 def agregar_fuentes_por_seccion(md: str) -> str:
-    return fuentes_por_seccion_md(md, sin=("Estructura del Repositorio",))
+    # Ronda 25 (mejora 12): el renglón de cada sección suma las fuentes de los gráficos que muestra (manifiesto), igual
+    # que los bloques del sitio
+    graficos = {g["archivo"]: g["fuentes"] for g in json.loads(MANIFIESTO.read_text(encoding="utf-8"))["graficos"]}
+    return fuentes_por_seccion_md(md, sin=("Estructura del Repositorio",), graficos=graficos)
 
 
 def generate_tree(prefix: str = "") -> list[str]:

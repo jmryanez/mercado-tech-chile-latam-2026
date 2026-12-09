@@ -16,7 +16,8 @@ import pandas as pd
 import numpy as np
 import celdas_vacias
 from formato_dinero import numero, redondear
-from politica_publicacion import N_MIN_ESTADISTICOS, agregar_motivos, volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, escribir_csv_publico, hacer_publicable
+import re
+from politica_publicacion import N_MIN_ESTADISTICOS, agregar_motivos, volcar_json, SEP_URLS, URL_DSS, URL_GOB, URL_SO, cita_texto, escribir_csv_publico, hacer_publicable
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CLEAN_DIR = BASE_DIR / "03_Fase_Procesar_Process" / "datos_limpios_processed"
@@ -378,6 +379,11 @@ def generar_explorador_y_descargas():
     from politica_publicacion import texto_licencias
     _licencias = texto_licencias(_c("meta_version"))
     (DESC_DIR / "LEEME_Licencias.txt").write_text(_licencias, encoding="utf-8")
+    # Ronda 25 (corrección 5 de la revisión del plan): DATA_LICENSES.md también sale del registro único de fuentes
+    from politica_publicacion import texto_data_licenses
+    (BASE_DIR / "DATA_LICENSES.md").write_text(texto_data_licenses(_c("meta_version"), {
+        "archivo": _c("gob_crudo_archivo"), "sha256": _c("gob_crudo_sha256"), "ofertas": _c("gob_total_raw"),
+        "categorias": _c("gob_categorias_n"), "dss_filas": _c("dss_total")}), encoding="utf-8")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for fname in [
             "StackOverflow_LatAm_2024_20261111_v01_clean.csv",
@@ -430,25 +436,20 @@ def generar_paquete_kaggle():
         shutil.copy2(src, kaggle_dir / cf)
 
     # 2. Agregados oficiales de Get on Board (sin PII, sin identificadores, N >= 5, sin min/max)
+    # Ronda 25 (revisión de los cambios, menor 3): la descripción de cada archivo sale solo del diccionario
+    # (scripts/diccionario_columnas_kaggle.json, clave «__archivo__»); aquí no se escribe un segundo texto.
     gob_files = [
-        ("resumen_p1_tecnologias_gob_vs_so.csv", "gob_agregado_tecnologias.csv", "Agregados de demanda laboral en Get on Board y adopción en Stack Overflow por tecnología (grupos con N >= 5)."),
-        ("resumen_pub_bandas_chile_local.csv", "gob_agregado_bandas_chile_local.csv", "Bandas salariales agregadas (mediana, p25, p75) por nivel de experiencia en Chile Local (N >= 5, sin extremos mín/máx)."),
-        ("resumen_pub_bandas_remoto_sin_pais.csv", "gob_agregado_bandas_remoto_sin_pais.csv", "Bandas salariales agregadas (mediana, p25, p75) por nivel de experiencia en Remoto sin país (N >= 5, sin extremos mín/máx)."),
-        ("resumen_q12_modalidad_composicion_seniority.csv", "gob_agregado_modalidad.csv", "Composición porcentual agregada de niveles de seniority por modalidad de trabajo en Get on Board."),
-        ("resumen_p3_salarios_modalidad_vs_ine.csv", "gob_agregado_modalidad_vs_ine.csv", "Medianas salariales agregadas por modalidad de trabajo comparadas contra la línea base nacional INE ESI 2025 (sin mín/máx)."),
-        ("resumen_pub_ic_diferencias.csv", "gob_agregado_ic_diferencias.csv", "Intervalos de confianza bootstrap al 95% para diferencias de medianas salariales entre segmentos clave."),
-        ("sql_q01_control_integridad_left_join.csv", "gob_agregado_control_integridad.csv", "Control de integridad relacional agregado y comparación de medias join 1:N sin duplicación.")
+        ("resumen_p1_tecnologias_gob_vs_so.csv", "gob_agregado_tecnologias.csv"),
+        ("resumen_pub_bandas_chile_local.csv", "gob_agregado_bandas_chile_local.csv"),
+        ("resumen_pub_bandas_remoto_sin_pais.csv", "gob_agregado_bandas_remoto_sin_pais.csv"),
+        ("resumen_q12_modalidad_composicion_seniority.csv", "gob_agregado_modalidad.csv"),
+        ("resumen_p3_salarios_modalidad_vs_ine.csv", "gob_agregado_modalidad_vs_ine.csv"),
+        ("resumen_pub_ic_diferencias.csv", "gob_agregado_ic_diferencias.csv"),
+        ("sql_q01_control_integridad_left_join.csv", "gob_agregado_control_integridad.csv")
     ]
 
-    descriptions = {
-        "StackOverflow_LatAm_2024_20261111_v01_clean.csv": "Datos limpios de encuestados tech en 19 países de Latinoamérica (Stack Overflow 2024).",
-        "StackOverflow_Tecnologias_2024_20261111_v01_clean.csv": "Relación normalizada 1:N de tecnologías adoptadas profesionalmente por desarrolladores de LatAm.",
-        "DataScienceSalaries_2020_2024_20261111_v01_clean.csv": "Serie salarial internacional de roles analíticos y de ciencia de datos 2020-2024.",
-        "INE_ESI_2025_ReferenciaNacional_20261111_v01_clean.csv": "Línea base oficial de ingresos laborales en Chile según Encuesta Suplementaria de Ingresos (INE ESI 2025).",
-        "Matriz_N30_19_Paises_LatAm.csv": "Matriz de suficiencia muestral y medianas bootstrap de compensación en 19 países de América Latina."
-    }
 
-    for src_name, dst_name, desc in gob_files:
+    for src_name, dst_name in gob_files:
         df = pd.read_csv(RES_DIR / src_name)
         # Eliminar columnas de mínimo y máximo, y medias si es bandas salariales
         drop_cols = [c for c in df.columns if c.lower() in {"min_usd", "max_usd", "min_mensual_usd", "max_mensual_usd"}]
@@ -461,7 +462,6 @@ def generar_paquete_kaggle():
         for nc in n_cols:
             df = df[pd.to_numeric(df[nc], errors="coerce") >= 5]
         escribir_csv_publico(df, kaggle_dir / dst_name)
-        descriptions[dst_name] = desc
 
     # 3. dataset-metadata.json generado desde la lista real de archivos con descriptores y tipos
     dict_path = BASE_DIR / "scripts" / "diccionario_columnas_kaggle.json"
@@ -470,7 +470,10 @@ def generar_paquete_kaggle():
     with open(dict_path, "r", encoding="utf-8") as f:
         col_dict = json.load(f)
 
-    def map_dtype(dtype) -> str:
+    def map_dtype(dtype, serie=None) -> str:
+        # una bandera True/False con celdas vacías (p. ej. «concluyente» sin IC) sigue siendo booleana, no texto
+        if serie is not None and len(serie.dropna()) and set(serie.dropna().astype(str)) <= {"True", "False"}:
+            return "boolean"
         d = str(dtype).lower()
         if "int" in d:
             return "integer"
@@ -491,7 +494,9 @@ def generar_paquete_kaggle():
             df_sample = pd.read_csv(f)
             vac_arch = reg_vac.get(f.name, {})
             celdas_vacias.comprobar(df_sample, vac_arch, f.name)
-            desc_archivo = col_dict[f.name].get("__archivo__", descriptions.get(f.name, "Dataset del estudio."))
+            if not str(col_dict[f.name].get("__archivo__", "")).strip():
+                raise ValueError(f"{f.name}: falta su descripción («__archivo__») en {dict_path.name}")
+            desc_archivo = col_dict[f.name]["__archivo__"]
             fields = []
             for col in df_sample.columns:
                 if col == "__archivo__":
@@ -503,9 +508,11 @@ def generar_paquete_kaggle():
                     _urls = sorted({u for v in df_sample[col].dropna().astype(str) for u in v.split(SEP_URLS)})
                     desc_col = ("Enlaces a las fuentes de los datos de cada fila (texto; si son varias, van separadas por « ; »): "
                                 + " y ".join(_urls))  # R105: nada pegado a una URL (ni coma ni punto)
+                if re.search(r"d[óo]lar observado", desc_col, re.I):  # ronda 25 (B1): cita al BCCh con su URL
+                    desc_col = f"{desc_col} Tipo de cambio: {cita_texto('bcch')}."
                 if col in vac_arch:  # la explicación de sus celdas vacías (scripts/celdas_vacias.json)
                     desc_col = f"{desc_col} {vac_arch[col]['texto']}"
-                type_col = map_dtype(df_sample[col].dtype)
+                type_col = map_dtype(df_sample[col].dtype, df_sample[col])
                 fields.append({
                     "name": col,
                     "description": desc_col,
@@ -522,7 +529,10 @@ def generar_paquete_kaggle():
     meta = {
         "title": "Mercado Tech Chile y LatAm 2024-2026",
         "id": "manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026",
-        "licenses": [{"name": "ODbL-1.0"}],
+        # Ronda 25 (mejora 9): la base de datos va con ODbL 1.0 y sus contenidos con DbCL 1.0, como las fuentes (Stack
+        # Overflow y Data Science Salaries). En el cliente oficial de Kaggle «DbCL-1.0» es esa opción («Database: Open
+        # Database, Contents: Database Contents»); «ODbL-1.0» dejaba los contenidos como «© Original Authors».
+        "licenses": [{"name": "DbCL-1.0"}],
         # La misma descripción (Markdown) que muestra la página del dataset en Kaggle (regla R39 del validador)
         "description": (BASE_DIR / "scripts" / "kaggle_descripcion_dataset.md").read_text(encoding="utf-8"),
         "resources": resources

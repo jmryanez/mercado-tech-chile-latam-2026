@@ -191,8 +191,12 @@ def procesar_get_on_board() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
 
     registros = []
     habilidades = []
+    import hashlib
     stats = {
         "raw_total": len(crudo),
+        # Ronda 25: nombre y huella sha256 del archivo original (DATA_LICENSES.md se genera desde el registro y las cifras)
+        "raw_archivo": ruta.name,
+        "raw_sha256": hashlib.sha256(ruta.read_bytes()).hexdigest(),
         "dup_job_id": 0,
         "excl_2025": 0,
         "excl_fuera_pais": 0,
