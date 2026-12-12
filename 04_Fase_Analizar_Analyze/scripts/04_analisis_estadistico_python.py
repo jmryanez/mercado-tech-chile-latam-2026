@@ -799,8 +799,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-08", "str": "2026-12-08"}
-    cifras["meta_version"] = {"val": "1.21.0", "str": "1.21.0"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-09", "str": "2026-12-09"}
+    cifras["meta_version"] = {"val": "1.21.1", "str": "1.21.1"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -1508,10 +1508,10 @@ def main() -> None:
     _med = {a: cifras[f"dss_eeuu_{a}_mediana"]["val"] for a in _anios}
     _pico = max(_anios, key=lambda a: _med[a])
     if _pico == _anios[-1]:
-        _txt = f"la mediana mensual subió de {cifras[f'dss_eeuu_{_anios[0]}_mediana']['str']} en {_anios[0]} a {cifras[f'dss_eeuu_{_pico}_mediana']['str']} en {_pico}"
+        _txt = f"la mediana mensual subió de {cifras[f'dss_eeuu_{_anios[0]}_mediana']['str']} USD en {_anios[0]} a {cifras[f'dss_eeuu_{_pico}_mediana']['str']} USD en {_pico}"
     else:
-        _txt = (f"la mediana mensual subió de {cifras[f'dss_eeuu_{_anios[0]}_mediana']['str']} en {_anios[0]} a {cifras[f'dss_eeuu_{_pico}_mediana']['str']} "
-                f"en {_pico} y bajó a {cifras[f'dss_eeuu_{_anios[-1]}_mediana']['str']} en {_anios[-1]}")
+        _txt = (f"la mediana mensual subió de {cifras[f'dss_eeuu_{_anios[0]}_mediana']['str']} USD en {_anios[0]} a {cifras[f'dss_eeuu_{_pico}_mediana']['str']} "
+                f"USD en {_pico} y bajó a {cifras[f'dss_eeuu_{_anios[-1]}_mediana']['str']} USD en {_anios[-1]}")
     _expl = [str(a) for a in _anios if cifras[f"dss_eeuu_{a}_n"]["val"] < cifras["umbral_n30_n"]["val"]]
     _nota = (f"{', '.join(_expl)} con N < 30, solo exploratorio; " if _expl else "") + f"{_anios[-1]} es un año parcial"
     cifras["dss_eeuu_tendencia"] = {"str": f"{_txt} ({_nota})"}

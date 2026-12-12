@@ -23,6 +23,28 @@ PLANTILLAS_DIR = ROOT / "scripts" / "plantillas"
 CIFRAS_PATH = ROOT / "04_Fase_Analizar_Analyze" / "resumenes" / "cifras_oficiales.json"
 
 RX_MARCA = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)\s*\}\}")
+# Hojas del Excel que el libro publicado en Tableau Public usa como fuentes de datos (capturadas en su editor)
+HOJAS_TABLERO = json.loads((ROOT / "scripts" / "tableau_fuentes_de_datos.json").read_text(encoding="utf-8"))["hojas"]
+ROL_TABLERO = "Fuente de datos del libro publicado en Tableau Public. "
+ROL_COMPLEMENTARIA = "Hoja de consulta (el libro publicado en Tableau Public no la usa). "
+# Textos de las pestañas publicadas del tablero (capturados en sus vistas públicas): de ahí sale la descripción de
+# lo que muestra cada pestaña, para que el documento 05 no describa visuales que el tablero no tiene
+TEXTOS_TABLERO = json.loads((ROOT / "scripts" / "tableau_textos_publicados.json").read_text(encoding="utf-8"))
+NOMBRES_PESTANAS = {"1": "Brecha de habilidades y salarios", "2": "Experiencia, modalidad y mapa LatAm"}
+
+
+def describir_pestanas_del_tablero() -> str:
+    """«Pestaña 1 'Brecha…' (KPIs superiores; «título del gráfico»; …) y Pestaña 2 '…' (…)», con los títulos de los
+    gráficos tal como se capturaron en las vistas públicas (el primer texto es el título de la pestaña y el segundo,
+    los KPIs o las fuentes)."""
+    partes = []
+    for num, textos in sorted(TEXTOS_TABLERO["pestanas"].items()):
+        if num not in NOMBRES_PESTANAS:
+            raise ValueError(f"La captura del tablero trae una pestaña {num} sin nombre en NOMBRES_PESTANAS")
+        elementos = [] if textos[1].startswith("Fuentes:") else ["KPIs superiores"]
+        elementos += [f"«{t.split(chr(10))[0].strip()}»" for t in textos[2:]]
+        partes.append(f"Pestaña {num} '{NOMBRES_PESTANAS[num]}' ({'; '.join(elementos)})")
+    return " y ".join(partes)
 
 
 def render_texto(texto: str, cifras: dict) -> str:
@@ -118,6 +140,43 @@ def agregar_fuentes_por_seccion(doc) -> None:
             sec[-1].addnext(_parrafo_fuentes(doc, claves))
 
 
+MARCA_PESTANAS = "[[PESTANAS_DEL_TABLERO]]"
+
+
+def poner_pestanas_del_tablero(doc, nombre: str) -> None:
+    """Reemplaza la marca [[PESTANAS_DEL_TABLERO]] de la plantilla por la descripción de las pestañas publicadas (no es
+    una cifra: no va en cifras_oficiales.json). Se detiene si la marca queda partida entre runs o sin reemplazar."""
+    for p in doc.paragraphs:
+        for r in p.runs:
+            if MARCA_PESTANAS in r.text:
+                r.text = r.text.replace(MARCA_PESTANAS, describir_pestanas_del_tablero())
+        if MARCA_PESTANAS in p.text:
+            raise ValueError(f"{nombre}: la marca {MARCA_PESTANAS} quedó partida entre runs y no se reemplazó")
+
+
+def rotular_hojas_del_tablero(doc, nombre: str) -> None:
+    """En la tabla «Hoja del Archivo Excel» antepone a cada hoja su rol real, leído de
+    scripts/tableau_fuentes_de_datos.json: la plantilla describe solo el contenido de la hoja, así ningún documento
+    puede decir que el tablero usa una hoja que no está entre sus fuentes de datos (lo encontró la revisión independiente)."""
+    tablas = [t for t in doc.tables
+              if t.rows and t.rows[0].cells[0].text.strip().lower().startswith("hoja del archivo excel")]
+    if not tablas:
+        return
+    listadas = []
+    for fila in [f for t in tablas for f in t.rows[1:]]:
+        hoja = fila.cells[0].text.strip()
+        listadas.append(hoja)
+        p = fila.cells[1].paragraphs[0]
+        prefijo = ROL_TABLERO if hoja in HOJAS_TABLERO else ROL_COMPLEMENTARIA
+        if p.runs:
+            p.runs[0].text = prefijo + p.runs[0].text
+        else:
+            p.add_run(prefijo)
+    faltan = [h for h in HOJAS_TABLERO if h not in set(listadas)]
+    if faltan:
+        raise ValueError(f"{nombre}: la tabla de hojas no trae hojas que usa el tablero de Tableau Public: {faltan}")
+
+
 def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
     doc = docx.Document(str(origen))
     for p in doc.paragraphs:
@@ -129,6 +188,8 @@ def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
                 for p in cell.paragraphs:
                     if "{{" in p.text:
                         p.text = render_texto(p.text, cifras)
+    rotular_hojas_del_tablero(doc, destino.name)
+    poner_pestanas_del_tablero(doc, destino.name)
     agregar_fuentes_por_seccion(doc)
     # Atribución que exigen los términos de la API pública de Get on Board (regla R42 del validador)
     textos = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]

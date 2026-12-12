@@ -1,11 +1,11 @@
 {
   "meta_fecha_estudio": {
-    "val": "2026-12-08",
-    "str": "2026-12-08"
+    "val": "2026-12-09",
+    "str": "2026-12-09"
   },
   "meta_version": {
-    "val": "1.21.0",
-    "str": "1.21.0"
+    "val": "1.21.1",
+    "str": "1.21.1"
   },
   "dolar_observado_bcch": {
     "val": 969.8,
@@ -1641,7 +1641,7 @@
     "duracion_total_str": "30 minutos"
   },
   "dss_eeuu_tendencia": {
-    "str": "la mediana mensual subió de $9.917 en 2020 a $12.500 en 2023 y bajó a $11.673 en 2024 (2020 con N < 30, solo exploratorio; 2024 es un año parcial)"
+    "str": "la mediana mensual subió de $9.917 USD en 2020 a $12.500 USD en 2023 y bajó a $11.673 USD en 2024 (2020 con N < 30, solo exploratorio; 2024 es un año parcial)"
   },
   "pub_cl_semi_senior_amplitud": {
     "val": 500.0,

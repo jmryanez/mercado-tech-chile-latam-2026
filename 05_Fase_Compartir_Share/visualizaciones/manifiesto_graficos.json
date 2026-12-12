@@ -371,6 +371,16 @@
         "Python  [LEN]",
         "SQL  [LEN]"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 0,
+        "barras": 36,
+        "segmentos_error": 12,
+        "lineas_referencia": 1,
+        "etiquetas_de_serie": 0,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 24
+      },
       "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
@@ -499,8 +509,8 @@
         "TypeScript\n($2.775)",
         "PostgreSQL\n($2.375)",
         "JavaScript\n($2.750)",
+        "Microsoft\nAzure\n($2.925)",
         "Google Cloud\n($2.825)",
-        "Microsoft Azure\n($2.925)",
         "% Demanda en Ofertas (N=679)",
         "Mediana Salarial Mensual (USD)",
         "Base de datos",
@@ -523,17 +533,17 @@
         "$3.500",
         "$4.000",
         "Referencia 40%",
+        "MongoDB\n($2.219)",
         "JavaScript\n($2.055)",
         "SQL\n($2.051)",
         "PostgreSQL\n($2.257)",
         "AWS\n($2.697)",
         "TypeScript\n($2.238)",
-        "Python\n($2.246)",
         "MySQL\n($1.845)",
-        "Microsoft SQL Server\n($2.010)",
-        "MongoDB\n($2.219)",
+        "Microsoft\nSQL Server\n($2.010)",
         "Google Cloud\n($2.614)",
-        "Microsoft Azure\n($2.684)",
+        "Microsoft\nAzure\n($2.684)",
+        "Python\n($2.246)",
         "% Adopción en LatAm (N=3.074)",
         "Base de datos",
         "Cloud",
@@ -554,6 +564,16 @@
         "$3.000",
         "$3.500"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 24,
+        "barras": 0,
+        "segmentos_error": 0,
+        "lineas_referencia": 4,
+        "etiquetas_de_serie": 19,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 0
+      },
       "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
@@ -760,8 +780,8 @@
         "10,5%",
         "15,0%",
         "GOB Total\n(N=679)",
-        "GOB Chile\nLocal (401)",
-        "GOB Remoto\nsin país (278)",
+        "GOB Chile\nLocal (N=401)",
+        "GOB Remoto\nsin país (N=278)",
         "SO Chile\n(N=133)",
         "SO LatAm\n(N=3.074)",
         "SQL (Len)",
@@ -789,6 +809,16 @@
         "60%",
         "70%"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 0,
+        "barras": 0,
+        "segmentos_error": 0,
+        "lineas_referencia": 2,
+        "etiquetas_de_serie": 0,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 0
+      },
       "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
@@ -857,7 +887,7 @@
         "Junior + Trainee +\nSemi-Senior",
         "Senior + Lead",
         "Med: $560\n(N=89)",
-        "Med: $1.305\n(N=311)",
+        "Med: $1.305 (N=311)",
         "Med: $2.350\n(N=369)",
         "Med: $3.730\n(N=563)",
         "Mediana Chile SO\n$3.064 (N=46)",
@@ -875,6 +905,16 @@
         "5-9 años",
         "10+ años"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 6,
+        "barras": 6,
+        "segmentos_error": 0,
+        "lineas_referencia": 1,
+        "etiquetas_de_serie": 0,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 4
+      },
       "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
@@ -917,7 +957,7 @@
       "textos": [
         "Remoto Local: mediana $3.750 con 68,9% de cargos Senior o Lead",
         "Dólar Observado al 2026-11-10 = $969,80 CLP/USD; mediana nacional INE ESI 2025 = $680.000 CLP/mes. Fuentes: Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al\n2026-11-10) • INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile). Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).\nFuente de las ofertas: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10).  Fuente de la encuesta: Stack Overflow Developer Survey 2024:\nhttps://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
-        "Estratificación por Seniority (Q14): Senior + Lead Remoto sin país $3.800 (62) vs. Chile Local $2.825 (58)",
+        "Estratificación por Seniority (Q14): Senior + Lead Remoto sin país $3.800 USD (N=62) vs. Chile Local $2.825 USD (N=58)",
         "INE ESI 2025 ref.: $701 USD ($680.000 CLP)",
         "$1.146",
         "$2.020",
@@ -960,6 +1000,16 @@
         "Remoto Total",
         "Remoto Local"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 0,
+        "barras": 15,
+        "segmentos_error": 0,
+        "lineas_referencia": 2,
+        "etiquetas_de_serie": 0,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 0
+      },
       "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0) • INE, ESI 2025: https://www.ine.gob.cl/ (Instituto Nacional de Estadísticas de Chile) • Banco Central de Chile, Dólar Observado: https://www.bcentral.cl/ (serie oficial al 2026-11-10)."
     },
     {
@@ -1123,6 +1173,16 @@
         "$3.000",
         "$4.000"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 14,
+        "barras": 16,
+        "segmentos_error": 7,
+        "lineas_referencia": 0,
+        "etiquetas_de_serie": 0,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 0
+      },
       "texto_fuente": "Fuentes: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
     },
     {
@@ -1274,11 +1334,11 @@
       "textos": [
         "Data Science Salaries, residentes en EE.UU. (2020–2024): Serie\nAnual de Referencia",
         "Fuente: Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 /\nDbCL 1.0). Solo residentes en EE.UU., N=5.305. Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado,\ncomo exploratorios.",
+        "$11.673",
         "$9.917 (N<30)",
         "$11.667",
         "$12.008",
         "$12.500",
-        "$11.673",
         "Año de Referencia (Data Science Salaries, residentes en EE.UU.)",
         "Mediana Salarial Mensual (USD)",
         "Mediana Total EE.UU. (N=5.305)",
@@ -1301,6 +1361,16 @@
         "$14.000",
         "$16.000"
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 19,
+        "barras": 0,
+        "segmentos_error": 0,
+        "lineas_referencia": 0,
+        "etiquetas_de_serie": 5,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 0
+      },
       "texto_fuente": "Fuentes: Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0)."
     },
     {
@@ -1344,14 +1414,24 @@
         "Manuel Yáñez Orellana  •  jmryanez.github.io",
         "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) •\nStack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0)."
       ],
+      "comprobacion_geometrica": {
+        "marcadores": 0,
+        "barras": 0,
+        "segmentos_error": 0,
+        "lineas_referencia": 0,
+        "etiquetas_de_serie": 0,
+        "choques": 0,
+        "etiquetas_ambiguas": 0,
+        "etiquetas_del_lado_de_su_valor": 0
+      },
       "texto_fuente": "Fuentes: Get on Board: https://www.getonbrd.com (API pública, corte 2026-11-10) • Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
       "cajas_texto": [
         {
           "texto": "ESTUDIO DE CASO  •  CERTIFICADO DE ANÁLISIS DE DATOS DE GOOGLE",
           "caja": [
             95.0,
-            130.7,
-            927.8,
+            130.0,
+            921.5,
             155.0
           ],
           "color": "#e69f00",
@@ -1363,7 +1443,7 @@
           "caja": [
             95.0,
             199.9,
-            1065.6,
+            1067.0,
             252.7
           ],
           "color": "#ffffff",
@@ -1374,8 +1454,8 @@
           "texto": "Chile & Latinoamérica (2024–2026)",
           "caja": [
             95.0,
-            264.5,
-            972.1,
+            265.0,
+            965.0,
             310.7
           ],
           "color": "#93c5fd",
@@ -1386,8 +1466,8 @@
           "texto": "Habilidades Críticas • Bandas Salariales p25–p75 • Remoto y Chile Local • Regla N ≥ 30",
           "caja": [
             95.0,
-            357.2,
-            1076.9,
+            357.0,
+            1058.6,
             380.3
           ],
           "color": "#e2e8f0",
@@ -1397,9 +1477,9 @@
         {
           "texto": "SQL 32,8%",
           "caja": [
-            119.9,
+            118.0,
             438.8,
-            304.1,
+            306.0,
             469.3
           ],
           "color": "#e69f00",
@@ -1409,9 +1489,9 @@
         {
           "texto": "Tecnología #1 GOB",
           "caja": [
-            131.8,
-            484.7,
-            292.2,
+            131.4,
+            484.0,
+            292.6,
             502.0
           ],
           "color": "#cbd5e1",
@@ -1421,9 +1501,9 @@
         {
           "texto": "$3.375",
           "caja": [
-            413.0,
+            411.0,
             438.8,
-            531.0,
+            533.0,
             469.3
           ],
           "color": "#e69f00",
@@ -1433,9 +1513,9 @@
         {
           "texto": "Senior + Lead (N=120)",
           "caja": [
-            374.9,
-            485.3,
-            569.1,
+            373.6,
+            485.0,
+            570.4,
             502.0
           ],
           "color": "#cbd5e1",
@@ -1445,9 +1525,9 @@
         {
           "texto": "+60,7%",
           "caja": [
-            666.2,
+            664.5,
             438.8,
-            797.8,
+            799.5,
             469.3
           ],
           "color": "#e69f00",
@@ -1457,9 +1537,9 @@
         {
           "texto": "Salto Senior + Lead",
           "caja": [
-            649.4,
-            485.3,
-            814.6,
+            649.1,
+            485.0,
+            814.9,
             502.0
           ],
           "color": "#cbd5e1",
@@ -1469,9 +1549,9 @@
         {
           "texto": "N=1.341",
           "caja": [
-            918.1,
+            916.0,
             438.8,
-            1065.9,
+            1068.0,
             469.3
           ],
           "color": "#e69f00",
@@ -1481,9 +1561,9 @@
         {
           "texto": "Salarios SO LatAm",
           "caja": [
-            915.0,
-            485.3,
-            1069.0,
+            914.0,
+            485.0,
+            1070.0,
             502.0
           ],
           "color": "#cbd5e1",
@@ -1494,8 +1574,8 @@
           "texto": "Manuel Yáñez Orellana  •  jmryanez.github.io",
           "caja": [
             95.0,
-            543.5,
-            502.7,
+            544.0,
+            499.1,
             562.3
           ],
           "color": "#cbd5e1",
@@ -1507,7 +1587,7 @@
           "caja": [
             95.0,
             568.6,
-            832.5,
+            864.1,
             608.0
           ],
           "color": "#cbd5e1",

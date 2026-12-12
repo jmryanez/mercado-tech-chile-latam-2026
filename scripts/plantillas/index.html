@@ -29,15 +29,14 @@
       --bg-card: #1F2937;
       --bg-card-hover: #263345;
       --border-color: #374151;
-      --border-focus: #1A73E8;
       --text-primary: #F9FAFB;
       --text-secondary: #9CA3AF;
       --text-muted: #94A3B8;
-      --google-blue: #1A73E8;
+      --google-blue: #1967D2;
       --google-blue-hover: #1557B0;
       --navy-deep: #1B365D;
       --accent-azure: #0072B2;
-      --accent-orange: #D55E00;
+      --accent-orange: #EE7A2A;
       --accent-teal: #009E73;
       --accent-gold: #F59E0B;
       --text-main: #F9FAFB;
@@ -131,7 +130,7 @@
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, #1A73E8, #0072B2);
+      background: linear-gradient(135deg, #1967D2, #0072B2);
       color: #FFF;
       font-size: 0.68rem;
       font-weight: 800;
@@ -196,7 +195,7 @@
       color: #FFFFFF;
       background: var(--google-blue);
       font-weight: 700;
-      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.45);
+      box-shadow: 0 2px 10px rgba(25, 103, 210, 0.45);
     }
 
     .nav-actions {
@@ -220,14 +219,14 @@
     .nav-cta:hover {
       background: var(--google-blue-hover) !important;
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+      box-shadow: 0 4px 12px rgba(25, 103, 210, 0.3);
     }
 
     /* HERO SECTION */
     .hero {
       position: relative;
       padding: 5rem 1.5rem 4rem;
-      background: radial-gradient(circle at 50% 20%, rgba(26, 115, 232, 0.12) 0%, transparent 70%);
+      background: radial-gradient(circle at 50% 20%, rgba(25, 103, 210, 0.12) 0%, transparent 70%);
       border-bottom: 1px solid var(--border-color);
       text-align: center;
     }
@@ -241,8 +240,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(26, 115, 232, 0.15);
-      border: 1px solid rgba(26, 115, 232, 0.35);
+      background: rgba(25, 103, 210, 0.15);
+      border: 1px solid rgba(25, 103, 210, 0.35);
       color: #60A5FA;
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
@@ -361,7 +360,7 @@
     .btn-primary {
       background: var(--google-blue);
       color: #FFF;
-      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.4);
+      box-shadow: 0 4px 14px rgba(25, 103, 210, 0.4);
     }
 
     .btn-primary:hover {
@@ -521,7 +520,7 @@
       width: fit-content;
     }
 
-    .phase-1 { background: rgba(26, 115, 232, 0.15); color: #60A5FA; }
+    .phase-1 { background: rgba(25, 103, 210, 0.15); color: #60A5FA; }
     .phase-2 { background: rgba(0, 114, 178, 0.15); color: #38BDF8; }
     .phase-3 { background: rgba(0, 158, 115, 0.15); color: #34D399; }
     .phase-4 { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
@@ -770,15 +769,15 @@
       border-radius: var(--radius-sm);
       font-size: 0.75rem;
       font-weight: 700;
-      background: rgba(26, 115, 232, 0.15);
+      background: rgba(25, 103, 210, 0.15);
       color: #60A5FA;
-      border: 1px solid rgba(26, 115, 232, 0.3);
+      border: 1px solid rgba(25, 103, 210, 0.3);
     }
 
     /* PITCH & ABOUT BOX */
     .pitch-box {
       background: linear-gradient(135deg, rgba(27, 54, 93, 0.4), rgba(17, 24, 39, 0.9));
-      border: 1px solid rgba(26, 115, 232, 0.3);
+      border: 1px solid rgba(25, 103, 210, 0.3);
       border-radius: var(--radius-lg);
       padding: 2.5rem;
       margin-bottom: 4rem;
@@ -1035,7 +1034,7 @@
     .stat-clickable:hover {
       transform: translateY(-4px);
       border-color: #3B82F6;
-      box-shadow: 0 10px 25px rgba(26, 115, 232, 0.25);
+      box-shadow: 0 10px 25px rgba(25, 103, 210, 0.25);
     }
     .stat-clickable:focus {
       outline: 2px solid var(--google-blue);
@@ -1116,7 +1115,7 @@
       border-color: rgba(255, 255, 255, 0.2);
       color: #FFFFFF;
       font-weight: 700;
-      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.4);
+      box-shadow: 0 4px 14px rgba(25, 103, 210, 0.4);
     }
     .explorer-tab-btn .tab-count {
       background: rgba(255, 255, 255, 0.12);
@@ -1189,7 +1188,7 @@
     .dt-input:focus {
       outline: none;
       border-color: #60A5FA;
-      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.25);
+      box-shadow: 0 0 0 3px rgba(25, 103, 210, 0.25);
     }
     .dt-filters-group {
       display: flex;
@@ -1228,7 +1227,11 @@
       gap: 0.4rem;
       transition: all 0.2s;
     }
-    .dt-btn-action:hover {
+    .dt-btn-action:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .dt-btn-action:hover:not(:disabled) {
       background: var(--bg-card-hover);
       color: var(--text-primary);
       border-color: #60A5FA;
@@ -1447,12 +1450,12 @@
     .phase-card-interactive:hover {
       transform: translateY(-6px);
       border-color: #3B82F6;
-      box-shadow: 0 12px 30px rgba(26, 115, 232, 0.22);
+      box-shadow: 0 12px 30px rgba(25, 103, 210, 0.22);
     }
     .phase-card-interactive.active-phase {
       border-color: #3B82F6;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.6), 0 12px 30px rgba(26, 115, 232, 0.25);
-      background: linear-gradient(180deg, rgba(26, 115, 232, 0.08) 0%, var(--bg-surface) 100%);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.6), 0 12px 30px rgba(25, 103, 210, 0.25);
+      background: linear-gradient(180deg, rgba(25, 103, 210, 0.08) 0%, var(--bg-surface) 100%);
     }
     .phase-header-row {
       display: flex;
@@ -1482,7 +1485,7 @@
       font-family: var(--font-mono);
       color: #93C5FD;
       margin-bottom: 1rem;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
     .phase-card-footer {
       display: flex;
@@ -1569,7 +1572,7 @@
       border-color: #4B5563;
     }
     .deepdive-btn.active {
-      background: rgba(26, 115, 232, 0.2);
+      background: rgba(25, 103, 210, 0.2);
       border-color: #3B82F6;
       color: #93C5FD;
       box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
@@ -1700,14 +1703,14 @@
       transition: all 0.2s ease;
     }
     .phase-dl-primary {
-      background: #1A73E8;
+      background: #1967D2;
       color: #FFF;
-      border: 1px solid #1A73E8;
+      border: 1px solid #1967D2;
     }
     .phase-dl-primary:hover {
       background: #1557B0;
       color: #FFF;
-      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.35);
+      box-shadow: 0 4px 12px rgba(25, 103, 210, 0.35);
     }
     .phase-dl-secondary {
       background: rgba(255, 255, 255, 0.05);
@@ -1901,7 +1904,7 @@
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-md);">
             <div style="font-size: 0.75rem; color: #C084FC; font-weight: 700; text-transform: uppercase;">INE ESI Chile 2025 (Referencia Oficial)</div>
             <div style="font-size: 1.5rem; font-weight: 800; font-family: var(--font-mono); color: #F9FAFB; margin: 0.25rem 0;">2 Indicadores Oficiales</div>
-            <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ine_esi_mediana_clp.str}} mediana • {{ine_media_clp.str}} media</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ine_esi_mediana_clp.str}} mediana • {{ine_media_clp.str}} CLP media</div>
           </div>
         </div>
 
@@ -1939,7 +1942,7 @@
             </select>
           </div>
           <div class="dt-filters-group">
-            <button class="dt-btn-action" onclick="exportN30CSV()">📥 Exportar Matriz CSV</button>
+            <button class="dt-btn-action" id="n30Export" onclick="exportN30CSV()">📥 Exportar Matriz CSV</button>
           </div>
         </div>
 
@@ -1955,7 +1958,7 @@
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('med_usd')">Mediana USD / Mes <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('p25_usd')">Rango Intercuartílico (p25–p75 USD) <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('iqr_usd')">Amplitud IQR USD <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('med_clp')">Mediana CLP (Ref. {{dolar_observado_bcch.str}}) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('med_clp')">Mediana CLP (Ref. {{dolar_observado_bcch.str}} CLP/USD) <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortN30Table('ic95_mediana_inf_usd')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){sortN30Table('ic95_mediana_inf_usd');event.preventDefault();}">IC 95% Mediana (USD) <span class="sort-icon">↕</span></th>
                 <th scope="col">Tratamiento Metodológico Google</th>
               </tr>
@@ -1999,7 +2002,7 @@
             </select>
           </div>
           <div class="dt-filters-group">
-            <button class="dt-btn-action" onclick="exportSalCSV()">📥 Exportar Bandas CSV</button>
+            <button class="dt-btn-action" id="salExport" onclick="exportSalCSV()">📥 Exportar Bandas CSV</button>
           </div>
         </div>
 
@@ -2104,7 +2107,7 @@
             Definición de la tarea empresarial para el patrocinador (Consultora RRHH & Academia Digital). Aplicación de los 5 Porqués para identificar la causa raíz, formalización del Alcance del Trabajo (SOW con 7 entregables) y 4 preguntas S.M.A.R.T.
           </p>
           <div class="phase-doc-badge">
-            <span>📄</span> 01_Alcance_del_Trabajo_SOW.docx
+            <span>📄</span> 01_<wbr>Alcance_<wbr>del_<wbr>Trabajo_<wbr>SOW.docx
           </div>
         </div>
         <div>
@@ -2133,7 +2136,7 @@
             Recopilación inmutable de {{total_registros_crudos.str}} registros crudos de 4 fuentes independientes. Evaluación formal bajo el Marco ROCCC de Google, catalogación de metadatos (descriptivos/estructurales/admin), separación Wide/Long y control de privacidad (las fuentes no traen datos personales identificables).
           </p>
           <div class="phase-doc-badge">
-            <span>📄</span> 02_Descripcion_Fuentes_y_ROCCC.docx
+            <span>📄</span> 02_<wbr>Descripcion_<wbr>Fuentes_<wbr>y_<wbr>ROCCC.docx
           </div>
         </div>
         <div>
@@ -2162,7 +2165,7 @@
             Construcción de pipeline reproducible en Python (pandas, numpy, regex) para limpieza determinista. Ejecución de los 6 tipos formales de validación de Google, lista de verificación de 12 puntos y Changelog oficial de 7 campos.
           </p>
           <div class="phase-doc-badge">
-            <span>📄</span> 03_Documentacion_Limpieza_y_Changelog.docx
+            <span>📄</span> 03_<wbr>Documentacion_<wbr>Limpieza_<wbr>y_<wbr>Changelog.docx
           </div>
         </div>
         <div>
@@ -2191,7 +2194,7 @@
             Consultas analíticas relacionales en SQLite con tablas temporales y control de uniones 1:N (evitando sesgos de duplicación de {{so_sesgo_dup.str}} USD en el promedio de SO). Cálculo de medianas y bandas intercuartiles p25–p75. Evaluación rigurosa de Correlación ≠ Causalidad en Remoto Local.
           </p>
           <div class="phase-doc-badge">
-            <span>📄</span> 04_Resumen_Analisis_SQL_y_Python.docx
+            <span>📄</span> 04_<wbr>Resumen_<wbr>Analisis_<wbr>SQL_<wbr>y_<wbr>Python.docx
           </div>
         </div>
         <div>
@@ -2222,7 +2225,7 @@
             Presentación ejecutiva de 14 diapositivas panorámicas (16:9) estructurada para una sesión de 30 minutos ({{agenda_sesion_30min.str}}). Visualizaciones con honestidad escalar (ejes en 0), accesibilidad para daltonismo y diseño ejecutivo.
           </p>
           <div class="phase-doc-badge">
-            <span>📄</span> 05_Diseno_Visual_Tableau_y_Presentacion.docx
+            <span>📄</span> 05_<wbr>Diseno_<wbr>Visual_<wbr>Tableau_<wbr>y_<wbr>Presentacion.docx
           </div>
         </div>
         <div>
@@ -2251,7 +2254,7 @@
             4 conclusiones de alto nivel y 3 recomendaciones prioritarias sustentadas en grupos con N ≥ 30 (regla práctica del curso). Matriz de alternativas con Pros y Contras, hoja de ruta Qué/Quién/Cuándo (30, 60 y 90 días con KPIs), viñetas X-Y-Z, historia STAR y elevator pitch.
           </p>
           <div class="phase-doc-badge">
-            <span>📄</span> 06_Plan_de_Accion_y_Conclusiones_Finales.docx
+            <span>📄</span> 06_<wbr>Plan_<wbr>de_<wbr>Accion_<wbr>y_<wbr>Conclusiones_<wbr>Finales.docx
           </div>
         </div>
         <div>
@@ -2436,7 +2439,7 @@
             <div class="pillar-card-title">🧹 Los 6 Tipos de Validación Google</div>
             <ul class="pillar-list">
               <li><strong>1. Tipo de Dato:</strong> Conversión estricta en pandas (enteros, flotantes con 2 decimales y fechas estándar ISO 8601).</li>
-              <li><strong>2. Rango de Datos:</strong> Anulación de salarios imposibles: piso de {{salario_min_filtro_usd.str}}/mes en Get on Board (<a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>) y rango anual de {{so_filtro_anual_min_usd.str}} a {{so_filtro_anual_max_usd.str}} en Stack Overflow.</li>
+              <li><strong>2. Rango de Datos:</strong> Anulación de salarios imposibles: piso de {{salario_min_filtro_usd.str}} USD/mes en Get on Board (<a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">https://www.getonbrd.com</a>) y rango anual de {{so_filtro_anual_min_usd.str}} a {{so_filtro_anual_max_usd.str}} USD/año en Stack Overflow.</li>
               <li><strong>3. Restricción de Integridad:</strong> Deduplicación por clave primaria compuesta de vacante (job_id) y habilidad técnica.</li>
               <li><strong>4. Coherencia Lógica:</strong> Verificación algorítmica de que el salario mínimo reportado no supere al salario máximo ofertado.</li>
               <li><strong>5. Estructura:</strong> Normalización relacional de tablas maestras de vacantes y tablas transaccionales de tecnologías.</li>
@@ -2528,7 +2531,7 @@
               <li><strong>Distribución Asimétrica Positiva:</strong> Justificación técnica del descarte de la media aritmética en favor de la mediana frente a sueldos atípicos (outliers).</li>
               <li><strong>Bandas Intercuartiles p25–p75:</strong> Rango de dispersión robusto que captura el 50% central del mercado sin distorsiones.</li>
               <li><strong>Salto Crítico a Senior + Lead ({{pub_tot_salto_pct.str}}):</strong> En <a href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer">Get on Board</a> Total (niveles agrupados por privacidad), el salto al grupo Senior + Lead es de {{pub_tot_salto_pct.str}} (mediana {{pub_tot_senior_lead_mediana.str}} USD); en Chile Local la mediana de Senior + Lead se sitúa en {{pub_cl_senior_lead_mediana.str}} USD. En Stack Overflow LatAm, entre tramos consecutivos de años de experiencia, el mayor salto porcentual ocurre {{so_mayor_salto_tramo.texto}}.</li>
-              <li><strong>Cloud en cargos Senior + Lead (no concluyente):</strong> En Get on Board, las vacantes con Cloud muestran una diferencia observada de {{pub_sl_cloud_diff.str}} frente a sin Cloud ({{pub_sl_cloud_diff.ic}}: el intervalo incluye el cero).</li>
+              <li><strong>Cloud en cargos Senior + Lead (no concluyente):</strong> En Get on Board, las vacantes con Cloud muestran una diferencia observada de {{pub_sl_cloud_diff.str}} USD frente a sin Cloud ({{pub_sl_cloud_diff.ic}}: el intervalo incluye el cero).</li>
             </ul>
 
             <p class="vis-fuente" data-fuentes-auto></p>
@@ -2750,7 +2753,7 @@
           </div>
           <div class="vis-qa-item">
             <span class="vis-qa-label a">💡 Hallazgo & Respuesta Directa:</span>
-            <span class="vis-qa-text a-text">SQL es el requisito más masivo ({{tecnologia_top1_pct.str}} de las ofertas de Get on Board). En cargos Senior + Lead, la diferencia observada asociada a Cloud es de {{pub_sl_cloud_diff.str}} ({{pub_sl_cloud_diff.ic}}: el intervalo bootstrap del 95% incluye el cero).</span>
+            <span class="vis-qa-text a-text">SQL es el requisito más masivo ({{tecnologia_top1_pct.str}} de las ofertas de Get on Board). En cargos Senior + Lead, la diferencia observada asociada a Cloud es de {{pub_sl_cloud_diff.str}} USD ({{pub_sl_cloud_diff.ic}}: el intervalo bootstrap del 95% incluye el cero).</span>
           </div>
         </div>
 
@@ -3563,6 +3566,8 @@
       const el = document.getElementById(id);
       if (!el) return;
       el.hidden = hay;
+      const btn = document.getElementById(id.replace('Aviso', 'Export'));
+      if (btn) { btn.disabled = !hay; btn.title = hay ? '' : 'No hay filas para descargar'; }
       el.textContent = hay ? '' : 'Ninguna fila coincide con la búsqueda o el filtro elegido: no hay filas para mostrar ni para descargar.';
     }
 

@@ -24,7 +24,10 @@ import zipfile
 import textwrap
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+import matplotlib
+
+matplotlib.use("Agg")  # mismo dibujo en cualquier sistema: el backend nativo de macOS mide los textos distinto
+import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.colors as mcolors
 import matplotlib.ticker as mtick
 from matplotlib.ticker import FuncFormatter
@@ -37,7 +40,8 @@ from politica_publicacion import patron_bcch, volcar_json, FUENTES, CREDITO_FUEN
 import celdas_vacias  # noqa: E402
 from formato_dinero import dinero, numero, redondear  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.collections import LineCollection, PathCollection
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 CLEAN_DIR = BASE_DIR / "03_Fase_Procesar_Process" / "datos_limpios_processed"
@@ -85,6 +89,12 @@ def fmt_es_num(val, decimals=1):
 
 
 META_STR = CIFRAS["meta_mejora_pct"]["str"]
+META_PCT = float(CIFRAS["meta_mejora_pct"]["val"])  # línea meta del gráfico 01
+DESPEJE_USD = 115  # aire (en USD del eje) entre una barra del gráfico 04 y su etiqueta
+DESPEJE_TAPA_PT = 7.0  # aire entre la tapa de una barra de error y su rótulo (más que los 5 pt de holgura)
+MARGEN_IZQ_ANIOS = 0.6  # gráfico 07: espacio (en años) a la izquierda del primer año
+MARGEN_DER_ANIOS = 0.2  # y a la derecha del último
+DESPEJE_PCT = 0.7  # aire (en puntos porcentuales del eje) entre una etiqueta y lo que rotula
 _P1_META = pd.read_csv(RES_DIR / "resumen_p1_tecnologias_gob_vs_so.csv").sort_values("pct_demanda_gob_total", ascending=False)
 _P1_META = _P1_META[_P1_META["pct_demanda_gob_total"] >= float(CIFRAS["meta_mejora_pct"]["val"])]
 N_TOP_META = len(_P1_META)
@@ -248,6 +258,7 @@ def envolver_lineas(t: str, width: int = 70, **kw) -> list:
 
 FUENTES_PNG = {}  # fuentes que nombra cada PNG (las hereda la diapositiva que lo incrusta)
 CAJAS_OG = []  # cajas de texto de og_image (regla R117 del validador: contraste medido en la imagen)
+GEOMETRIA_FIG = {}  # obstáculos que midió verificar_sin_solapes en cada PNG (barras, bigotes, líneas de referencia, marcadores)
 TEXTOS_FIG = {}  # todos los textos dibujados en cada PNG (regla R98: cada monto escrito debe salir de los datos publicados)
 
 
@@ -278,6 +289,45 @@ def fuentes_en_texto(fig) -> set:
     return claves
 
 
+def _marcadores(fig, holgura_pt: float = 5.0) -> list:
+    """Centro, semiancho y semialto (en píxeles, con una holgura) de cada marcador dibujado en los ejes de la figura (triángulos, cuadrados, círculos
+    de las series). Regla de la versión 1.21.1: ninguna etiqueta puede quedar pegada a un marcador de otra serie (la
+    etiqueta «$9.917 (N<30)» del gráfico 07 tocaba el triángulo de Empresas Grandes)."""
+    fig.canvas.draw()
+    out = []
+    for ax in fig.axes:
+        for ln in ax.get_lines():
+            if not ln.get_visible() or ln.get_marker() in (None, "None", "", " ", ","):
+                continue
+            xs, ys = ln.get_xdata(), ln.get_ydata()
+            if len(xs) == 0:
+                continue
+            k = fig.dpi / 72
+            holgura = holgura_pt * k  # 5 pt de aire entre una etiqueta y cualquier marcador
+            m, e = ln.get_marker(), ln.get_markeredgewidth()
+            # semiancho y semialto reales del marcador: «|» y «_» son trazos finos (las tapas de las barras de error)
+            if m == "|":
+                hw, hh = e / 2 * k, (ln.get_markersize() / 2 + e / 2) * k
+            elif m == "_":
+                hw, hh = (ln.get_markersize() / 2 + e / 2) * k, e / 2 * k
+            else:
+                hw = hh = (ln.get_markersize() / 2 + e / 2) * k
+            for px, py in ax.transData.transform(list(zip(xs, ys))):
+                out.append((float(px), float(py), hw + holgura, hh + holgura, ax, m))
+        # los puntos de dispersión (scatter) también son marcadores, con su radio real más 2 px de aire, el mismo que usa
+        # colocar_etiquetas para las burbujas (segunda revisión independiente de la 1.21.1, #7: el manifiesto contaba 0
+        # marcadores en los gráficos 02 y 04)
+        for col in ax.collections:
+            if not (isinstance(col, PathCollection) and col.get_visible()) or len(col.get_offsets()) == 0:
+                continue
+            tamanos = np.resize(np.asarray(col.get_sizes(), dtype=float), len(col.get_offsets()))
+            centros = col.get_offset_transform().transform(np.asarray(col.get_offsets(), dtype=float))
+            for (px, py), s_pt2 in zip(centros, tamanos):
+                r = (s_pt2 ** 0.5) / 2 * fig.dpi / 72 + 2
+                out.append((float(px), float(py), r, r, ax, "o"))
+    return out
+
+
 def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
     """Regla inmutable (ronda 20): ningún texto de un gráfico o diapositiva puede montarse sobre otro (títulos de ejes,
     pies de fuente, rótulos, etiquetas, leyendas). Si ocurre, el pipeline se detiene antes de guardar."""
@@ -302,9 +352,168 @@ def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
     faltan = [c for c in fuentes_en_texto(fig) if URL_FUENTE[c].rstrip("/") not in todo]
     if faltan:
         choques.append("nombra la fuente sin su enlace: " + ", ".join(NOMBRE_FUENTE[c] for c in faltan))
+    # ningún texto dentro de un panel queda encima o pegado a un marcador de una serie (versión 1.21.1)
+    # Excepción única: el rótulo de un intervalo (gid «rotulo_ic») va a continuación de la tapa de su propia barra de
+    # error, en la misma fila; cualquier otro marcador cuenta.
+    marcas = _marcadores(fig)
+    rend = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        for t in ax.texts:
+            if not t.get_visible() or not str(t.get_text()).strip():
+                continue
+            a = t.get_window_extent(rend)
+            for px, py, hw, hh, ax_m, m in marcas:
+                if ax_m is not ax:
+                    continue
+                if t.get_gid() == "rotulo_ic" and m == "|" and a.y0 <= py <= a.y1 and a.x0 - px >= hw:
+                    continue  # va después de su propia tapa, separado al menos por su semiancho y la holgura
+                if m in ("|", "_"):  # trazo fino: su rectángulo
+                    toca = a.x0 < px + hw and a.x1 > px - hw and a.y0 < py + hh and a.y1 > py - hh
+                else:  # marcador lleno: círculo de su radio más la holgura (el mismo que usa colocar_etiquetas)
+                    cx, cy = min(max(px, a.x0), a.x1), min(max(py, a.y0), a.y1)
+                    toca = (cx - px) ** 2 + (cy - py) ** 2 < max(hw, hh) ** 2
+                if toca:
+                    choques.append(f"texto del gráfico «{str(t.get_text())[:60]}» queda pegado a un marcador de una serie")
+                    break
+    geo = {"marcadores": len(marcas), "barras": 0, "segmentos_error": 0, "lineas_referencia": 0,
+           "etiquetas_de_serie": 0, "choques": 0, "etiquetas_ambiguas": 0,
+           "etiquetas_del_lado_de_su_valor": LADO_DE_SU_VALOR.get(nombre, 0)}
+    for ax in fig.axes:
+        choques_ax, ambiguas = _choques_con_barras_y_lineas(fig, ax, marcas, geo)
+        choques.extend(choques_ax)
+        geo["etiquetas_ambiguas"] += ambiguas
+    geo["choques"] = len(choques)
     if choques:
         raise RuntimeError(f"{nombre}: textos superpuestos o incompletos: " + " | ".join(choques[:6]))
     TEXTOS_FIG[nombre] = textos_dibujados(fig)
+    GEOMETRIA_FIG[nombre] = geo
+
+
+def _lineas_de_referencia(ax) -> list:
+    """Extremos en píxeles de las líneas de referencia del panel (axvline/axhline: rectas sin marcador dibujadas en
+    coordenadas mixtas de datos y del eje), como la meta del 20% o las medianas de referencia."""
+    out = []
+    for ln in ax.get_lines():
+        xd, yd = np.asarray(ln.get_xdata(), dtype=float), np.asarray(ln.get_ydata(), dtype=float)
+        if (ln.get_visible() and ln.get_marker() in (None, "None", "", " ", ",") and len(xd) == 2
+                and ln.get_transform() != ax.transData and (xd[0] == xd[1] or yd[0] == yd[1])):
+            out.append(ln.get_transform().transform(np.column_stack([xd, yd])))
+    return out
+
+
+LADO_DE_SU_VALOR = {}  # por PNG: etiquetas de barra que se comprobó que quedan del mismo lado de la meta que su valor
+
+
+def _tapa_en_parte_una_barra(ax, caja, rend) -> bool:
+    for b in (b.get_window_extent(rend) for b in ax.patches
+              if isinstance(b, Rectangle) and b.get_visible() and b.get_width() != 0 and b.get_height() != 0):
+        ancho = min(caja.x1, b.x1) - max(caja.x0, b.x0)
+        alto = min(caja.y1, b.y1) - max(caja.y0, b.y0)
+        dentro = caja.x0 >= b.x0 - 0.5 and caja.x1 <= b.x1 + 0.5 and caja.y0 >= b.y0 - 0.5 and caja.y1 <= b.y1 + 0.5
+        if ancho > 0.5 and alto > 0.5 and not dentro:
+            return True
+    return False
+
+
+def despejar_linea_vertical(fig, ax, t, x_linea: float, x_ancla: float, intentos, nombre: str) -> None:
+    """La etiqueta de una barra queda entera del mismo lado de una línea de referencia vertical que el valor que
+    rotula (x_ancla: el final de la barra o de su bigote). Prueba las ubicaciones de «intentos» en orden (cada una
+    ajusta el texto) y toma la primera que no cruza la línea ni tapa en parte una barra. Sin ninguna, detiene el
+    pipeline. Segunda revisión independiente de la 1.21.1, #5: «17,2%», «17,1%» y «6,8% (±4,3 pp)» se pasaban a la
+    derecha de la meta del 20% y un valor bajo la meta se leía como si estuviera sobre ella."""
+    rend = fig.canvas.get_renderer()
+    for aplicar in intentos:
+        aplicar(t)
+        fig.canvas.draw()
+        caja = _caja_con_recuadro(t, rend)
+        linea_px = ax.transData.transform((x_linea, 0))[0]
+        del_lado = caja.x1 < linea_px - 0.5 if x_ancla < x_linea else caja.x0 > linea_px + 0.5
+        if del_lado and not _tapa_en_parte_una_barra(ax, caja, rend):
+            LADO_DE_SU_VALOR[nombre] = LADO_DE_SU_VALOR.get(nombre, 0) + 1
+            return
+    raise RuntimeError(f"{nombre}: la etiqueta «{t.get_text()}» no cabe del lado de la meta en que está su valor")
+
+
+def _dentro_de_la_barra(val: float, y_centro: float, despeje: float):
+    """Ubicación alternativa: texto blanco dentro de su barra, centrado en su alto y alineado a su final, con el mayor
+    tamaño que cabe."""
+    def aplicar(t, tam=[7.2]):
+        t.set_bbox(None)
+        t.set_position((val - despeje, y_centro))
+        t.set_ha("right")
+        t.set_color("white")
+        t.set_fontsize(tam[0])
+    return [lambda t, k=k: aplicar(t, [k]) for k in (7.2, 6.8, 6.4, 6.0)]
+
+
+def _caja_con_recuadro(t, rend):
+    """Caja del texto con su recuadro blanco (si lo tiene): el recuadro también tapa lo que hay debajo."""
+    caja = t.get_window_extent(rend)
+    parche = t.get_bbox_patch()
+    if parche is not None and parche.get_visible() and parche.get_alpha() not in (0, 0.0):
+        from matplotlib.transforms import Bbox
+        caja = Bbox.union([caja, parche.get_window_extent(rend)])
+    return caja
+
+
+def _choques_con_barras_y_lineas(fig, ax, marcas, geo):
+    """Revisión independiente de la 1.21.1 (#5 y #4): 1) ningún texto (con su recuadro) tapa en parte una barra: o
+    queda fuera de ella o entera dentro; 2) ningún texto cruza un bigote de una barra de error (LineCollection) ni, en un panel
+    de barras, una línea de referencia (axvline/axhline, como la meta del 20%); 3) una etiqueta de serie (colocar_etiquetas) queda más
+    cerca de su propio punto que de cualquier marcador de otra serie, para que no se lea como el valor de otro."""
+    rend = fig.canvas.get_renderer()
+    barras = [b.get_window_extent(rend) for b in ax.patches
+              if isinstance(b, Rectangle) and b.get_visible() and b.get_width() != 0 and b.get_height() != 0]
+    segmentos = []
+    for col in ax.collections:
+        if isinstance(col, LineCollection) and col.get_visible():
+            tr = col.get_transform()
+            segmentos += [tr.transform(np.asarray(s)[[0, -1]]) for s in col.get_segments() if len(s) >= 2]
+    # las líneas de referencia (axvline/axhline) cuentan en todos los paneles: en las barras, una etiqueta que cruza la
+    # meta se lee como un valor sobre el umbral; en las dispersiones, el recuadro blanco de una etiqueta cortaba la
+    # mediana punteada y la meta (segunda revisión independiente de la 1.21.1, #7)
+    referencias = _lineas_de_referencia(ax)
+    geo["barras"] += len(barras)
+    geo["segmentos_error"] += len(segmentos)
+    geo["lineas_referencia"] += len(referencias)
+    choques, ambiguas = [], 0
+
+    def _cruza(caja, extremos):
+        (x0, y0), (x1, y1) = extremos
+        return any(caja.x0 + 0.5 < x0 + (x1 - x0) * k / 40 < caja.x1 - 0.5 and caja.y0 + 0.5 < y0 + (y1 - y0) * k / 40 < caja.y1 - 0.5
+                   for k in range(41))
+
+    def _dist(caja, px, py):
+        cx, cy = min(max(px, caja.x0), caja.x1), min(max(py, caja.y0), caja.y1)
+        return ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
+
+    for t in ax.texts:
+        if not t.get_visible() or not str(t.get_text()).strip():
+            continue
+        caja, txt = _caja_con_recuadro(t, rend), str(t.get_text())[:60]
+        for b in barras:
+            ancho = min(caja.x1, b.x1) - max(caja.x0, b.x0)
+            alto = min(caja.y1, b.y1) - max(caja.y0, b.y0)
+            dentro = caja.x0 >= b.x0 - 0.5 and caja.x1 <= b.x1 + 0.5 and caja.y0 >= b.y0 - 0.5 and caja.y1 <= b.y1 + 0.5
+            if ancho > 0.5 and alto > 0.5 and not dentro:
+                choques.append(f"texto del gráfico «{txt}» tapa en parte una barra")
+                break
+        if any(_cruza(caja, s) for s in segmentos):
+            choques.append(f"texto del gráfico «{txt}» cruza el bigote de una barra de error")
+        if any(_cruza(caja, r) for r in referencias):
+            choques.append(f"texto del gráfico «{txt}» cruza una línea de referencia")
+        propio = getattr(t, "punto_propio", None)
+        if t.get_gid() == "etiqueta_serie":
+            geo["etiquetas_de_serie"] += 1
+        if t.get_gid() == "etiqueta_serie" and propio is not None and not getattr(t, "con_linea_guia", False):
+            px, py = ax.transData.transform(propio)
+            d_propio = _dist(caja, px, py)
+            for qx, qy, _, _, ax_m, _ in marcas:
+                if ax_m is ax and (qx - px) ** 2 + (qy - py) ** 2 > 4 and _dist(caja, qx, qy) <= d_propio:
+                    choques.append(f"la etiqueta «{txt}» queda más cerca de un marcador de otra serie que de su punto")
+                    ambiguas += 1
+                    break
+    return choques, ambiguas
 
 
 def burbujas_superpuestas(paneles) -> str:
@@ -355,6 +564,17 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
                 burbujas.append((x0 + (x1 - x0) * k / 30, y0 + (y1 - y0) * k / 30, 3.0))
     estilo = estilo or dict(fontsize=7.6, fontweight="bold", color=GRAY_DARK)
     n_pts = len(puntos)
+    # los marcadores de todas las series también son obstáculos, con su tamaño real más una holgura (versión 1.21.1)
+    marcas = [(px, py, max(hw, hh)) for px, py, hw, hh, ax_m, _ in _marcadores(fig) if ax_m is ax]
+    burbujas.extend(marcas)
+    # las líneas de referencia del panel (meta, medianas) también son obstáculos: se muestrean cada 3 px
+    for (x0, y0), (x1, y1) in _lineas_de_referencia(ax):
+        pasos = max(2, int(max(abs(x1 - x0), abs(y1 - y0)) / 3))
+        burbujas.extend((x0 + (x1 - x0) * k / pasos, y0 + (y1 - y0) * k / pasos, 2.5) for k in range(pasos + 1))
+    # marcadores de OTRAS series: los que no coinciden con ninguno de los puntos que se rotulan (revisión de la 1.21.1,
+    # #5: la etiqueta «$9.917 (N<30)» se leía como el valor del triángulo de Empresas Grandes 2020)
+    propios = [ax.transData.transform(pt) for pt in puntos]
+    ajenos = [(qx, qy, r) for qx, qy, r in marcas if all((qx - ox) ** 2 + (qy - oy) ** 2 > 4 for ox, oy in propios)]
     # burbujas que se superponen entre sí (centros más cerca que el radio mayor): se declaran en el pie del gráfico
     pegadas = {i: {j for j in range(n_pts) if j != i and (burbujas[i][0] - burbujas[j][0]) ** 2 + (burbujas[i][1] - burbujas[j][1]) ** 2
                    < max(burbujas[i][2], burbujas[j][2]) ** 2} for i in range(n_pts)}
@@ -375,7 +595,9 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
         px, py, r = burbujas[i]
         propia = _dist_caja(b, px, py) - r
         lx, ly = min(max(px, b.x0), b.x1), min(max(py, b.y0), b.y1)
-        for j in pegadas[i]:
+        # sin línea guía, frente a una burbuja superpuesta la etiqueta queda del lado de la suya; con línea guía, la línea
+        # termina en el punto que marca el centro de su burbuja y eso basta
+        for j in (pegadas[i] if not con_linea else ()):
             qx, qy, rj = burbujas[j]
             if _dist_caja(b, qx, qy) < _dist_caja(b, px, py) - 1:
                 return True
@@ -393,7 +615,11 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
                 u = max(0.0, min(1.0, ((qx - lx) * dx + (qy - ly) * dy) / L2))
                 if (lx + u * dx - qx) ** 2 + (ly + u * dy - qy) ** 2 < rj ** 2:
                     return True
-        return False
+        # la etiqueta queda más cerca de su punto que de cualquier marcador de otra serie: sin línea guía, contando el
+        # tamaño de cada marcador; con línea guía, su extremo más cerca del punto que del centro de cualquier otro
+        if con_linea:
+            return any(_dist_caja(b, qx, qy) <= _dist_caja(b, px, py) for qx, qy, _ in ajenos)
+        return any(_dist_caja(b, qx, qy) - rj <= propia for qx, qy, rj in ajenos)
 
     def choca(b):
         if b.x0 < caja_ax.x0 + 2 or b.x1 > caja_ax.x1 - 2 or b.y0 < caja_ax.y0 + 2 or b.y1 > caja_ax.y1 - 2:
@@ -408,13 +634,23 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
 
     direcciones = [(1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1)]
     lineas_guia = []
-    orden = sorted(range(len(textos)), key=lambda i: -tam_burbuja[i])
-    for i in orden:
-        (x, y), txt, (px, py, r) = puntos[i], textos[i], burbujas[i]
-        colocada = False
-        for paso in range(40):
+    DIRECCIONES_INTERMEDIAS = [(1, 0.5), (0.5, 1), (1, -0.5), (0.5, -1), (-1, 0.5), (-0.5, 1), (-1, -0.5), (-0.5, -1)]
+    PASOS_SIN_LINEA = 4  # hasta 18 px (4 pt) de su burbuja la etiqueta va sin línea guía
+
+    def _ubicar(i, pasos) -> bool:
+        # la etiqueta tal cual y, si su nombre tiene espacios, una variante más angosta con el nombre en dos líneas
+        nombre, _, resto = textos[i].partition("\n")
+        variantes = [textos[i]] + ([nombre.replace(" ", "\n", 1) + "\n" + resto] if " " in nombre and resto else [])
+        return any(_ubicar_texto(i, txt, pasos) for txt in variantes)
+
+    def _ubicar_texto(i, txt, pasos) -> bool:
+        (x, y), (px, py, r) = puntos[i], burbujas[i]
+        # con línea guía también prueba 8 direcciones intermedias (la línea de Google Cloud cruzaba la etiqueta de
+        # TypeScript en las 8 principales)
+        dirs = direcciones if pasos[0] < PASOS_SIN_LINEA else direcciones + DIRECCIONES_INTERMEDIAS
+        for paso in pasos:
             dist = r * 0.7 + 3 + paso * 6
-            for dx, dy in direcciones:
+            for dx, dy in dirs:
                 ha = "left" if dx > 0 else ("right" if dx < 0 else "center")
                 va = "bottom" if dy > 0 else ("top" if dy < 0 else "center")
                 tx, ty = ax.transData.inverted().transform((px + dx * dist, py + dy * dist))
@@ -422,24 +658,46 @@ def colocar_etiquetas(fig, ax, puntos, textos, tam_burbuja, obstaculos=(), linea
                             bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.9))
                 b = t.get_window_extent(rend).expanded(1.04, 1.08)
                 ax_px, ay_px = px + dx * dist, py + dy * dist
-                tramo = [(ax_px + (px - ax_px) * k / 40, ay_px + (py - ay_px) * k / 40) for k in range(41)] if paso > 1 else []
+                tramo = [(ax_px + (px - ax_px) * k / 40, ay_px + (py - ay_px) * k / 40) for k in range(41)] if paso > PASOS_SIN_LINEA - 1 else []
                 # la línea guía no puede cruzar otra etiqueta (regla R85: la línea de Azure pasaba bajo la etiqueta de
                 # Google Cloud y parecía ser suya), y la etiqueta no puede quedar sobre una línea ya dibujada
                 cruza = any(o.contains(qx, qy) for o in ocupadas for qx, qy in tramo[1:-1])
                 sobre_linea = any(b.contains(qx, qy) for qx, qy in lineas_guia)
-                if choca(b) or ambigua(b, i, paso > 1) or cruza or sobre_linea:
+                if choca(b) or ambigua(b, i, paso > PASOS_SIN_LINEA - 1) or cruza or sobre_linea:
                     t.remove()
                     continue
+                creados.append(t)
+                t.set_gid("etiqueta_serie")
+                t.punto_propio = (x, y)  # verificar_sin_solapes comprueba que nadie más quede más cerca
+                t.con_linea_guia = paso > PASOS_SIN_LINEA - 1
                 ocupadas.append(b)
                 lineas_guia.extend(tramo)
-                if paso > 1:
-                    ax.annotate("", xy=(x, y), xytext=(tx, ty), zorder=5, arrowprops=dict(arrowstyle="-", color=GRAY_MID, lw=0.7))
-                colocada = True
-                break
-            if colocada:
-                break
-        if not colocada:
-            raise RuntimeError(f"No hay lugar libre para la etiqueta «{txt.splitlines()[0]}» en el gráfico")
+                if paso > PASOS_SIN_LINEA - 1:
+                    creados.append(ax.annotate("", xy=(x, y), xytext=(tx, ty), zorder=5,
+                                               arrowprops=dict(arrowstyle="-", color=GRAY_MID, lw=0.7)))
+                return True
+        return False
+
+    # dos rondas: primero las etiquetas que caben junto a su burbuja (sin línea guía) y después, con línea guía, las
+    # demás; así una etiqueta con línea guía no le quita a otra su único lugar junto a su burbuja (segunda revisión
+    # independiente de la 1.21.1, #7: con la meta y la mediana como obstáculos, Azure se quedaba sin lugar)
+    # si una etiqueta no encuentra lugar, se borran las del panel y se reintenta con ella al frente (hasta una vez por
+    # etiqueta): el orden por tamaño de burbuja dejaba a MongoDB sin lugar por la etiqueta de Microsoft SQL Server
+    orden = sorted(range(len(textos)), key=lambda i: -tam_burbuja[i])
+    base_ocupadas = list(ocupadas)
+    creados = []
+    for _ in range(len(textos) + 1):
+        pendientes = [i for i in orden if not _ubicar(i, range(PASOS_SIN_LINEA))]
+        fallida = next((i for i in pendientes if not _ubicar(i, range(PASOS_SIN_LINEA, 90))), None)
+        if fallida is None:
+            return
+        for art in creados:
+            art.remove()
+        creados.clear()
+        ocupadas[:] = base_ocupadas
+        lineas_guia.clear()
+        orden = [fallida] + [i for i in orden if i != fallida]
+    raise RuntimeError(f"No hay lugar libre para la etiqueta «{textos[orden[0]].splitlines()[0]}» en el gráfico")
 
 
 # =============================================================================
@@ -469,16 +727,17 @@ def fig_01_demanda_vs_adopcion() -> Path:
     h = 0.25
 
     ax.barh(y + h, df["gob"], height=h, color=NAVY, label=f"Demanda Ofertas GOB 2026 (N={CIFRAS['gob_total_scope']['str']})", zorder=3)
-    ax.barh(y, df["so_cl"], height=h, color=TEAL, label=f"Uso declarado Chile SO 2024 (N={CIFRAS['so_chile_total']['str']}, ±MOE 95% en pp)", zorder=3, xerr=df["moe_cl"], capsize=3, error_kw=dict(ecolor="#004D36", lw=1.2, capthick=1.2))
+    ax.barh(y, df["so_cl"], height=h, color=TEAL, label=f"Uso declarado Chile SO 2024 (N={CIFRAS['so_chile_total']['str']}, ±MOE 95% en pp)", zorder=3, xerr=df["moe_cl"], capsize=0, error_kw=dict(ecolor="#004D36", lw=1.2, capthick=1.2))
     ax.barh(y - h, df["so_lat"], height=h, color=AMBER, alpha=0.9, label=f"Uso declarado LatAm SO 2024 (N={CIFRAS['so_latam_total']['str']})", zorder=3)
 
-    ax.axvline(20.0, color=ORANGE, linestyle="--", linewidth=1.6, zorder=4)
+    ax.axvline(META_PCT, color=ORANGE, linestyle="--", linewidth=1.6, zorder=4)
     ax.text(20.7, len(df) - 0.25, f"Meta ≥ {META_STR} (Obj. Métrico #1)", color=ORANGE_TEXTO, fontsize=9, fontweight="bold")
 
+    por_despejar = []  # etiquetas que se apartan de la meta una vez fijada la escala del eje
     for i, val in enumerate(df["gob"]):
-        ax.text(
-            val + 0.7,
-            i + h + 0.02,
+        t_gob = ax.text(
+            val + DESPEJE_PCT,
+            i + h + 0.05,  # sobre la mitad alta de su barra: no toca la tapa de la barra de error de Chile (v1.21.1)
             fmt_es_pct(val, 1),
             va="center",
             fontsize=7.8,
@@ -487,9 +746,12 @@ def fig_01_demanda_vs_adopcion() -> Path:
             zorder=6,
             bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.92),
         )
+        por_despejar.append((t_gob, val, [lambda t: None] + _dentro_de_la_barra(val, i + h, DESPEJE_PCT)))
     for i, (val, moe) in enumerate(zip(df["so_cl"], df["moe_cl"])):
-        ax.text(
-            val + moe + 0.7,
+        # a la derecha del bigote y también del final de la barra de LatAm de su fila, que queda justo debajo
+        x_libre = max(val + moe, df["so_lat"].iloc[i])
+        t_cl = ax.text(
+            x_libre + DESPEJE_PCT,
             i - 0.01,
             f"{fmt_es_pct(val, 1)} (±{fmt_es_num(moe, 1)} pp)",
             va="center",
@@ -498,6 +760,18 @@ def fig_01_demanda_vs_adopcion() -> Path:
             zorder=6,
             bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.92),
         )
+        x_bigote = val + moe
+
+        def _tras_el_bigote(t, tam, corto, x=x_bigote, v=val, m=moe, fila=i):
+            # sin recuadro y centrada en su fila, su alto cabe en el de la barra de Chile y no tapa la barra de LatAm de
+            # abajo; en su forma corta omite «pp», que la leyenda ya dice («±MOE 95% en pp»)
+            t.set_bbox(None)
+            t.set_position((x + DESPEJE_PCT, fila))
+            t.set_fontsize(tam)
+            if corto:
+                t.set_text(f"{fmt_es_pct(v, 1)} ±{fmt_es_num(m, 1)}")
+        por_despejar.append((t_cl, x_bigote, [lambda t: None] + [lambda t, k=k, c=c, f=_tras_el_bigote: f(t, k, c)
+                                                                  for c in (False, True) for k in (7.3, 6.8, 6.4, 6.0)]))
 
     ax.set_yticks(y)
     ax.set_yticklabels(df["label"], fontsize=8.8, fontweight="bold", color=GRAY_DARK)
@@ -527,6 +801,9 @@ def fig_01_demanda_vs_adopcion() -> Path:
     ax.legend(loc="lower right", frameon=False, fontsize=8.8)
     pie_fuente(fig, f"Fuente: Get on Board API v0 (01-ene a 10-nov-2026, zona America/Santiago, N={CIFRAS['gob_total_scope']['str']}) y Stack Overflow Survey 2024 (Chile N={CIFRAS['so_chile_total']['str']}; LatAm 19 países N={CIFRAS['so_latam_total']['str']}). Poblaciones separadas.", gob=True, so=True)
     ajustar_con_pie(fig, 0.92)
+    # con la disposición final de la figura (el pie y la leyenda mueven los ejes)
+    for t_et, x_ancla, intentos in por_despejar:
+        despejar_linea_vertical(fig, ax, t_et, META_PCT, x_ancla, intentos, "01_demanda_vs_adopcion_p1.png")
     out = VIZ_DIR / "01_demanda_vs_adopcion_p1.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
     verificar_sin_solapes(fig, out.name)
@@ -639,8 +916,8 @@ def fig_03_mapa_calor_tecnologias() -> Path:
                 {
                     "Tech": f"{item['tecnologia']} ({tipo[:3]})",
                     f"GOB Total\n(N={CIFRAS['gob_total_scope']['str']})": item["pct_demanda_gob_total"],
-                    f"GOB Chile\nLocal ({CIFRAS['gob_chile_local_total']['str']})": item["pct_gob_chile_local"],
-                    f"GOB Remoto\nsin país ({CIFRAS['gob_remoto_sin_pais_total']['str']})": item["pct_gob_remoto"],
+                    f"GOB Chile\nLocal (N={CIFRAS['gob_chile_local_total']['str']})": item["pct_gob_chile_local"],
+                    f"GOB Remoto\nsin país (N={CIFRAS['gob_remoto_sin_pais_total']['str']})": item["pct_gob_remoto"],
                     f"SO Chile\n(N={CIFRAS['so_chile_total']['str']})": item["pct_adopcion_chile"],
                     f"SO LatAm\n(N={CIFRAS['so_latam_total']['str']})": item["pct_adopcion_latam"],
                 }
@@ -725,12 +1002,15 @@ def fig_04_bandas_experiencia() -> Path:
     # Panel B: Stack Overflow LatAm
     ax2 = axes[1]
     so_order = ["0-1 años (<2)", "2-4 años", "5-9 años", "10+ años"]
+    cl_med = float(CIFRAS["so_chile_salario_mediano"]["val"])
+    ax2.axvline(cl_med, color=ORANGE, linestyle="--", linewidth=1.5, zorder=4)
+    por_despejar = []
     for idx, seg in enumerate(so_order):
         r = so_df.loc[seg]
         ax2.barh(idx, r["p75_usd"] - r["p25_usd"], left=r["p25_usd"], height=0.48, color=TEAL, alpha=0.32, edgecolor=TEAL, linewidth=1.3, zorder=3)
         ax2.scatter([r["mediana_usd"]], [idx], color=NAVY, s=90, zorder=5)
-        ax2.text(
-            r["p75_usd"] + 115,
+        t_med = ax2.text(
+            r["p75_usd"] + DESPEJE_USD,
             idx,
             f"Med: {dinero(r['mediana_usd'])}\n(N={r['n']})",
             va="center",
@@ -740,10 +1020,18 @@ def fig_04_bandas_experiencia() -> Path:
             zorder=6,
             bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="none", alpha=0.92),
         )
+        def _sobre_la_banda(t, tam, med=r["mediana_usd"], fila=idx, n=r["n"]):
+            # en una línea, centrada sobre su mediana y en el espacio libre encima de su banda
+            t.set_text(f"Med: {dinero(med)} (N={n})")
+            t.set_position((med, fila + 0.27))
+            t.set_ha("center")
+            t.set_va("bottom")
+            t.set_bbox(None)
+            t.set_fontsize(tam)
+        por_despejar.append((t_med, r["p75_usd"], [lambda t: None] + [lambda t, k=k, f=_sobre_la_banda: f(t, k) for k in (8.2, 7.6)]))
 
-    cl_med = float(CIFRAS["so_chile_salario_mediano"]["val"])
-    ax2.axvline(cl_med, color=ORANGE, linestyle="--", linewidth=1.5, zorder=4)
-    ax2.text(cl_med + 120, 1.48, f"Mediana Chile SO\n{dinero(cl_med)} (N={CIFRAS['so_chile_salarios_validos']['str']})", color=ORANGE_TEXTO, fontsize=8.3, fontweight="bold", zorder=6, bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92))
+    # el rótulo de la mediana de Chile va en el espacio libre entre las dos primeras filas, sin tocar ninguna barra
+    ax2.text(cl_med + DESPEJE_USD, 0.5, va="center", s=f"Mediana Chile SO\n{dinero(cl_med)} (N={CIFRAS['so_chile_salarios_validos']['str']})", color=ORANGE_TEXTO, fontsize=8.3, fontweight="bold", zorder=6, bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92))
     ax2.set_yticks(range(4))
     ax2.set_yticklabels(so_order, fontsize=9.2, fontweight="bold", color=GRAY_DARK)
     ax2.set_xlim(0, ax2.dataLim.x1 * 1.22)
@@ -763,6 +1051,9 @@ def fig_04_bandas_experiencia() -> Path:
     )
     pie_fuente(fig, "Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la mediana.", gob=True, so=True)
     ajustar_con_pie(fig, 0.91)
+    # con la disposición final de la figura
+    for t_et, x_ancla, intentos in por_despejar:
+        despejar_linea_vertical(fig, ax2, t_et, cl_med, x_ancla, intentos, "04_bandas_salariales_experiencia_p2.png")
     out = VIZ_DIR / "04_bandas_salariales_experiencia_p2.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
     verificar_sin_solapes(fig, out.name)
@@ -845,7 +1136,7 @@ def fig_05_modalidades_y_causalidad() -> Path:
         y=0.97,
     )
     pie_fuente(fig, f"Dólar Observado al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD; mediana nacional INE ESI 2025 = {CIFRAS['ine_esi_mediana_clp']['str']}/mes. Fuentes: {cita_texto('bcch')} • {cita_texto('ine')}. Panel B: composición por seniority de cada modalidad (correlación no implica causalidad).", gob=True, so=True)
-    fig.text(0.02, 0.925, f"Estratificación por Seniority (Q14): Senior + Lead Remoto sin país {CIFRAS['pub_rem_senior_lead_mediana']['str']} ({CIFRAS['pub_rem_senior_lead_n']['str']}) vs. Chile Local {CIFRAS['pub_cl_senior_lead_mediana']['str']} ({CIFRAS['pub_cl_senior_lead_n']['str']})", fontsize=8.2, color=NAVY, fontweight="bold", ha="left")
+    fig.text(0.02, 0.925, f"Estratificación por Seniority (Q14): Senior + Lead Remoto sin país {CIFRAS['pub_rem_senior_lead_mediana']['str']} USD (N={CIFRAS['pub_rem_senior_lead_n']['str']}) vs. Chile Local {CIFRAS['pub_cl_senior_lead_mediana']['str']} USD (N={CIFRAS['pub_cl_senior_lead_n']['str']})", fontsize=8.2, color=NAVY, fontweight="bold", ha="left")
     ajustar_con_pie(fig, 0.90)
     leyenda_bajo_titulo_x(fig, ax2, leg2, 0.38)
     out = VIZ_DIR / "05_modalidades_vs_ine_y_causalidad_p3_q12.png"
@@ -912,8 +1203,9 @@ def fig_06_latam_y_tamano_empresa() -> Path:
 
     ax.barh(range(len(paises)), paises["mediana_usd"], color=cols_p, height=0.6, zorder=3, xerr=xerr, capsize=3.5, error_kw=dict(ecolor=NAVY, lw=1.2, capthick=1.2))
     for i, r in paises.iterrows():
-        offset_x = xerr[1][i] + 130
-        ax.text(r["mediana_usd"] + offset_x, i, f"{dinero(r['mediana_usd'])} (N={r['n']})", va="center", fontsize=8.0, fontweight="bold", color=ORANGE_TEXTO if r["pais"] == "Chile" else GRAY_DARK)
+        # a continuación de su tapa, separado en puntos tipográficos (no en dólares): el aire no depende de la escala
+        ax.annotate(f"{dinero(r['mediana_usd'])} (N={r['n']})", xy=(r["mediana_usd"] + xerr[1][i], i),
+                    xytext=(DESPEJE_TAPA_PT, 0), textcoords="offset points", gid="rotulo_ic", va="center", fontsize=8.0, fontweight="bold", color=ORANGE_TEXTO if r["pais"] == "Chile" else GRAY_DARK)
     ax.set_yticks(range(len(paises)))
     ax.set_yticklabels(paises["pais"], fontsize=9.2, fontweight="bold", color=GRAY_DARK)
     ax.set_xlim(0, ax.dataLim.x1 * 1.25)
@@ -1025,6 +1317,9 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     ax.plot([], [], linestyle=":", color=GRAY_MID, marker="o", markerfacecolor="white", label="Punteado y sin relleno: N < 30 (exploratorio)")
 
     ax.set_xticks(years)
+    # margen a la izquierda de 2020: la etiqueta de ese punto puede ir a su izquierda, lejos de los marcadores de las
+    # otras series que lo rodean (revisión independiente de la 1.21.1, #5)
+    ax.set_xlim(years[0] - MARGEN_IZQ_ANIOS, years[-1] + MARGEN_DER_ANIOS)
     ax.set_xticklabels([f"2020\n(N={int(tot_y.loc[2020, 'n'])}, explor.)", f"2021\n(N={int(tot_y.loc[2021, 'n'])})", f"2022\n(N={int(tot_y.loc[2022, 'n'])})", f"2023\n(N={int(tot_y.loc[2023, 'n']):,})".replace(",", "."), f"2024\n(parcial, N={int(tot_y.loc[2024, 'n'])})"])
     ax.set_ylim(0, float(np.nanmax(piv.values)) * 1.15)
     ax.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
@@ -1165,6 +1460,15 @@ def _fijar_fecha_xlsx(ruta: Path) -> None:
             zout.writestr(info, datos)
 
 
+# Hojas que el libro publicado en Tableau Public usa como fuentes de datos (capturadas en su editor; versión 1.21.1)
+HOJAS_TABLERO = json.loads((BASE_DIR / "scripts/tableau_fuentes_de_datos.json").read_text(encoding="utf-8"))["hojas"]
+
+
+def _lista_es(xs) -> str:
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+
+
 def exportar_excel_tableau() -> Path:
     """Genera el Excel para Tableau Public desde los resúmenes públicos (nunca desde una copia congelada): cada hoja
     lleva su fuente con enlace y cumple la regla única de publicación de Get on Board."""
@@ -1178,7 +1482,7 @@ def exportar_excel_tableau() -> Path:
                 "4. Usar las hojas como fuentes independientes o tablas complementarias.",
                 f"5. Tipo de cambio referencial oficial: Dólar Observado al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD. Fuente: {cita_texto('bcch')}.",
                 "6. Licencias: Stack Overflow y Data Science Salaries se comparten con ODbL 1.0 (la base) / DbCL 1.0 (los contenidos); de Get on Board solo se publican estadísticas agregadas, por los términos de su API pública. Detalle de cada fuente: descargas/LEEME_Licencias.txt del repositorio.",
-                "7. La hoja P4_Tamano_DSS conserva su nombre porque el tablero publicado en Tableau Public la usa como tabla de datos; contiene la serie anual 2020-2024 del dataset Data Science Salaries 2024 (Kaggle), solo residentes en EE.UU.",
+                f"7. El tablero publicado en Tableau Public usa como fuentes de datos las hojas {_lista_es(HOJAS_TABLERO)}; las demás hojas son tablas complementarias para quien descargue este archivo (por ejemplo, P4_Tamano_DSS trae la serie anual 2020-2024 del dataset Data Science Salaries 2024 (Kaggle), solo residentes en EE.UU.).",
             ]
         }
     )
@@ -1239,6 +1543,9 @@ def exportar_excel_tableau() -> Path:
         "Mapa_LatAm_19_Paises": df_paises,
     }
 
+    _faltan = [h for h in HOJAS_TABLERO if h not in sheets]
+    if _faltan:
+        raise ValueError(f"el Excel no trae hojas que usa el tablero de Tableau Public: {_faltan}")
     for _nombre in list(sheets):
         sheets[_nombre] = _gob_solo_agregado(sheets[_nombre], _nombre in _HOJAS_SOLO_GOB)
         _d = sheets[_nombre]
@@ -1638,6 +1945,11 @@ def generar_manifiesto_graficos() -> Path:
         g["fuentes"] = claves
         g["usa_get_on_board"] = "gob" in claves
         g["textos"] = TEXTOS_FIG.get(Path(g["archivo"]).name, [])
+        # R130: qué obstáculos midió verificar_sin_solapes en el PNG y con qué resultado (barras, bigotes, líneas de
+        # referencia, marcadores y etiquetas de serie); sin esa comprobación el pipeline no escribe el manifiesto
+        if Path(g["archivo"]).name not in GEOMETRIA_FIG:
+            raise RuntimeError(f"{g['archivo']}: no pasó por verificar_sin_solapes")
+        g["comprobacion_geometrica"] = GEOMETRIA_FIG[Path(g["archivo"]).name]
         g["texto_fuente"] = renglon_texto(claves)  # R108: el mismo productor que docx, diapositivas y Kaggle
         if g["archivo"] == "og_image_1200x630.png":
             g["cajas_texto"] = list(CAJAS_OG)  # R117: contraste de cada texto medido en la imagen

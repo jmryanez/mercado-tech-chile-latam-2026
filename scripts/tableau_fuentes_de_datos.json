@@ -1,0 +1,5 @@
+{
+  "_que_es": "Hojas del Excel Datos_Consolidados_Tableau_Public.xlsx que el libro publicado en Tableau Public usa como fuentes de datos. El generador del Excel las nombra en la hoja LEEME_Poblaciones y el validador (R62) exige que el Excel las traiga.",
+  "capturado": "2026-12-09, con Claude in Chrome en el editor de Tableau Public del libro MercadoTechChileyLatAm2024-2026 (pestaña «Fuente de datos», menú de fuentes): conexión Datos_Consolidados_Tableau_Public (Microsoft Excel), extracción del 7 dic 2026 15:38:30, sin cambios en el libro.",
+  "hojas": ["Mapa_LatAm_19_Paises", "P1_Tecnologias_Largo", "P2_Experiencia", "Q11_Tech_vs_Salario", "Q12_Seniority_Largo"]
+}

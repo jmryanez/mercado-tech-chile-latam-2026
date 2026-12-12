@@ -1,4 +1,4 @@
-LICENCIAS DE LOS DATOS - Mercado Tech Chile y LatAm 2024-2026 (versión 1.21.0)
+LICENCIAS DE LOS DATOS - Mercado Tech Chile y LatAm 2024-2026 (versión 1.21.1)
 
 Cada archivo CSV trae en su columna fuente_url el enlace de las fuentes de sus filas.
 
