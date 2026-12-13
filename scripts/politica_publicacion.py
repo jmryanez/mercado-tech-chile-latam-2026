@@ -523,7 +523,7 @@ def hacer_publicable(df: pd.DataFrame, es_mixta: bool = False, alcance: str | No
                         out.at[idx, mc] = np.nan
 
     # 2b. Promedios: en Get on Board no se publican (sumando y restando promedios de grupos que se solapan se deduce el
-    # promedio de un grupo chico, p. ej. tecnología × Junior + Trainee + Semi-Senior con N = 11). Las medianas no suman.
+    # promedio de un grupo chico, p. ej. tecnología × Junior + Trainee + Semi-Senior con N=11). Las medianas no suman.
     media_cols = [c for c in out.columns if R49_MEDIA.search(str(c).strip().lower())]
     if media_cols:
         if not es_mixta:

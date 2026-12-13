@@ -1285,7 +1285,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
         ha="left",
         y=0.97,
     )
-    pie_fuente(fig, f"Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N = {int(org['n'].min())}. Barras de error: IC 95% bootstrap.", so=True)
+    pie_fuente(fig, f"Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N={int(org['n'].min())}. Barras de error: IC 95% bootstrap.", so=True)
     ajustar_con_pie(fig, 0.91)
     out = VIZ_DIR / "06_paises_latam_y_tamano_empresa_p4.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)

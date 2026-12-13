@@ -1,11 +1,11 @@
 {
   "meta_fecha_estudio": {
-    "val": "2026-12-12",
-    "str": "2026-12-12"
+    "val": "2026-12-13",
+    "str": "2026-12-13"
   },
   "meta_version": {
-    "val": "1.21.2",
-    "str": "1.21.2"
+    "val": "1.21.3",
+    "str": "1.21.3"
   },
   "dolar_observado_bcch": {
     "val": 969.8,
@@ -1239,7 +1239,7 @@
     "str": "+$975",
     "lectura": "concluyente",
     "en_el_limite": false,
-    "ic": "IC 95%: [$500, $1.600], concluyente",
+    "ic": "IC 95%: [$500 USD, $1.600 USD], concluyente",
     "usd": "+$975 USD"
   },
   "pub_ic_senior_lead_inf": {
@@ -1293,7 +1293,7 @@
     "str": "+$625",
     "lectura": "no concluyente",
     "en_el_limite": true,
-    "ic": "IC 95%: [$0, $1.100], no concluyente, en el límite (el intervalo toca el 0)",
+    "ic": "IC 95%: [$0 USD, $1.100 USD], no concluyente, en el límite (el intervalo toca el 0)",
     "usd": "+$625 USD"
   },
   "pub_sl_cloud_inf": {

@@ -1124,7 +1124,7 @@
       ],
       "textos": [
         "Uruguay lidera; Chile ($3.064 USD, N=46) no muestra diferencias concluyentes con Argentina, México y Colombia",
-        "Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N = 60. Barras de\nerror: IC 95% bootstrap.  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
+        "Fuente: Stack Overflow Survey 2024 LatAm (19 países). Solo se muestran países con N ≥ 30 salarios válidos; en Panel B el tramo con menos respuestas tiene N=60. Barras de error:\nIC 95% bootstrap.  Fuente de la encuesta: Stack Overflow Developer Survey 2024: https://survey.stackoverflow.co/2024/ (ODbL 1.0 / DbCL 1.0).",
         "$1.000 (N=33)",
         "$2.020 (N=673)",
         "$2.500 (N=83)",

@@ -4,6 +4,16 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.21.3] - 2026-12-13 — Auditoría independiente de la versión 1.21.2 (Antigravity)
+
+### Corregido
+- **Intervalos de confianza con su moneda:** cada extremo dice USD, «IC 95%: [$500 USD, $1.600 USD], concluyente» y «IC 95%: [$0 USD, $1.100 USD], no concluyente», en el README, el sitio, los documentos 04, 05 y 06 y la presentación; antes decían «[$500, $1.600]», que en Chile se lee en pesos. La media real de Stack Overflow de la tabla 0 del documento 04 también dice USD, como la media con duplicación de su lado.
+- **Tamaños de muestra «N=…» sin espacios:** el README (en la presentación de las cuatro fuentes), el pie del gráfico 06 y el documento 03 los escribían «N = …».
+- **Versión en el README:** el encabezado dice la versión del estudio y su fecha, con enlace a este registro, como ya lo hacían el sitio y el cuaderno.
+- **Validador externo:** regla nueva R137 (extremos de los intervalos con su moneda, tamaños de muestra «N=…» sin espacios y versión del estudio en el README); falla 31 veces sobre la versión 1.21.2.
+
+---
+
 ## [1.21.2] - 2026-12-12 — Auditoría externa de la versión 1.21.1
 
 ### Corregido

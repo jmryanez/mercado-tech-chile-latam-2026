@@ -2,6 +2,8 @@
 
 *Caso de estudio con cliente y partes interesadas simulados (ejercicio académico)*
 
+🏷️ **Versión del estudio:** v1.21.3 (2026-12-13) • [Registro de cambios](CHANGELOG.md)
+
 🌐 **Sitio Web Oficial (GitHub Pages):** [https://jmryanez.github.io/mercado-tech-chile-latam-2026/](https://jmryanez.github.io/mercado-tech-chile-latam-2026/)  
 📁 **Repositorio en GitHub:** [https://github.com/jmryanez/mercado-tech-chile-latam-2026](https://github.com/jmryanez/mercado-tech-chile-latam-2026)  
 👤 **Autor:** Manuel Yáñez Orellana • **Rótulo profesional:** Analista de Datos  
@@ -15,7 +17,7 @@
 
 ## Síntesis Ejecutiva
 
-Este proyecto investiga qué tecnologías concentran la demanda en las ofertas vigentes de Get on Board para Chile Local y remotas sin país declarado (**Get on Board API v0**, corte 2026-11-10, zona America/Santiago, N = 679 ofertas / N = 235 salarios válidos) frente a la adopción técnica declarada en Chile y Latinoamérica (**Stack Overflow Developer Survey 2024**, 19 países, N = 3.074 encuestados / N = 1.341 salarios válidos; Chile N = 133 / N = 46 salarios), contextualizadas contra la serie internacional **Data Science Salaries 2020–2024** (N = 6.599 registros en total; N = 5.305 residentes en EE.UU.) y la línea base nacional chilena **INE ESI 2025** ($680.000 CLP/mes mediana = $701 USD al Dólar Observado BCCh de $969,80 CLP/USD al 2026-11-10; media $962.945 CLP = $992,93 USD).
+Este proyecto investiga qué tecnologías concentran la demanda en las ofertas vigentes de Get on Board para Chile Local y remotas sin país declarado (**Get on Board API v0**, corte 2026-11-10, zona America/Santiago, N=679 ofertas / N=235 salarios válidos) frente a la adopción técnica declarada en Chile y Latinoamérica (**Stack Overflow Developer Survey 2024**, 19 países, N=3.074 encuestados / N=1.341 salarios válidos; Chile N=133 / N=46 salarios), contextualizadas contra la serie internacional **Data Science Salaries 2020–2024** (N=6.599 registros en total; N=5.305 residentes en EE.UU.) y la línea base nacional chilena **INE ESI 2025** ($680.000 CLP/mes mediana = $701 USD al Dólar Observado BCCh de $969,80 CLP/USD al 2026-11-10; media $962.945 CLP = $992,93 USD).
 
 **Datos de Get on Board:** las ofertas vienen de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10). Sus términos no permiten publicar esas ofertas como dataset, así que este repositorio publica solo estadísticas agregadas (este README, el sitio, el [dataset agregado en Kaggle](https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026) y el tablero de Tableau Public). El archivo original de la descarga se conserva fuera del repositorio y se puede verificar con su huella sha256, publicada en DATA_LICENSES.md; el script `02_Fase_Preparar_Prepare/scripts/02_descargar_getonboard.py` muestra cómo se descargó y repite la descarga con las ofertas vigentes del día en que se ejecuta.
 
@@ -42,7 +44,7 @@ Bajo la regla única de publicación, las ofertas de Get on Board se presentan c
 *Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Banco Central de Chile, Dólar Observado](https://www.bcentral.cl/) (serie oficial al 2026-11-10).*
 
 ### 3. Modalidad Laboral, Alcance y Comparación INE (P3)
-Medianas mensuales por modalidad en Get on Board: Presencial $2.250 USD (N=34), Híbrido $2.300 USD (N=103), Remoto Local $3.750 USD (N=45) y Remoto Total $2.600 USD (N=53). La mayor proporción de cargos Senior o Lead en remoto no explica toda la diferencia: dentro del grupo Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en una diferencia observada de +$975 USD (IC 95%: [$500, $1.600], concluyente). Modalidad y alcance no se pueden separar con estos datos, y no se sabe si las ofertas remotas admiten residentes en Chile. Frente a la mediana nacional del INE ESI 2025 ($680.000 CLP / $701 USD, convertida al Dólar Observado del Banco Central de Chile de $969,80 CLP/USD al 2026-11-10), los cargos Semi-Senior en Chile Local ($2.250 USD mediana) representan 3,21x la mediana del INE (+220,9% sobre ella).
+Medianas mensuales por modalidad en Get on Board: Presencial $2.250 USD (N=34), Híbrido $2.300 USD (N=103), Remoto Local $3.750 USD (N=45) y Remoto Total $2.600 USD (N=53). La mayor proporción de cargos Senior o Lead en remoto no explica toda la diferencia: dentro del grupo Senior + Lead, las ofertas remotas sin país declarado superan a Chile Local en una diferencia observada de +$975 USD (IC 95%: [$500 USD, $1.600 USD], concluyente). Modalidad y alcance no se pueden separar con estos datos, y no se sabe si las ofertas remotas admiten residentes en Chile. Frente a la mediana nacional del INE ESI 2025 ($680.000 CLP / $701 USD, convertida al Dólar Observado del Banco Central de Chile de $969,80 CLP/USD al 2026-11-10), los cargos Semi-Senior en Chile Local ($2.250 USD mediana) representan 3,21x la mediana del INE (+220,9% sobre ella).
 
 ![Modalidades vs INE y Causalidad](05_Fase_Compartir_Share/visualizaciones/05_modalidades_vs_ine_y_causalidad_p3_q12.png)
 
@@ -57,7 +59,7 @@ En Latinoamérica (Stack Overflow 2024, N ≥ 30), Uruguay registra la mayor med
 *Fuentes: [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0) • [Data Science Salaries 2024 (Kaggle)](https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) (Sazidul Islam, con datos de ai-jobs.net; ODbL 1.0 / DbCL 1.0).*
 
 ### 5. Matriz Volumen vs. Compensación y Efecto Cloud (Q11)
-Al cruzar volumen de demanda con salarios en el grupo Senior + Lead de Get on Board, las vacantes que solicitan plataformas Cloud presentan una diferencia observada de +$625 USD frente a vacantes sin Cloud (IC 95%: [$0, $1.100], no concluyente, en el límite (el intervalo toca el 0)). El intervalo de confianza bootstrap del 95% incluye el 0, por lo que la diferencia no resulta concluyente al controlar por seniority.
+Al cruzar volumen de demanda con salarios en el grupo Senior + Lead de Get on Board, las vacantes que solicitan plataformas Cloud presentan una diferencia observada de +$625 USD frente a vacantes sin Cloud (IC 95%: [$0 USD, $1.100 USD], no concluyente, en el límite (el intervalo toca el 0)). El intervalo de confianza bootstrap del 95% incluye el 0, por lo que la diferencia no resulta concluyente al controlar por seniority.
 
 ![Matriz Volumen vs Salario](05_Fase_Compartir_Share/visualizaciones/02_matriz_volumen_vs_salario_q11.png)
 
@@ -148,12 +150,12 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   │   ├── sql_q14b_gob_salarios_estratificados_seniority_modalidad.csv (0,6 KB)
 │   │   └── sql_q15_gob_tecnologia_estratificada_seniority.csv (0,4 KB)
 │   ├── scripts/ (1 elementos)
-│   │   └── 04_analisis_estadistico_python.py (103,9 KB)
+│   │   └── 04_analisis_estadistico_python.py (104,0 KB)
 │   └── sql/ (1 elementos)
 │       └── 04_consultas_analisis.sql (23,5 KB)
 ├── 05_Fase_Compartir_Share/ (5 elementos)
 │   ├── 05_Diseno_Visual_Tableau_y_Presentacion.docx (50,6 KB)
-│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.217,9 KB)
+│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.218,1 KB)
 │   ├── Datos_Consolidados_Tableau_Public.xlsx (30,6 KB)
 │   ├── scripts/ (1 elementos)
 │   │   └── 05_generar_visualizaciones_y_deck.py (119,4 KB)
@@ -163,17 +165,17 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │       ├── 03_mapa_calor_tecnologias_mercado.png (539,2 KB)
 │       ├── 04_bandas_salariales_experiencia_p2.png (349,6 KB)
 │       ├── 05_modalidades_vs_ine_y_causalidad_p3_q12.png (385,2 KB)
-│       ├── 06_paises_latam_y_tamano_empresa_p4.png (389,5 KB)
+│       ├── 06_paises_latam_y_tamano_empresa_p4.png (389,2 KB)
 │       ├── 07_evolucion_dss_2020_2024_p4.png (337,6 KB)
 │       └── manifiesto_graficos.json (43,0 KB)
 ├── 06_Fase_Actuar_Act/ (2 elementos)
 │   ├── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (46,0 KB)
 │   └── kaggle_notebook_portafolio.ipynb (303,4 KB)
 ├── apple-touch-icon.png (41,3 KB)
-├── CHANGELOG.md (69,0 KB)
+├── CHANGELOG.md (70,0 KB)
 ├── DATA_LICENSES.md (4,2 KB)
 ├── descargas/ (12 elementos)
-│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.217,9 KB)
+│   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.218,1 KB)
 │   ├── Bandas_Salariales_y_Saltos_Seniority.csv (2,2 KB)
 │   ├── Datos_Consolidados_Tableau_Public.xlsx (30,6 KB)
 │   ├── Datos_Limpios_Completos_GitHub.zip (297,0 KB)
@@ -204,7 +206,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 ├── favicon-512x512.png (209,0 KB)
 ├── favicon.ico (0,9 KB)
 ├── favicon.png (227,2 KB)
-├── index.html (190,0 KB)
+├── index.html (190,1 KB)
 ├── LICENSE (1,1 KB)
 ├── og_image_1200x630.png (81,2 KB)
 ├── README.md
@@ -221,7 +223,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     ├── generar_descargas.py (31,5 KB)
     ├── generar_y_ejecutar_cuaderno.py (7,0 KB)
     ├── kaggle_descripcion_dataset.md (3,0 KB)
-    ├── kaggle_pagina_publicada.json (37,2 KB)
+    ├── kaggle_pagina_publicada.json (37,7 KB)
     ├── kaggle_procedencia.json (1,3 KB)
     ├── plantillas/ (10 elementos)
     │   ├── 01_Fase_Preguntar_Ask/ (2 elementos)
@@ -240,10 +242,10 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     │   ├── cuaderno_plantillas.json (27,2 KB)
     │   ├── DIARIO_DE_DATOS_BITACORA.docx (41,7 KB)
     │   ├── index.html (185,3 KB)
-    │   └── README.md (12,5 KB)
+    │   └── README.md (12,6 KB)
     ├── politica_publicacion.py (33,0 KB)
     ├── tableau_fuentes_de_datos.json (0,7 KB)
-    ├── tableau_textos_publicados.json (5,7 KB)
+    ├── tableau_textos_publicados.json (5,9 KB)
     └── validar_consistencia.py (8,5 KB)
 ```
 

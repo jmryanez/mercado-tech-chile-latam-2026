@@ -807,8 +807,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-12", "str": "2026-12-12"}
-    cifras["meta_version"] = {"val": "1.21.2", "str": "1.21.2"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-13", "str": "2026-12-13"}
+    cifras["meta_version"] = {"val": "1.21.3", "str": "1.21.3"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -1383,7 +1383,8 @@ def main() -> None:
         # valores negativos o no; se dice, en vez de presentarlo como un «no concluyente» firme (auditoría externa, m2).
         _c["en_el_limite"] = _c["lectura"] == "no concluyente" and 0.0 in (cifras[f"{_k}_inf"]["val"], cifras[f"{_k}_sup"]["val"])
         _limite = ", en el límite (el intervalo toca el 0)" if _c["en_el_limite"] else ""
-        _c["ic"] = f"IC 95%: [{cifras[f'{_k}_inf']['str']}, {cifras[f'{_k}_sup']['str']}], {_c['lectura']}{_limite}"
+        # Cada extremo lleva su moneda: en Chile «$» solo se lee como pesos (auditoría Antigravity 1.21.2, m1).
+        _c["ic"] = f"IC 95%: [{cifras[f'{_k}_inf']['str']} USD, {cifras[f'{_k}_sup']['str']} USD], {_c['lectura']}{_limite}"
 
     # Top tecnologías (ordenado desc por ofertas GOB)
     df_p1_sorted = df_p1.sort_values(by="gob_n_ofertas", ascending=False).reset_index(drop=True)
