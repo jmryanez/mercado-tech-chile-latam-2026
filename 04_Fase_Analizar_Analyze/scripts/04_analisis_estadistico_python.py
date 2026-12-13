@@ -199,6 +199,14 @@ def main() -> None:
     df_p1["moe95_pp_chile"] = redondear((1.96 * np.sqrt(p_cl * (1.0 - p_cl) / float(so['es_chile'].sum())) * 100.0), 1)
     p_lat = df_p1["pct_adopcion_latam"] / 100.0
     df_p1["moe95_pp_latam"] = redondear((1.96 * np.sqrt(p_lat * (1.0 - p_lat) / float(len(so))) * 100.0), 1)
+    # IC 95% de Wilson para la adopción en Chile (auditoría externa, m6): con proporciones chicas y N=133 el margen de
+    # Wald baja de 0 (Databricks 2,3% ± 2,5 pp); el gráfico 01 dibuja este intervalo, que es asimétrico y no sale de [0, 100].
+    _z, _n_cl = 1.96, float(so["es_chile"].sum())
+    _centro = (p_cl + _z ** 2 / (2 * _n_cl)) / (1 + _z ** 2 / _n_cl)
+    _medio = _z * np.sqrt(p_cl * (1 - p_cl) / _n_cl + _z ** 2 / (4 * _n_cl ** 2)) / (1 + _z ** 2 / _n_cl)
+    df_p1["ic95_wilson_inf_pct_chile"] = redondear((_centro - _medio) * 100.0, 1)
+    df_p1["ic95_wilson_sup_pct_chile"] = redondear((_centro + _medio) * 100.0, 1)
+    df_p1["n_so_chile_total"] = int(_n_cl)  # N del intervalo de Wilson: todos los encuestados de Chile (R115)
     df_p1.to_csv(RES_INT_DIR / "resumen_p1_tecnologias_gob_vs_so.csv", index=False, encoding="utf-8")
     df_p1_pub = hacer_publicable(df_p1, es_mixta=True)
     escribir_csv_publico(df_p1_pub, RES_DIR / "resumen_p1_tecnologias_gob_vs_so.csv")
@@ -799,8 +807,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-09", "str": "2026-12-09"}
-    cifras["meta_version"] = {"val": "1.21.1", "str": "1.21.1"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-12", "str": "2026-12-12"}
+    cifras["meta_version"] = {"val": "1.21.2", "str": "1.21.2"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -1064,12 +1072,12 @@ def main() -> None:
                                          "n": int(r_q["n"]), "n_str": f"N={_fi(int(r_q['n']))}"}
 
     # P4, tamaño de empresa en Stack Overflow LatAm (grupos agregados): la respuesta escrita a P4 los usa
-    _slug_tam = {"Pequeña (1-99)": "pequena", "Mediana (100-999)": "mediana", "Grande (1.000+)": "grande"}
+    _slug_tam = {"Freelancer o pequeña (1-99)": "pequena", "Mediana (100-999)": "mediana", "Grande (1.000+)": "grande"}
     for _, r_t in p4_so_org.iterrows():
         _sl = _slug_tam[str(r_t["org_size_grupo"])]
         cifras[f"so_tamano_{_sl}_mediana"] = {"val": float(r_t["mediana_usd"]), "str": _fm(float(r_t["mediana_usd"]), 0),
                                               "n": int(r_t["n"]), "n_str": f"N={_fi(int(r_t['n']))}",
-                                              "grupo": "empresas " + {"pequena": "pequeñas", "mediana": "medianas", "grande": "grandes"}[_sl] + " (" + re.search(r"\((.*)\)", str(r_t["org_size_grupo"])).group(1) + " empleados)"}
+                                              "grupo": {"pequena": "freelancers y empresas pequeñas", "mediana": "empresas medianas", "grande": "empresas grandes"}[_sl] + " (" + re.search(r"\((.*)\)", str(r_t["org_size_grupo"])).group(1) + " empleados)"}
 
     # DSS EE.UU. por año
     for _, r_yr in df_dss_us_years.iterrows():
@@ -1236,6 +1244,22 @@ def main() -> None:
         _v = int(m_f3["umbrales"][_origen])
         cifras[_clave] = {"val": _v, "str": dinero(_v), "tipo": "constante_externa",
                           "fuente": "Protocolo Metodológico - Rango anual plausible en Stack Overflow"}
+    # Sensibilidad al piso anual de Stack Overflow (auditoría externa, m5): con el piso del protocolo entran sueldos de
+    # menos de 100 USD al mes, casi seguro errores de unidad. Se publica cuánto cambian las medianas con un piso más alto
+    # en vez de cambiar el piso, que movería todas las cifras ya publicadas en Kaggle y Tableau.
+    PISO_SENSIBILIDAD_ANUAL_USD = 6000
+    _alto = so_sal[so_sal["salario_mensual_usd"] * 12 >= PISO_SENSIBILIDAD_ANUAL_USD]
+    _cl_todos = so_sal[so_sal["pais"] == "Chile"]["salario_mensual_usd"]
+    _cl_alto = _alto[_alto["pais"] == "Chile"]["salario_mensual_usd"]
+    cifras["so_sens_piso_anual"] = {"val": PISO_SENSIBILIDAD_ANUAL_USD, "str": dinero(PISO_SENSIBILIDAD_ANUAL_USD),
+                                    "usd": f"{dinero(PISO_SENSIBILIDAD_ANUAL_USD)} USD"}
+    _n_fuera = int(len(so_sal) - len(_alto))
+    cifras["so_sens_piso_excluidos_n"] = {"val": _n_fuera, "str": numero(_n_fuera, 0)}
+    for _k, _serie in (("so_sens_piso_latam_base_mediana", so_sal["salario_mensual_usd"]),
+                       ("so_sens_piso_latam_mediana", _alto["salario_mensual_usd"]), ("so_sens_piso_cl_mediana", _cl_alto)):
+        _m = float(_serie.median())
+        cifras[_k] = {"val": _m, "str": dinero(_m), "usd": f"{dinero(_m)} USD", "n": int(len(_serie)), "n_str": f"N={numero(len(_serie), 0)}"}
+    cifras["so_sens_piso_cl_excluidos_n"] = {"val": int(len(_cl_todos) - len(_cl_alto)), "str": numero(len(_cl_todos) - len(_cl_alto), 0)}
     cifras["umbral_n30_n"] = {
         "val": 30,
         "str": "N ≥ 30",
@@ -1355,7 +1379,11 @@ def main() -> None:
     cifras["pub_sl_cloud_sup"] = {"val": float(_hi_cloud), "str": _fm(float(_hi_cloud), 0)}
     for _k in ("pub_ic_senior_lead", "pub_sl_cloud"):
         _c = cifras[f"{_k}_diff"]
-        _c["ic"] = f"IC 95%: [{cifras[f'{_k}_inf']['str']}, {cifras[f'{_k}_sup']['str']}], {_c['lectura']}"
+        # Un intervalo con un extremo exactamente en 0 queda en el límite: con otra semilla del bootstrap puede incluir
+        # valores negativos o no; se dice, en vez de presentarlo como un «no concluyente» firme (auditoría externa, m2).
+        _c["en_el_limite"] = _c["lectura"] == "no concluyente" and 0.0 in (cifras[f"{_k}_inf"]["val"], cifras[f"{_k}_sup"]["val"])
+        _limite = ", en el límite (el intervalo toca el 0)" if _c["en_el_limite"] else ""
+        _c["ic"] = f"IC 95%: [{cifras[f'{_k}_inf']['str']}, {cifras[f'{_k}_sup']['str']}], {_c['lectura']}{_limite}"
 
     # Top tecnologías (ordenado desc por ofertas GOB)
     df_p1_sorted = df_p1.sort_values(by="gob_n_ofertas", ascending=False).reset_index(drop=True)
@@ -1523,6 +1551,14 @@ def main() -> None:
             cifras[f"{_g}_amplitud"] = {"val": _amp, "str": _fm(_amp, 0)}
             _clp = cifras[f"{_g}_mediana"]["val"] * DOLAR_OBSERVADO_BCCH
             cifras[f"{_g}_mediana_clp"] = {"val": _clp, "str": dinero(_clp)}
+
+    # Moneda junto a cada monto (regla R125): «.usd» y «.clp» repiten el monto con su moneda («$6.416 USD»), así una
+    # plantilla nunca escribe un monto en dólares sin decirlo (en Chile «$» se lee como pesos). Son pesos el Dólar
+    # Observado (CLP por USD) y las claves que terminan en «_clp»; el resto de los montos del estudio son dólares.
+    for _k, _v in cifras.items():
+        if isinstance(_v, dict) and re.fullmatch(r"[+\-]?\$[\d.,]+", str(_v.get("str", ""))):
+            _es_clp = _k.endswith("_clp") or "_clp_" in _k or _k == "dolar_observado_bcch"
+            _v["clp" if _es_clp else "usd"] = f"{_v['str']} {'CLP' if _es_clp else 'USD'}"
 
     # Asegurar directorio interno
     RES_INT_DIR.mkdir(parents=True, exist_ok=True)

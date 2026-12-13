@@ -153,8 +153,8 @@ def pie_fuente(fig, texto: str, gob: bool = False, so: bool = False) -> None:
     con so=True, el enlace a la encuesta de Stack Overflow (todo gráfico con datos de Stack Overflow lo lleva, regla R72)."""
     t = texto + (f"  {FUENTE_GOB}" if gob else "") + (f"  {FUENTE_SO}" if so else "")
     # corte de línea calculado con el ancho de la figura (wrap=True de matplotlib dejaba el final fuera del borde)
-    ancho = int(fig.get_figwidth() * 72 * 0.95 / (8.1 * 0.56))
-    fig._pie_fuente = fig.text(0.02, 0.012, "\n".join(envolver_lineas(t, ancho)), fontsize=8.1, color=GRAY_MID, ha="left", va="bottom")
+    ancho = int(fig.get_figwidth() * 72 * 0.95 / (8.8 * 0.56))
+    fig._pie_fuente = fig.text(0.02, 0.012, "\n".join(envolver_lineas(t, ancho)), fontsize=8.8, color=GRAY_MID, ha="left", va="bottom")
 
 
 def leyenda_bajo_titulo_x(fig, ax, leyenda, x: float) -> None:
@@ -257,6 +257,9 @@ def envolver_lineas(t: str, width: int = 70, **kw) -> list:
 
 
 FUENTES_PNG = {}  # fuentes que nombra cada PNG (las hereda la diapositiva que lo incrusta)
+# Fracción superior de cada PNG que ocupa su título: la diapositiva que lo incrusta ya trae ese título en su
+# encabezado y lo recorta, para no repetirlo dos veces en la misma lámina (auditoría externa, m7).
+RECORTE_TITULO_PNG = {}
 CAJAS_OG = []  # cajas de texto de og_image (regla R117 del validador: contraste medido en la imagen)
 GEOMETRIA_FIG = {}  # obstáculos que midió verificar_sin_solapes en cada PNG (barras, bigotes, líneas de referencia, marcadores)
 TEXTOS_FIG = {}  # todos los textos dibujados en cada PNG (regla R98: cada monto escrito debe salir de los datos publicados)
@@ -332,6 +335,9 @@ def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
     """Regla inmutable (ronda 20): ningún texto de un gráfico o diapositiva puede montarse sobre otro (títulos de ejes,
     pies de fuente, rótulos, etiquetas, leyendas). Si ocurre, el pipeline se detiene antes de guardar."""
     cajas = _cajas_texto(fig)
+    if nombre.endswith(".png") and fig._suptitle is not None:
+        _bb = fig._suptitle.get_window_extent(fig.canvas.get_renderer())
+        RECORTE_TITULO_PNG[nombre] = max(0.0, 1.0 - (_bb.y0 - 6) / fig.bbox.height)
     choques = []
     for i in range(len(cajas)):
         for j in range(i + 1, len(cajas)):
@@ -717,7 +723,8 @@ def fig_01_demanda_vs_adopcion() -> Path:
                     "gob": item["pct_demanda_gob_total"],
                     "so_cl": item["pct_adopcion_chile"],
                     "so_lat": item["pct_adopcion_latam"],
-                    "moe_cl": item.get("moe95_pp_chile", 0.0),
+                    "inf_cl": item["ic95_wilson_inf_pct_chile"],
+                    "sup_cl": item["ic95_wilson_sup_pct_chile"],
                 }
             )
     df = pd.DataFrame(rows).iloc[::-1].reset_index(drop=True)
@@ -727,7 +734,7 @@ def fig_01_demanda_vs_adopcion() -> Path:
     h = 0.25
 
     ax.barh(y + h, df["gob"], height=h, color=NAVY, label=f"Demanda Ofertas GOB 2026 (N={CIFRAS['gob_total_scope']['str']})", zorder=3)
-    ax.barh(y, df["so_cl"], height=h, color=TEAL, label=f"Uso declarado Chile SO 2024 (N={CIFRAS['so_chile_total']['str']}, ±MOE 95% en pp)", zorder=3, xerr=df["moe_cl"], capsize=0, error_kw=dict(ecolor="#004D36", lw=1.2, capthick=1.2))
+    ax.barh(y, df["so_cl"], height=h, color=TEAL, label=f"Uso declarado Chile SO 2024 (N={CIFRAS['so_chile_total']['str']}, IC 95% de Wilson)", zorder=3, xerr=[df["so_cl"] - df["inf_cl"], df["sup_cl"] - df["so_cl"]], capsize=0, error_kw=dict(ecolor="#004D36", lw=1.2, capthick=1.2))
     ax.barh(y - h, df["so_lat"], height=h, color=AMBER, alpha=0.9, label=f"Uso declarado LatAm SO 2024 (N={CIFRAS['so_latam_total']['str']})", zorder=3)
 
     ax.axvline(META_PCT, color=ORANGE, linestyle="--", linewidth=1.6, zorder=4)
@@ -747,36 +754,36 @@ def fig_01_demanda_vs_adopcion() -> Path:
             bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.92),
         )
         por_despejar.append((t_gob, val, [lambda t: None] + _dentro_de_la_barra(val, i + h, DESPEJE_PCT)))
-    for i, (val, moe) in enumerate(zip(df["so_cl"], df["moe_cl"])):
+    for i, (val, inf, sup) in enumerate(zip(df["so_cl"], df["inf_cl"], df["sup_cl"])):
         # a la derecha del bigote y también del final de la barra de LatAm de su fila, que queda justo debajo
-        x_libre = max(val + moe, df["so_lat"].iloc[i])
+        x_libre = max(sup, df["so_lat"].iloc[i])
         t_cl = ax.text(
             x_libre + DESPEJE_PCT,
             i - 0.01,
-            f"{fmt_es_pct(val, 1)} (±{fmt_es_num(moe, 1)} pp)",
+            f"{fmt_es_pct(val, 1)} [{fmt_es_num(inf, 1)}–{fmt_es_num(sup, 1)}]",
             va="center",
             fontsize=7.3,
             color="#006B4E",
             zorder=6,
             bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.92),
         )
-        x_bigote = val + moe
+        x_bigote = sup
 
-        def _tras_el_bigote(t, tam, corto, x=x_bigote, v=val, m=moe, fila=i):
+        def _tras_el_bigote(t, tam, corto, x=x_bigote, v=val, a=inf, b=sup, fila=i):
             # sin recuadro y centrada en su fila, su alto cabe en el de la barra de Chile y no tapa la barra de LatAm de
-            # abajo; en su forma corta omite «pp», que la leyenda ya dice («±MOE 95% en pp»)
+            # abajo; en su forma corta omite los decimales del intervalo de Wilson, que dice la leyenda
             t.set_bbox(None)
             t.set_position((x + DESPEJE_PCT, fila))
             t.set_fontsize(tam)
             if corto:
-                t.set_text(f"{fmt_es_pct(v, 1)} ±{fmt_es_num(m, 1)}")
+                t.set_text(f"{fmt_es_pct(v, 1)} [{fmt_es_num(a, 0)}–{fmt_es_num(b, 0)}]")
         por_despejar.append((t_cl, x_bigote, [lambda t: None] + [lambda t, k=k, c=c, f=_tras_el_bigote: f(t, k, c)
                                                                   for c in (False, True) for k in (7.3, 6.8, 6.4, 6.0)]))
 
     ax.set_yticks(y)
     ax.set_yticklabels(df["label"], fontsize=8.8, fontweight="bold", color=GRAY_DARK)
     # el eje sale de los datos (barras, barras de error y etiquetas): un límite fijo recortaba JavaScript LatAm
-    ax.set_xlim(0, float(max(df["gob"].max(), df["so_lat"].max(), (df["so_cl"] + df["moe_cl"]).max())) * 1.22)
+    ax.set_xlim(0, float(max(df["gob"].max(), df["so_lat"].max(), df["sup_cl"].max())) * 1.22)
     ax.xaxis.set_major_formatter(FuncFormatter(axis_fmt_pct))
     ax.set_xlabel("% de Ofertas (Get on Board 2026) / % de Desarrolladores (Stack Overflow 2024)", fontsize=9.2)
     estilizar_ejes(ax, "x")
@@ -793,7 +800,7 @@ def fig_01_demanda_vs_adopcion() -> Path:
     fig.text(
         0.02,
         0.932,
-        "Top 4 por categoría • Demanda en Get on Board (2026) vs. Adopción en Stack Overflow (2024) • Barras de error en pp",
+        "Top 4 por categoría • Demanda en Get on Board (2026) vs. Adopción en Stack Overflow (2024) • Barras de error: IC 95% de Wilson (Chile)",
         fontsize=9.0,
         color=GRAY_MID,
         ha="left",
@@ -842,7 +849,7 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     ax.set_xlim(max(0.0, float(_xa.min()) - 6), float(_xa.max()) + 6)
     ax.set_ylim(0, float(gob["mediana_usd"].max()) * 1.4)
     ref_a = [ax.text(20.5, ax.get_ylim()[1] * 0.97, f"Meta ≥ {META_STR}", color=GRAY_MID, fontsize=7.8, va="top")]
-    ax.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(med_gob_ref)}")
+    ax.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(med_gob_ref)} USD")
     ax.xaxis.set_major_formatter(FuncFormatter(axis_fmt_pct))
     ax.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
     ax.set_title(f"A. Ofertas Get on Board 2026 (N ≥ 30 por tecnología)", fontsize=10.3, fontweight="bold", color=NAVY, loc="left")
@@ -867,11 +874,12 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     ax2.set_xlim(max(0.0, float(_xb.min()) - 8), float(_xb.max()) + 8)
     ax2.set_ylim(0, float(so["mediana_usd"].max()) * 1.4)
     ref_b = [ax2.text(ref_pct + 0.5, ax2.get_ylim()[1] * 0.97, f"Referencia {numero(ref_pct, 0)}%", color=GRAY_MID, fontsize=7.8, va="top")]
-    ax2.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(med_so_ref)}")
+    ax2.plot([], [], linestyle="--", color=GRAY_MID, linewidth=1.1, label=f"Mediana de estas tecnologías: {dinero(med_so_ref)} USD")
     ax2.xaxis.set_major_formatter(FuncFormatter(axis_fmt_pct))
     ax2.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
     ax2.set_title(f"B. Profesionales SO LatAm 2024 (N ≥ 30 por tecnología)", fontsize=10.3, fontweight="bold", color=NAVY, loc="left")
     ax2.set_xlabel(f"% Adopción en LatAm (N={CIFRAS['so_latam_total']['str']})", fontsize=9)
+    ax2.set_ylabel("Mediana Salarial Mensual (USD)", fontsize=9)
     estilizar_ejes(ax2, "both")
     ax2.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=GRAY_LIGHT, fontsize=8.2, markerscale=0.75)
 
@@ -889,10 +897,10 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     ajustar_con_pie(fig, 0.91)
     leg_a, leg_b = ax.get_legend(), ax2.get_legend()
     colocar_etiquetas(fig, ax, list(zip(gob["pct_demanda_gob_total"], gob["mediana_usd"])),
-                      [f"{t}\n({dinero(m)})" for t, m in zip(gob["tecnologia"], gob["mediana_usd"])],
+                      [f"{t}\n({dinero(m)}, N={int(n)})" for t, m, n in zip(gob["tecnologia"], gob["mediana_usd"], gob["n"])],
                       list(gob["n"] * 4.5), obstaculos=ref_a + [leg_a])
     colocar_etiquetas(fig, ax2, list(zip(so["pct_adopcion_latam"], so["mediana_usd"])),
-                      [f"{t}\n({dinero(m)})" for t, m in zip(so["tecnologia"], so["mediana_usd"])],
+                      [f"{t}\n({dinero(m)}, N={int(n)})" for t, m, n in zip(so["tecnologia"], so["mediana_usd"], so["n"])],
                       list(so["n"] * 0.45), obstaculos=ref_b + [leg_b])
     out = VIZ_DIR / "02_matriz_volumen_vs_salario_q11.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
@@ -911,15 +919,20 @@ def fig_03_mapa_calor_tecnologias() -> Path:
     rows = []
     for tipo in ["Lenguaje", "Base de datos", "Cloud"]:
         sub = p1_csv[p1_csv["tipo_tecnologia"] == tipo].sort_values("pct_demanda_gob_total", ascending=False).head(5)
+        # Cada % sale del conteo y su denominador (redondeo único): los % del CSV ya vienen redondeados a 2 decimales
+        # y volver a redondearlos a 1 daba 18,4% donde los documentos dicen 18,3% (51/278 = 18,345%).
+        def _pct(n_col: str, den: str) -> float:
+            n = item[n_col]
+            return float("nan") if pd.isna(n) else 100.0 * float(n) / float(CIFRAS[den]["val"])
         for _, item in sub.iterrows():
             rows.append(
                 {
                     "Tech": f"{item['tecnologia']} ({tipo[:3]})",
-                    f"GOB Total\n(N={CIFRAS['gob_total_scope']['str']})": item["pct_demanda_gob_total"],
-                    f"GOB Chile\nLocal (N={CIFRAS['gob_chile_local_total']['str']})": item["pct_gob_chile_local"],
-                    f"GOB Remoto\nsin país (N={CIFRAS['gob_remoto_sin_pais_total']['str']})": item["pct_gob_remoto"],
-                    f"SO Chile\n(N={CIFRAS['so_chile_total']['str']})": item["pct_adopcion_chile"],
-                    f"SO LatAm\n(N={CIFRAS['so_latam_total']['str']})": item["pct_adopcion_latam"],
+                    f"GOB Total\n(N={CIFRAS['gob_total_scope']['str']})": _pct("gob_n_ofertas", "gob_total_scope"),
+                    f"GOB Chile\nLocal (N={CIFRAS['gob_chile_local_total']['str']})": _pct("n_gob_chile_local", "gob_chile_local_total"),
+                    f"GOB Remoto\nsin país (N={CIFRAS['gob_remoto_sin_pais_total']['str']})": _pct("n_gob_remoto", "gob_remoto_sin_pais_total"),
+                    f"SO Chile\n(N={CIFRAS['so_chile_total']['str']})": _pct("so_n_chile", "so_chile_total"),
+                    f"SO LatAm\n(N={CIFRAS['so_latam_total']['str']})": _pct("so_n_latam", "so_latam_total"),
                 }
             )
     df = pd.DataFrame(rows).set_index("Tech")
@@ -995,7 +1008,7 @@ def fig_04_bandas_experiencia() -> Path:
     ax.set_yticklabels(["Junior + Trainee +\nSemi-Senior", "Senior + Lead"], fontsize=9.0, fontweight="bold", color=GRAY_DARK)
     ax.set_xlim(0, ax.dataLim.x1 * 1.25)  # el eje sale de los datos (barras y etiquetas)
     ax.xaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
-    ax.set_title(f"A. Ofertas Get on Board 2026 ({CIFRAS['pub_tot_salto_pct']['str']} a Senior + Lead)", fontsize=10, fontweight="bold", color=NAVY, loc="left")
+    ax.set_title(f"A. Get on Board 2026 (Chile Local + remotas): {CIFRAS['pub_tot_salto_pct']['str']} a Senior + Lead", fontsize=10, fontweight="bold", color=NAVY, loc="left")
     ax.set_xlabel("Salario Mensual USD (Barra = p25–p75 | Punto = Mediana)", fontsize=8.8)
     estilizar_ejes(ax, "x")
 
@@ -1049,7 +1062,9 @@ def fig_04_bandas_experiencia() -> Path:
         ha="left",
         y=0.97,
     )
-    pie_fuente(fig, "Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la mediana.", gob=True, so=True)
+    texto_pie = ("Bandas salariales agrupadas de Get on Board 2026 (Chile Local + Remoto sin país) y Stack Overflow LatAm 2024. Las barras representan el rango intercuartílico p25–p75 y los puntos la mediana. "
+                 f"El salto del panel A mezcla dos alcances con distinta composición; solo en Chile Local, de Semi-Senior a Senior + Lead la mediana sube {CIFRAS['pub_cl_salto_semi_senior_lead_pct']['str']}.")
+    pie_fuente(fig, texto_pie, gob=True, so=True)
     ajustar_con_pie(fig, 0.91)
     # con la disposición final de la figura
     for t_et, x_ancla, intentos in por_despejar:
@@ -1127,7 +1142,7 @@ def fig_05_modalidades_y_causalidad() -> Path:
     estilizar_ejes(ax2, "x")
 
     fig.suptitle(
-        f"Remoto Local: mediana {CIFRAS['gob_remoto_local_salario_mediano']['str']} con {fmt_es_num(CIFRAS['gob_remoto_local_pct_senior_lead']['val'], 1)}% de cargos Senior o Lead",
+        f"Remoto Local: mediana {CIFRAS['gob_remoto_local_salario_mediano']['usd']} con {fmt_es_num(CIFRAS['gob_remoto_local_pct_senior_lead']['val'], 1)}% de cargos Senior o Lead",
         fontsize=11.4,
         fontweight="bold",
         color=NAVY,
@@ -1201,7 +1216,12 @@ def fig_06_latam_y_tamano_empresa() -> Path:
             err_upper.append(0.0)
     xerr = [err_lower, err_upper]
 
-    ax.barh(range(len(paises)), paises["mediana_usd"], color=cols_p, height=0.6, zorder=3, xerr=xerr, capsize=3.5, error_kw=dict(ecolor=NAVY, lw=1.2, capthick=1.2))
+    ax.barh(range(len(paises)), paises["mediana_usd"], color=cols_p, height=0.6, zorder=3)
+    # la barra de error de cada país en un color que contraste con su barra: sobre la barra azul oscuro de Uruguay, el
+    # bigote azul oscuro no se veía (auditoría externa, m7)
+    for i in range(len(paises)):
+        ax.errorbar(float(paises["mediana_usd"].iloc[i]), i, xerr=[[xerr[0][i]], [xerr[1][i]]], fmt="none",
+                    ecolor=AMBER if cols_p[i] == NAVY else NAVY, elinewidth=1.4, capsize=3.5, capthick=1.4, zorder=4)
     for i, r in paises.iterrows():
         # a continuación de su tapa, separado en puntos tipográficos (no en dólares): el aire no depende de la escala
         ax.annotate(f"{dinero(r['mediana_usd'])} (N={r['n']})", xy=(r["mediana_usd"] + xerr[1][i], i),
@@ -1235,9 +1255,9 @@ def fig_06_latam_y_tamano_empresa() -> Path:
     # Los 3 grupos que usa la respuesta escrita a P4 (pequeñas, medianas, grandes) se marcan sobre los tramos que los
     # forman, con su mediana y N; así el texto y el gráfico muestran lo mismo (hallazgo 12, ronda 21)
     grupos_tam = p4_tam[p4_tam["fuente"] == "Stack Overflow LatAm 2024 (Grupo)"].set_index("segmento")
-    miembros = {"Pequeña (1-99)": ["Freelancer", "2–9", "10–19", "20–99"], "Mediana (100-999)": ["100–499", "500–999"],
+    miembros = {"Freelancer o pequeña (1-99)": ["Freelancer", "2–9", "10–19", "20–99"], "Mediana (100-999)": ["100–499", "500–999"],
                 "Grande (1.000+)": ["1k–4,9k", "5k–9,9k", "10k+"]}
-    nombre_grupo = {"Pequeña (1-99)": "Pequeñas (1–99)", "Mediana (100-999)": "Medianas (100–999)", "Grande (1.000+)": "Grandes (1.000+)"}
+    nombre_grupo = {"Freelancer o pequeña (1-99)": "Freelancer y 1–99", "Mediana (100-999)": "Medianas (100–999)", "Grande (1.000+)": "Grandes (1.000+)"}
     cortos = [short_org[s] for s in org["segmento"]]
     techo = float(org["mediana_usd"].max()) * 1.2
     for g, ms in miembros.items():
@@ -1247,7 +1267,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
         x0, x1 = min(idx) - 0.36, max(idx) + 0.36
         ax2.plot([x0, x0, x1, x1], [techo * 0.985, techo, techo, techo * 0.985], color=GRAY_MID, lw=0.9, zorder=2)
         rg = grupos_tam.loc[g]
-        ax2.text((x0 + x1) / 2, techo * 1.012, f"{nombre_grupo[g]}\n{dinero(rg['mediana_usd'])} (N={int(rg['n'])})",
+        ax2.text((x0 + x1) / 2, techo * 1.012, f"{nombre_grupo[g]}\n{dinero(rg['mediana_usd'])} USD (N={int(rg['n'])})",
                  ha="center", va="bottom", fontsize=7.0, color=NAVY, fontweight="bold")
     ax2.set_ylim(0, techo * 1.17)
     ax2.yaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
@@ -1257,7 +1277,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
     estilizar_ejes(ax2, "y")
 
     fig.suptitle(
-        f"Uruguay lidera; Chile ({CIFRAS['so_chile_salario_mediano']['str']}, N={CIFRAS['so_chile_salarios_validos']['str']}) no muestra diferencias concluyentes con Argentina, México y Colombia",
+        f"Uruguay lidera; Chile ({CIFRAS['so_chile_salario_mediano']['usd']}, N={CIFRAS['so_chile_salarios_validos']['str']}) no muestra diferencias concluyentes con Argentina, México y Colombia",
         fontsize=11.2,
         fontweight="bold",
         color=NAVY,
@@ -1306,13 +1326,16 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     med_series = [float(tot_y.loc[y, "mediana_usd"]) for y in years]
     serie(years, med_series, [int(tot_y.loc[y, "n"]) for y in years], NAVY, "o", 3.0,
           f"Mediana Total EE.UU. (N={fmt_es_num(int(tot_y['n'].sum()), 0)})", 5)
-    for col_t, color, marcador, nombre in (("Mediana (Medium)", BLUE, "s", "Empresas Medianas"), ("Grande (Large)", TEAL, "^", "Empresas Grandes"),
-                                           ("Pequeña (Small)", ORANGE, "d", "Empresas Pequeñas")):
+    # cada serie por tamaño se corre un poco a un lado de su año: un punto que coincide con la mediana total ya no queda
+    # tapado por ella (Empresas Medianas 2024; auditoría externa, m7)
+    for col_t, color, marcador, nombre, corrimiento in (("Mediana (Medium)", BLUE, "s", "Empresas Medianas", -0.1),
+                                                        ("Grande (Large)", TEAL, "^", "Empresas Grandes", 0.1),
+                                                        ("Pequeña (Small)", ORANGE, "d", "Empresas Pequeñas", 0.2)):
         if col_t not in piv.columns:
             continue
         xs = [y for y in years if (y, col_t) in n_tam.index and pd.notna(piv.loc[y, col_t])]
         sin_datos = [str(y) for y in years if y not in xs]
-        serie(xs, [float(piv.loc[y, col_t]) for y in xs], [int(n_tam[(y, col_t)]) for y in xs], color, marcador, 2.0,
+        serie([y + corrimiento for y in xs], [float(piv.loc[y, col_t]) for y in xs], [int(n_tam[(y, col_t)]) for y in xs], color, marcador, 2.0,
               nombre + (f" (sin datos en {', '.join(sin_datos)})" if sin_datos else ""), 4)
     ax.plot([], [], linestyle=":", color=GRAY_MID, marker="o", markerfacecolor="white", label="Punteado y sin relleno: N < 30 (exploratorio)")
 
@@ -1344,7 +1367,8 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     pie_fuente(
         fig,
         f"Fuente: {cita_texto('dss')}. Solo residentes en EE.UU., N={fmt_es_num(int(tot_y['n'].sum()), 0)}.\n" +
-        "Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado, como exploratorios.",
+        "Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se muestran sin relleno y con trazo punteado, como exploratorios. "
+        "Las series por tamaño se desplazan levemente a los lados de cada año para que ningún punto quede tapado.",
     )
     ajustar_con_pie(fig, 0.92)
     series = [(l.get_xdata(), l.get_ydata()) for l in ax.get_lines()]
@@ -1381,7 +1405,7 @@ def generar_og_image() -> Path:
     # Tarjetas métricas
     kpis = [
         (f"SQL {CIFRAS['gob_sql_pct']['str']}", "Tecnología #1 GOB"),
-        (CIFRAS['pub_tot_senior_lead_mediana']['str'], f"Senior + Lead (N={CIFRAS['pub_tot_senior_lead_n']['str']})"),
+        (CIFRAS['pub_tot_senior_lead_mediana']['usd'], f"Senior + Lead (N={CIFRAS['pub_tot_senior_lead_n']['str']})"),
         (f"{CIFRAS['pub_tot_salto_pct']['str']}", "Salto Senior + Lead"),
         (f"N={CIFRAS['so_latam_salarios_validos']['str']}", "Salarios SO LatAm"),
     ]
@@ -1483,6 +1507,7 @@ def exportar_excel_tableau() -> Path:
                 f"5. Tipo de cambio referencial oficial: Dólar Observado al 2026-11-10 = {CIFRAS['dolar_observado_bcch']['str']} CLP/USD. Fuente: {cita_texto('bcch')}.",
                 "6. Licencias: Stack Overflow y Data Science Salaries se comparten con ODbL 1.0 (la base) / DbCL 1.0 (los contenidos); de Get on Board solo se publican estadísticas agregadas, por los términos de su API pública. Detalle de cada fuente: descargas/LEEME_Licencias.txt del repositorio.",
                 f"7. El tablero publicado en Tableau Public usa como fuentes de datos las hojas {_lista_es(HOJAS_TABLERO)}; las demás hojas son tablas complementarias para quien descargue este archivo (por ejemplo, P4_Tamano_DSS trae la serie anual 2020-2024 del dataset Data Science Salaries 2024 (Kaggle), solo residentes en EE.UU.).",
+                "8. Data Science Salaries (hojas P2_Experiencia y P4_Tamano_DSS): los salarios de 2020 a 2024 van en dólares nominales de cada año, sin ajustar por inflación, y 2024 es un año parcial. Las bandas por experiencia que juntan esos años sirven para comparar niveles entre sí, no como sueldo actual.",
             ]
         }
     )
@@ -1630,7 +1655,9 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
     def embed_img(fig, img_path: Path, piso: float = 0.06, techo: float = 0.83):
         """Pega el gráfico entre el pie de fuentes medido (piso) y la línea del título (techo)."""
         iax = fig.add_axes((0.03, piso + 0.008, 0.94, techo - piso - 0.008))
-        iax.imshow(plt.imread(img_path))
+        _img = plt.imread(img_path)
+        _img = _img[int(RECORTE_TITULO_PNG.get(Path(img_path).name, 0.0) * _img.shape[0]):]
+        iax.imshow(_img)
         iax.axis("off")
 
     # Ronda 25 (mejora 13): el PDF declara título, autor y asunto (antes solo traía Creator y Producer de Matplotlib)
@@ -1699,9 +1726,9 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
             ("Pregunta 1 • Demanda vs. Adopción Real", f"Visual 1: Solo {N_TOP_META} Tecnologías Superan el {META_STR} de Demanda en Ofertas GOB", 4, viz_paths[0], ("gob", "so")),
             ("Profundización Q11 • Matriz Volumen vs. Salario", "Visual 2: Cloud con Medianas Más Altas, sin Diferencia Concluyente dentro de Senior + Lead", 5, viz_paths[1], ("gob", "so")),
             ("Pregunta 1 • Mapa de Intensidad por Mercado", "Visual 3: Mapa de Calor — Chile Local vs. Remoto sin País Declarado vs. LatAm", 6, viz_paths[2], ("gob", "so")),
-            ("Pregunta 2 • Bandas Salariales por Experiencia", f"Visual 4: Progresión p25–p75 ({CIFRAS['pub_tot_salto_pct']['str']} a Senior + Lead) y Control N ≥ 30", 7, viz_paths[3], ("gob", "so")),
-            ("Pregunta 3 + Q12 • Modalidad y Composición por Seniority", f"Visual 5: Remoto Local ({CIFRAS['gob_remoto_local_salario_mediano']['str']}) con {fmt_es_num(CIFRAS['gob_remoto_local_pct_senior_lead']['val'], 1)}% de Cargos Senior o Lead", 8, viz_paths[4], ("gob", "so", "ine", "bcch")),
-            ("Pregunta 4A • Chile en LatAm y Tamaño de Empresa", f"Visual 6: Chile ({CIFRAS['so_chile_salario_mediano']['str']}) no muestra diferencias concluyentes con Argentina, México y Colombia", 9, viz_paths[5], ("so",)),
+            ("Pregunta 2 • Bandas Salariales por Experiencia", f"Visual 4: Progresión p25–p75 ({CIFRAS['pub_tot_salto_pct']['str']} a Senior + Lead, Chile Local y remotas juntas)", 7, viz_paths[3], ("gob", "so")),
+            ("Pregunta 3 + Q12 • Modalidad y Composición por Seniority", f"Visual 5: Remoto Local ({CIFRAS['gob_remoto_local_salario_mediano']['usd']}) con {fmt_es_num(CIFRAS['gob_remoto_local_pct_senior_lead']['val'], 1)}% de Cargos Senior o Lead", 8, viz_paths[4], ("gob", "so", "ine", "bcch")),
+            ("Pregunta 4A • Chile en LatAm y Tamaño de Empresa", f"Visual 6: Chile ({CIFRAS['so_chile_salario_mediano']['usd']}) sin diferencias concluyentes con Argentina, México y Colombia", 9, viz_paths[5], ("so",)),
             ("Pregunta 4B • Serie Histórica Internacional DSS", f"Visual 7: Data Science Salaries en EE.UU. 2020–2024 (2024 Parcial, N={CIFRAS['dss_eeuu_2024_n']['val']})", 10, viz_paths[6], ("dss",)),
         ]
         for kick, tit, pg, vpath, fuentes_img in slide_specs:

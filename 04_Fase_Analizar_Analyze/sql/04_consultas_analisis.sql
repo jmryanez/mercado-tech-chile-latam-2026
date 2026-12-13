@@ -258,7 +258,7 @@ GROUP BY org_size_grupo
 HAVING COUNT(DISTINCT ResponseId) >= 30
 ORDER BY
     CASE org_size_grupo
-        WHEN 'Pequeña (1-99)' THEN 1
+        WHEN 'Freelancer o pequeña (1-99)' THEN 1
         WHEN 'Mediana (100-999)' THEN 2
         WHEN 'Grande (1.000+)' THEN 3
         ELSE 4

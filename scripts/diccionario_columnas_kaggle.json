@@ -60,7 +60,7 @@
     "years_code_pro_num": "Años de experiencia programando profesionalmente, en número (años).",
     "tramo_experiencia": "Tramo de experiencia profesional: 0-1 años (<2), 2-4 años, 5-9 años, 10+ años o Sin dato (texto).",
     "org_size_detalle": "Tamaño de la organización en el rango original de la encuesta (texto).",
-    "org_size_grupo": "Tamaño de la organización agrupado: Pequeña (1-99), Mediana (100-999), Grande (1.000+) o Sin dato / NS-NR (texto).",
+    "org_size_grupo": "Tamaño de la organización agrupado: Freelancer o pequeña (1-99) (incluye freelancers), Mediana (100-999), Grande (1.000+) o Sin dato / NS-NR (texto).",
     "salary_yearly_usd_raw": "Compensación anual en dólares tal como la convierte Stack Overflow, antes de la limpieza (USD anual).",
     "salary_yearly_usd_clean": "Compensación anual en dólares después de quitar valores fuera de rango (USD anual).",
     "salario_mensual_usd": "Compensación mensual en dólares: anual limpia dividida por doce (USD mensual).",
@@ -178,6 +178,9 @@
     "pct_gob_remoto": "Porcentaje de las ofertas remotas sin país declarado de Get on Board 2026 que mencionan la tecnología (porcentaje).",
     "moe95_pp_chile": "Margen de error al 95% de la adopción en Chile (puntos porcentuales).",
     "moe95_pp_latam": "Margen de error al 95% de la adopción en LatAm (puntos porcentuales).",
+    "ic95_wilson_inf_pct_chile": "Extremo inferior del intervalo de confianza al 95% de Wilson de la adopción en Chile (%). A diferencia del margen de error simétrico, nunca baja de 0.",
+    "ic95_wilson_sup_pct_chile": "Extremo superior del intervalo de confianza al 95% de Wilson de la adopción en Chile (%).",
+    "n_so_chile_total": "N del intervalo de Wilson: total de encuestados de Chile en Stack Overflow 2024 (el mismo en todas las filas).",
     "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   }
 }

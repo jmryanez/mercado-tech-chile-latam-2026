@@ -57,7 +57,7 @@
     "StackOverflow_LatAm_2024_20261111_v01_clean.csv": {
       "rows": 3074,
       "cols": 22,
-      "bytes": 759365
+      "bytes": 775498
     },
     "StackOverflow_Tecnologias_2024_20261111_v01_clean.csv": {
       "rows": 31759,
@@ -75,7 +75,7 @@
       "bytes": 738
     }
   },
-  "total_clean_bytes": 5337835,
+  "total_clean_bytes": 5353968,
   "validaciones": [
     {
       "tipo": "1. Tipo de datos",
@@ -162,7 +162,7 @@
       "Sin dato": 9
     },
     "so_orgsize_sal_valido": {
-      "Pequeña (1-99)": 622,
+      "Freelancer o pequeña (1-99)": 622,
       "Grande (1.000+)": 343,
       "Mediana (100-999)": 342,
       "Sin dato / NS-NR": 34

@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import re
+import os
 import shutil
 import subprocess
 import nbformat
@@ -128,8 +129,16 @@ def main():
     nb = build_notebook()
 
     print(f"Ejecutando cuaderno con NotebookClient en {BASE_DIR}...")
+    # Con MPLBACKEND=Agg en el entorno, el kernel no muestra las figuras y el cuaderno salía sin ninguna (58 KB) sin
+    # que el pipeline lo notara (auditoría externa, m12): el kernel corre con el backend propio de Jupyter.
+    env_kernel = {k: v for k, v in os.environ.items() if k != "MPLBACKEND"}
     client = NotebookClient(nb, timeout=600, kernel_name="python3")
-    client.execute(cwd=BASE_DIR)
+    client.execute(cwd=BASE_DIR, env=env_kernel)
+    figuras = sum(1 for c in nb.cells if c.cell_type == "code" for o in c.get("outputs", []) if "image/png" in o.get("data", {}))
+    esperadas = sum(c.source.count("plt.show(") for c in nb.cells if c.cell_type == "code")
+    if figuras < esperadas:
+        print(f"ERROR: el cuaderno ejecutado tiene {figuras} figuras y su código muestra {esperadas}.")
+        exit(1)
 
     print(f"Guardando cuaderno ejecutado en {NOTEBOOK_PATH}...")
     with open(NOTEBOOK_PATH, "w", encoding="utf-8") as f:

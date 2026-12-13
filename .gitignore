@@ -19,3 +19,11 @@ auditoria/
 # Resúmenes internos detallados y cifras no publicadas (regla única de publicación)
 04_Fase_Analizar_Analyze/resumenes_internos/
 03_Fase_Procesar_Process/interno/
+
+# Entornos y configuración local (no se publican)
+.claude/
+venv/
+.venv/
+.ipynb_checkpoints/
+.env
+.env.*

@@ -403,7 +403,7 @@ def agrupar_org_size(val: object) -> str:
         "10 to 19 employees",
         "20 to 99 employees",
     }:
-        return "Pequeña (1-99)"
+        return "Freelancer o pequeña (1-99)"  # incluye a quien trabaja solo («Just me - I am a freelancer…»): no es una empresa de 1-99
     if s in {"100 to 499 employees", "500 to 999 employees"}:
         return "Mediana (100-999)"
     if s in {

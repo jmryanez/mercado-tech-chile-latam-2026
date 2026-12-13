@@ -9,11 +9,12 @@ Contenido
 
 Celdas vacías: no son datos perdidos. La descripción de cada columna dice en qué filas quedan vacías y por qué (por ejemplo, estadísticos de grupos con N menor a 15 o intervalos de países exploratorios).
 
-Fuentes y licencias
-- Stack Overflow Annual Developer Survey 2024 (https://survey.stackoverflow.co/2024/) — ODbL 1.0 / DbCL 1.0.
-- Data Science Salaries 2024, de Sazidul Islam en Kaggle, con datos de ai-jobs.net (https://www.kaggle.com/datasets/sazidthe1/data-science-salaries) — ODbL 1.0 / DbCL 1.0.
-- INE Chile, Encuesta Suplementaria de Ingresos 2025 (https://www.ine.gob.cl/) — cita de la fuente oficial.
-- [Get on Board](https://www.getonbrd.com) — fuente de los agregados gob_agregado_*.
+Fuentes y licencias (cada grupo de archivos conserva la de su fuente; no hay una licencia única para todo el dataset)
+- StackOverflow_LatAm_2024, StackOverflow_Tecnologias_2024 y Matriz_N30_19_Paises_LatAm: derivados de Stack Overflow Annual Developer Survey 2024: https://survey.stackoverflow.co/2024/ (se comparten con su misma licencia: ODbL 1.0 para la base y DbCL 1.0 para los contenidos).
+- DataScienceSalaries_2020_2024: derivado de Data Science Salaries 2024: https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de ai-jobs.net; con su misma licencia: ODbL 1.0 / DbCL 1.0).
+- INE_ESI_2025: cifras oficiales de INE Chile, Encuesta Suplementaria de Ingresos 2025: https://www.ine.gob.cl/ (reproducidas citando la fuente según los términos del INE; no se relicencian).
+- gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com). No incluyen ofertas ni se relicencian datos de Get on Board; su uso queda sujeto a los términos de su API: https://www.getonbrd.com/about/tos
+- Montos en pesos chilenos (columnas en CLP): convertidos con el Dólar Observado del Banco Central de Chile: https://www.bcentral.cl/ (serie oficial al 2026-11-10).
 
 Análisis completo, código y documentación:
 https://github.com/jmryanez/mercado-tech-chile-latam-2026

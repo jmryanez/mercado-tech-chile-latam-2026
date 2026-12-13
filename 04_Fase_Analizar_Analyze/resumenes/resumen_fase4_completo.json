@@ -1,7 +1,7 @@
 {
   "cifras_oficiales_resumen": {
-    "meta_fecha_estudio": "2026-12-09",
-    "meta_version": "1.21.1",
+    "meta_fecha_estudio": "2026-12-12",
+    "meta_version": "1.21.2",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
     "gob_crudo_archivo": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json",
@@ -138,9 +138,9 @@
     "q11a_javascript_mediana": "$2.750",
     "q11a_python_mediana": "$2.600",
     "q11a_sql_mediana": "$2.250",
+    "so_tamano_pequena_mediana": "$1.799",
     "so_tamano_grande_mediana": "$2.785",
     "so_tamano_mediana_mediana": "$2.424",
-    "so_tamano_pequena_mediana": "$1.799",
     "dss_eeuu_2020_mediana": "$9.917",
     "dss_eeuu_2020_n": "28",
     "dss_eeuu_2021_mediana": "$11.667",
@@ -198,6 +198,12 @@
     "salario_min_filtro_usd": "$500",
     "so_filtro_anual_min_usd": "$1.000",
     "so_filtro_anual_max_usd": "$500.000",
+    "so_sens_piso_anual": "$6.000",
+    "so_sens_piso_excluidos_n": "117",
+    "so_sens_piso_latam_base_mediana": "$2.250",
+    "so_sens_piso_latam_mediana": "$2.502",
+    "so_sens_piso_cl_mediana": "$3.250",
+    "so_sens_piso_cl_excluidos_n": "3",
     "umbral_n30_n": "N ≥ 30",
     "meta_mejora_pct": "20%",
     "gob_cl_semi_senior_mediana": "$2.250",
@@ -279,7 +285,7 @@
     "archivo_getonboard_habilidades_2026_bytes": "122.247 bytes",
     "archivo_stackoverflow_latam_2024_filas": "3.074",
     "archivo_stackoverflow_latam_2024_columnas": "22",
-    "archivo_stackoverflow_latam_2024_bytes": "759.365 bytes",
+    "archivo_stackoverflow_latam_2024_bytes": "775.498 bytes",
     "archivo_stackoverflow_tecnologias_2024_filas": "31.759",
     "archivo_stackoverflow_tecnologias_2024_columnas": "6",
     "archivo_stackoverflow_tecnologias_2024_bytes": "2.739.276 bytes",
@@ -368,7 +374,10 @@
       "pct_gob_chile_local": 12.2195,
       "pct_gob_remoto": 17.2662,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.8
+      "moe95_pp_latam": 1.8,
+      "ic95_wilson_inf_pct_chile": 42.0,
+      "ic95_wilson_sup_pct_chile": 58.7,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -385,7 +394,10 @@
       "pct_gob_chile_local": 6.7332,
       "pct_gob_remoto": 10.4317,
       "moe95_pp_chile": 7.3,
-      "moe95_pp_latam": 1.5
+      "moe95_pp_latam": 1.5,
+      "ic95_wilson_inf_pct_chile": 17.6,
+      "ic95_wilson_sup_pct_chile": 32.0,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -402,7 +414,10 @@
       "pct_gob_chile_local": 6.9825,
       "pct_gob_remoto": 5.7554,
       "moe95_pp_chile": 7.1,
-      "moe95_pp_latam": 1.6
+      "moe95_pp_latam": 1.6,
+      "ic95_wilson_inf_pct_chile": 16.3,
+      "ic95_wilson_sup_pct_chile": 30.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -419,7 +434,10 @@
       "pct_gob_chile_local": 6.7332,
       "pct_gob_remoto": 3.2374,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 1.2
+      "moe95_pp_latam": 1.2,
+      "ic95_wilson_inf_pct_chile": 3.6,
+      "ic95_wilson_sup_pct_chile": 12.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -436,7 +454,10 @@
       "pct_gob_chile_local": 4.2394,
       "pct_gob_remoto": 6.4748,
       "moe95_pp_chile": 8.4,
-      "moe95_pp_latam": 1.8
+      "moe95_pp_latam": 1.8,
+      "ic95_wilson_inf_pct_chile": 34.1,
+      "ic95_wilson_sup_pct_chile": 50.6,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -453,7 +474,10 @@
       "pct_gob_chile_local": 2.7431,
       "pct_gob_remoto": 8.6331,
       "moe95_pp_chile": 6.3,
-      "moe95_pp_latam": 1.4
+      "moe95_pp_latam": 1.4,
+      "ic95_wilson_inf_pct_chile": 11.2,
+      "ic95_wilson_sup_pct_chile": 23.8,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -470,7 +494,10 @@
       "pct_gob_chile_local": 3.4913,
       "pct_gob_remoto": 3.5971,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 0.8
+      "moe95_pp_latam": 0.8,
+      "ic95_wilson_inf_pct_chile": 3.6,
+      "ic95_wilson_sup_pct_chile": 12.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -487,7 +514,10 @@
       "pct_gob_chile_local": 2.4938,
       "pct_gob_remoto": 1.7986,
       "moe95_pp_chile": 5.5,
-      "moe95_pp_latam": 1.1
+      "moe95_pp_latam": 1.1,
+      "ic95_wilson_inf_pct_chile": 7.5,
+      "ic95_wilson_sup_pct_chile": 18.6,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -504,7 +534,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 4.7,
-      "moe95_pp_latam": 1.1
+      "moe95_pp_latam": 1.1,
+      "ic95_wilson_inf_pct_chile": 4.7,
+      "ic95_wilson_sup_pct_chile": 14.2,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -521,7 +554,10 @@
       "pct_gob_chile_local": 1.2469,
       "pct_gob_remoto": 2.1583,
       "moe95_pp_chile": 2.5,
-      "moe95_pp_latam": 0.5
+      "moe95_pp_latam": 0.5,
+      "ic95_wilson_inf_pct_chile": 0.8,
+      "ic95_wilson_sup_pct_chile": 6.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -538,7 +574,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 7.8,
-      "moe95_pp_latam": 1.6
+      "moe95_pp_latam": 1.6,
+      "ic95_wilson_inf_pct_chile": 23.6,
+      "ic95_wilson_sup_pct_chile": 39.1,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Base de datos",
@@ -555,7 +594,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 6.3,
-      "moe95_pp_latam": 1.4
+      "moe95_pp_latam": 1.4,
+      "ic95_wilson_inf_pct_chile": 11.2,
+      "ic95_wilson_sup_pct_chile": 23.8,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -572,7 +614,10 @@
       "pct_gob_chile_local": 26.6833,
       "pct_gob_remoto": 34.8921,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.8
+      "moe95_pp_latam": 1.8,
+      "ic95_wilson_inf_pct_chile": 38.4,
+      "ic95_wilson_sup_pct_chile": 55.1,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -589,7 +634,10 @@
       "pct_gob_chile_local": 17.4564,
       "pct_gob_remoto": 16.9065,
       "moe95_pp_chile": 6.9,
-      "moe95_pp_latam": 1.5
+      "moe95_pp_latam": 1.5,
+      "ic95_wilson_inf_pct_chile": 15.0,
+      "ic95_wilson_sup_pct_chile": 28.7,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -606,7 +654,10 @@
       "pct_gob_chile_local": 14.2145,
       "pct_gob_remoto": 21.223,
       "moe95_pp_chile": 6.1,
-      "moe95_pp_latam": 1.5
+      "moe95_pp_latam": 1.5,
+      "ic95_wilson_inf_pct_chile": 10.0,
+      "ic95_wilson_sup_pct_chile": 22.1,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -623,7 +674,10 @@
       "pct_gob_chile_local": 1.995,
       "pct_gob_remoto": 4.6763,
       "moe95_pp_chile": 2.5,
-      "moe95_pp_latam": 0.5
+      "moe95_pp_latam": 0.5,
+      "ic95_wilson_inf_pct_chile": 0.8,
+      "ic95_wilson_sup_pct_chile": 6.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -640,7 +694,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 5.2,
-      "moe95_pp_latam": 1.3
+      "moe95_pp_latam": 1.3,
+      "ic95_wilson_inf_pct_chile": 6.4,
+      "ic95_wilson_sup_pct_chile": 16.9,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -657,7 +714,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 2.9,
-      "moe95_pp_latam": 0.7
+      "moe95_pp_latam": 0.7,
+      "ic95_wilson_inf_pct_chile": 1.2,
+      "ic95_wilson_sup_pct_chile": 7.5,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -674,7 +734,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 6.4,
-      "moe95_pp_latam": 1.2
+      "moe95_pp_latam": 1.2,
+      "ic95_wilson_inf_pct_chile": 11.8,
+      "ic95_wilson_sup_pct_chile": 24.6,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -691,7 +754,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 5.7,
-      "moe95_pp_latam": 1.2
+      "moe95_pp_latam": 1.2,
+      "ic95_wilson_inf_pct_chile": 8.1,
+      "ic95_wilson_sup_pct_chile": 19.5,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Cloud",
@@ -708,7 +774,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 6.5,
-      "moe95_pp_latam": 1.1
+      "moe95_pp_latam": 1.1,
+      "ic95_wilson_inf_pct_chile": 12.4,
+      "ic95_wilson_sup_pct_chile": 25.5,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -725,7 +794,10 @@
       "pct_gob_chile_local": 34.9127,
       "pct_gob_remoto": 29.8561,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.7
+      "moe95_pp_latam": 1.7,
+      "ic95_wilson_inf_pct_chile": 44.9,
+      "ic95_wilson_sup_pct_chile": 61.6,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -742,7 +814,10 @@
       "pct_gob_chile_local": 27.9302,
       "pct_gob_remoto": 29.1367,
       "moe95_pp_chile": 8.4,
-      "moe95_pp_latam": 1.8
+      "moe95_pp_latam": 1.8,
+      "ic95_wilson_inf_pct_chile": 48.6,
+      "ic95_wilson_sup_pct_chile": 65.2,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -759,7 +834,10 @@
       "pct_gob_chile_local": 15.212,
       "pct_gob_remoto": 20.1439,
       "moe95_pp_chile": 8.3,
-      "moe95_pp_latam": 1.7
+      "moe95_pp_latam": 1.7,
+      "ic95_wilson_inf_pct_chile": 32.6,
+      "ic95_wilson_sup_pct_chile": 49.1,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -776,7 +854,10 @@
       "pct_gob_chile_local": 12.4688,
       "pct_gob_remoto": 18.3453,
       "moe95_pp_chile": 8.1,
-      "moe95_pp_latam": 1.6
+      "moe95_pp_latam": 1.6,
+      "ic95_wilson_inf_pct_chile": 57.0,
+      "ic95_wilson_sup_pct_chile": 73.0,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -793,7 +874,10 @@
       "pct_gob_chile_local": 11.9701,
       "pct_gob_remoto": 10.7914,
       "moe95_pp_chile": 7.2,
-      "moe95_pp_latam": 1.6
+      "moe95_pp_latam": 1.6,
+      "ic95_wilson_inf_pct_chile": 16.9,
+      "ic95_wilson_sup_pct_chile": 31.2,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -810,7 +894,10 @@
       "pct_gob_chile_local": 5.7357,
       "pct_gob_remoto": 10.4317,
       "moe95_pp_chile": 8.5,
-      "moe95_pp_latam": 1.8
+      "moe95_pp_latam": 1.8,
+      "ic95_wilson_inf_pct_chile": 39.8,
+      "ic95_wilson_sup_pct_chile": 56.5,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -827,7 +914,10 @@
       "pct_gob_chile_local": 3.7406,
       "pct_gob_remoto": 7.9137,
       "moe95_pp_chile": 7.3,
-      "moe95_pp_latam": 1.5
+      "moe95_pp_latam": 1.5,
+      "ic95_wilson_inf_pct_chile": 17.6,
+      "ic95_wilson_sup_pct_chile": 32.0,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -844,7 +934,10 @@
       "pct_gob_chile_local": 2.4938,
       "pct_gob_remoto": 3.2374,
       "moe95_pp_chile": 5.8,
-      "moe95_pp_latam": 1.2
+      "moe95_pp_latam": 1.2,
+      "ic95_wilson_inf_pct_chile": 8.7,
+      "ic95_wilson_sup_pct_chile": 20.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -861,7 +954,10 @@
       "pct_gob_chile_local": 1.7456,
       "pct_gob_remoto": 3.5971,
       "moe95_pp_chile": 6.2,
-      "moe95_pp_latam": 1.5
+      "moe95_pp_latam": 1.5,
+      "ic95_wilson_inf_pct_chile": 10.6,
+      "ic95_wilson_sup_pct_chile": 22.9,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -878,7 +974,10 @@
       "pct_gob_chile_local": 1.4963,
       "pct_gob_remoto": 3.2374,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 1.0
+      "moe95_pp_latam": 1.0,
+      "ic95_wilson_inf_pct_chile": 3.6,
+      "ic95_wilson_sup_pct_chile": 12.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -895,7 +994,10 @@
       "pct_gob_chile_local": 1.995,
       "pct_gob_remoto": 2.1583,
       "moe95_pp_chile": 7.9,
-      "moe95_pp_latam": 1.6
+      "moe95_pp_latam": 1.6,
+      "ic95_wilson_inf_pct_chile": 24.3,
+      "ic95_wilson_sup_pct_chile": 39.9,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -912,7 +1014,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 4.5,
-      "moe95_pp_latam": 0.9
+      "moe95_pp_latam": 0.9,
+      "ic95_wilson_inf_pct_chile": 4.1,
+      "ic95_wilson_sup_pct_chile": 13.3,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -929,7 +1034,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 3.2,
-      "moe95_pp_latam": 0.7
+      "moe95_pp_latam": 0.7,
+      "ic95_wilson_inf_pct_chile": 1.6,
+      "ic95_wilson_sup_pct_chile": 8.5,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -946,7 +1054,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 4.3,
-      "moe95_pp_latam": 1.1
+      "moe95_pp_latam": 1.1,
+      "ic95_wilson_inf_pct_chile": 3.6,
+      "ic95_wilson_sup_pct_chile": 12.4,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -963,7 +1074,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 4.7,
-      "moe95_pp_latam": 0.8
+      "moe95_pp_latam": 0.8,
+      "ic95_wilson_inf_pct_chile": 4.7,
+      "ic95_wilson_sup_pct_chile": 14.2,
+      "n_so_chile_total": 133
     },
     {
       "tipo_tecnologia": "Lenguaje",
@@ -980,7 +1094,10 @@
       "pct_gob_chile_local": null,
       "pct_gob_remoto": null,
       "moe95_pp_chile": 5.9,
-      "moe95_pp_latam": 1.3
+      "moe95_pp_latam": 1.3,
+      "ic95_wilson_inf_pct_chile": 9.3,
+      "ic95_wilson_sup_pct_chile": 21.2,
+      "n_so_chile_total": 133
     }
   ],
   "pregunta_2_bandas_chile_local": [

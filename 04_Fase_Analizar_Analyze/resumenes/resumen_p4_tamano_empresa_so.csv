@@ -1,7 +1,7 @@
 segmento,n,media_usd,mediana_usd,p25_usd,p75_usd,min_usd,max_usd,amplitud_p25_p75_usd,mediana_clp_ref,media_clp_ref,cumple_n30,fuente,fuente_url
+Freelancer o pequeña (1-99),622,3141.02,1799.17,904.17,4400.75,92.42,37297.42,3496.58,1744830,3046159,True,Stack Overflow LatAm 2024 (Grupo),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
 Grande (1.000+),343,3439.92,2784.92,1684.0,4376.96,101.0,20202.75,2692.96,2700815,3336035,True,Stack Overflow LatAm 2024 (Grupo),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
 Mediana (100-999),342,3653.93,2424.33,1243.25,4475.25,96.33,41666.67,3232.0,2351115,3543585,True,Stack Overflow LatAm 2024 (Grupo),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
-Pequeña (1-99),622,3141.02,1799.17,904.17,4400.75,92.42,37297.42,3496.58,1744830,3046159,True,Stack Overflow LatAm 2024 (Grupo),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
 "1,000 to 4,999 employees",154,3423.46,2699.75,1565.08,4316.37,101.0,13986.5,2751.29,2618218,3320071,True,Stack Overflow LatAm 2024 (Detalle),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
 10 to 19 employees,133,3114.88,1864.83,1010.17,4492.42,104.67,17611.33,3482.25,1808512,3020815,True,Stack Overflow LatAm 2024 (Detalle),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/
 "10,000 or more employees",120,3645.31,3108.08,2282.38,4662.17,186.5,20202.75,2379.79,3014216,3535224,True,Stack Overflow LatAm 2024 (Detalle),https://survey.stackoverflow.co/2024/ ; https://www.bcentral.cl/

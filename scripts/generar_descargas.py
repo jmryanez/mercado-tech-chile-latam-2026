@@ -529,10 +529,10 @@ def generar_paquete_kaggle():
     meta = {
         "title": "Mercado Tech Chile y LatAm 2024-2026",
         "id": "manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026",
-        # Ronda 25 (mejora 9): la base de datos va con ODbL 1.0 y sus contenidos con DbCL 1.0, como las fuentes (Stack
-        # Overflow y Data Science Salaries). En el cliente oficial de Kaggle «DbCL-1.0» es esa opción («Database: Open
-        # Database, Contents: Database Contents»); «ODbL-1.0» dejaba los contenidos como «© Original Authors».
-        "licenses": [{"name": "DbCL-1.0"}],
+        # Auditoría externa de la 1.21.1 (M3): una sola licencia ODbL/DbCL para todo el dataset relicenciaba también los
+        # agregados de Get on Board y el CSV del INE, que no la tienen. «other» es «Other (specified in description)»: la
+        # descripción dice la licencia de cada grupo de archivos (scripts/kaggle_descripcion_dataset.md).
+        "licenses": [{"name": "other"}],
         # La misma descripción (Markdown) que muestra la página del dataset en Kaggle (regla R39 del validador)
         "description": (BASE_DIR / "scripts" / "kaggle_descripcion_dataset.md").read_text(encoding="utf-8"),
         "resources": resources
