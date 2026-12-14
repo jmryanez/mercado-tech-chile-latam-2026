@@ -2,7 +2,7 @@
 
 *Caso de estudio con cliente y partes interesadas simulados (ejercicio académico)*
 
-🏷️ **Versión del estudio:** v1.21.3 (2026-12-13) • [Registro de cambios](CHANGELOG.md)
+🏷️ **Versión del estudio:** v1.21.4 (2026-12-13) • [Registro de cambios](CHANGELOG.md)
 
 🌐 **Sitio Web Oficial (GitHub Pages):** [https://jmryanez.github.io/mercado-tech-chile-latam-2026/](https://jmryanez.github.io/mercado-tech-chile-latam-2026/)  
 📁 **Repositorio en GitHub:** [https://github.com/jmryanez/mercado-tech-chile-latam-2026](https://github.com/jmryanez/mercado-tech-chile-latam-2026)  
@@ -172,7 +172,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   ├── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (46,0 KB)
 │   └── kaggle_notebook_portafolio.ipynb (303,4 KB)
 ├── apple-touch-icon.png (41,3 KB)
-├── CHANGELOG.md (70,0 KB)
+├── CHANGELOG.md (70,9 KB)
 ├── DATA_LICENSES.md (4,2 KB)
 ├── descargas/ (12 elementos)
 │   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.218,1 KB)
@@ -206,7 +206,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 ├── favicon-512x512.png (209,0 KB)
 ├── favicon.ico (0,9 KB)
 ├── favicon.png (227,2 KB)
-├── index.html (190,1 KB)
+├── index.html (191,8 KB)
 ├── LICENSE (1,1 KB)
 ├── og_image_1200x630.png (81,2 KB)
 ├── README.md
@@ -241,7 +241,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     │   │   └── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (45,5 KB)
     │   ├── cuaderno_plantillas.json (27,2 KB)
     │   ├── DIARIO_DE_DATOS_BITACORA.docx (41,7 KB)
-    │   ├── index.html (185,3 KB)
+    │   ├── index.html (187,1 KB)
     │   └── README.md (12,6 KB)
     ├── politica_publicacion.py (33,0 KB)
     ├── tableau_fuentes_de_datos.json (0,7 KB)

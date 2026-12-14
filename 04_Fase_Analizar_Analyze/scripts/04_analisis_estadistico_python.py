@@ -808,7 +808,7 @@ def main() -> None:
 
     # Metadata
     cifras["meta_fecha_estudio"] = {"val": "2026-12-13", "str": "2026-12-13"}
-    cifras["meta_version"] = {"val": "1.21.3", "str": "1.21.3"}
+    cifras["meta_version"] = {"val": "1.21.4", "str": "1.21.4"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),

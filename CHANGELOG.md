@@ -4,6 +4,15 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.21.4] - 2026-12-13 — Vista de celular del sitio (auditoría de Antigravity de la versión 1.21.3)
+
+### Corregido
+- **Menú en el celular:** en pantallas de hasta 600 px el menú muestra sus 6 secciones en dos líneas; antes era una sola fila que se deslizaba sin barra visible, cortaba «Recomendaciones» y dejaba «Descargas» y «Autor» fuera de la pantalla.
+- **Tablas del explorador en el celular y la tableta:** cada tabla avisa encima que se desliza hacia el lado y deja fija su primera columna (país, fuente o grupo) mientras se desliza; en el celular el recuadro del explorador tiene menos margen interior para dar más ancho a la tabla.
+- **Validador externo:** regla nueva R138 (en un celular de 375 px el menú se ve completo, las tablas anchas avisan que se deslizan y dejan fija su primera columna, y la página no se ensancha); falla 6 veces sobre la versión 1.21.3.
+
+---
+
 ## [1.21.3] - 2026-12-13 — Auditoría independiente de la versión 1.21.2 (Antigravity)
 
 ### Corregido
