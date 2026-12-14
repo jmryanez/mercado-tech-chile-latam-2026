@@ -807,8 +807,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-13", "str": "2026-12-13"}
-    cifras["meta_version"] = {"val": "1.21.4", "str": "1.21.4"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-14", "str": "2026-12-14"}
+    cifras["meta_version"] = {"val": "1.21.5", "str": "1.21.5"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),

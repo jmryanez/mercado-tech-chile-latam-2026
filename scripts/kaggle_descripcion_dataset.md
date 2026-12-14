@@ -16,6 +16,8 @@ Fuentes y licencias (cada grupo de archivos conserva la de su fuente; no hay una
 - gob_agregado_*: estadísticas agregadas calculadas por el autor a partir de la API pública de [Get on Board](https://www.getonbrd.com). No incluyen ofertas ni se relicencian datos de Get on Board; su uso queda sujeto a los términos de su API: https://www.getonbrd.com/about/tos
 - Montos en pesos chilenos (columnas en CLP): convertidos con el Dólar Observado del Banco Central de Chile: https://www.bcentral.cl/ (serie oficial al 2026-11-10).
 
+Versiones: la nota de cada versión de este dataset dice a qué versión del estudio corresponden sus archivos. Una versión nueva del estudio que solo cambia textos, gráficos, el sitio o el tablero no cambia estos archivos ni crea aquí una versión nueva; el registro de cambios del repositorio (CHANGELOG.md) dice qué cambió en cada una.
+
 Análisis completo, código y documentación:
 https://github.com/jmryanez/mercado-tech-chile-latam-2026
 Sitio del estudio:

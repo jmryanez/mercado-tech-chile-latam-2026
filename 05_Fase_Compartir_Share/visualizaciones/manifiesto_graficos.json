@@ -1335,7 +1335,7 @@
       "textos": [
         "Data Science Salaries, residentes en EE.UU. (2020–2024): Serie\nAnual de Referencia",
         "Fuente: Data Science Salaries 2024 (Kaggle): https://www.kaggle.com/datasets/sazidthe1/data-science-salaries (Sazidul Islam, con datos de\nai-jobs.net; ODbL 1.0 / DbCL 1.0). Solo residentes en EE.UU., N=5.305. Regla N ≥ 30: los puntos con N < 30 (total y por tamaño de empresa) se\nmuestran sin relleno y con trazo punteado, como exploratorios. Las series por tamaño se desplazan levemente a los lados de cada año para que ningún\npunto quede tapado.",
-        "$9.917 (N<30)",
+        "$9.917\n(N=28, explor.)",
         "$11.667",
         "$12.008",
         "$12.500",

@@ -4,6 +4,20 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.21.5] - 2026-12-14 — Gráfico 07, versiones en Kaggle y tablero de Tableau (auditoría de Antigravity de la versión 1.21.4)
+
+### Corregido
+- **Gráfico 07 (evolución DSS 2020–2024):** el punto del año exploratorio dice su N real («N=28, explor.»), igual que el eje; antes decía solo «(N<30)».
+- **Descripción del dataset en Kaggle:** un párrafo «Versiones» explica que la nota de cada versión del dataset dice a qué versión del estudio corresponden sus archivos, y que una versión del estudio que solo cambia textos, gráficos, el sitio o el tablero no crea una versión nueva del dataset.
+- **Tablero de Tableau Public, pestaña 1:** las etiquetas de las barras llevan «%» y coma decimal fija; el rótulo «Meta 20%» ya no tapa la barra de SQL en Stack Overflow LatAm: la línea vertical se explica en el título del eje.
+- **Tablero de Tableau Public, pestaña 2:** el subtítulo del gráfico de seniority dice «$975 USD» y «IC 95%: $500 USD a $1.600 USD», y los rótulos del mapa dicen «País: $… USD» (antes «US$…»); la leyenda «Nivel agrupado» se lee completa.
+- **Validador externo:** regla nueva R139 (el rótulo de un punto exploratorio dice su N, la descripción de Kaggle explica las versiones y los textos del tablero no usan «US$»); falla 5 veces sobre la versión 1.21.4.
+
+### Limitación conocida
+- El editor web de Tableau Public no permite fijar el idioma del libro (solo Tableau Desktop): los separadores de los ejes del tablero siguen el idioma del navegador de quien lo mira.
+
+---
+
 ## [1.21.4] - 2026-12-13 — Vista de celular del sitio (auditoría de Antigravity de la versión 1.21.3)
 
 ### Corregido

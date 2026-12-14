@@ -1373,7 +1373,8 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     ajustar_con_pie(fig, 0.92)
     series = [(l.get_xdata(), l.get_ydata()) for l in ax.get_lines()]
     colocar_etiquetas(fig, ax, [(yr, float(tot_y.loc[yr, "mediana_usd"])) for yr in years],
-                      [f"{dinero(float(tot_y.loc[yr, 'mediana_usd']))}{' (N<30)' if int(tot_y.loc[yr, 'n']) < 30 else ''}" for yr in years],
+                      # un punto exploratorio dice su N real, como el eje («N=28, explor.»), no solo «N<30» (Antigravity 1.21.4, m4)
+                      [etiqueta_punto_dss(float(tot_y.loc[yr, "mediana_usd"]), int(tot_y.loc[yr, "n"])) for yr in years],
                       [60] * len(years), obstaculos=[ax.get_legend()], lineas=series,
                       estilo=dict(fontsize=8.5, fontweight="bold", color=NAVY))
     out = VIZ_DIR / "07_evolucion_dss_2020_2024_p4.png"
@@ -1383,6 +1384,11 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     plt.close(fig)
     return out
 
+
+
+def etiqueta_punto_dss(mediana: float, n: int) -> str:
+    """Rótulo de un punto de la serie DSS: un año con N < 30 dice su N real y que es exploratorio, igual que el eje."""
+    return f"{dinero(mediana)}\n(N={fmt_es_num(n, 0)}, explor.)" if n < 30 else dinero(mediana)
 
 # =============================================================================
 # GENERAR IMAGEN OG:IMAGE (1200x630)
