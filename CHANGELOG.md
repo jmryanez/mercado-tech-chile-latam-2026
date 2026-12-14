@@ -4,6 +4,15 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.21.6] - 2026-12-14 — Mediana del INE en dólares enteros y rótulos de barras del tablero con moneda y % (auditoría de Antigravity de la versión 1.21.5)
+
+### Corregido
+- **Conversión a dólares del INE ESI 2025:** se escribe en dólares enteros en todo el proyecto. La mediana nacional decía «$701,18 USD» en los documentos 04, 05 y 06 y en una salida del cuaderno, y «$701 USD» en el README, el sitio y el gráfico 05; ahora todos dicen «$701 USD». La media del README pasa de «$992,93 USD» a «$993 USD».
+- **Tablero de Tableau Public:** los rótulos de las barras dicen su moneda o su «%», igual que el resto del proyecto. «Salario mediano por tecnología» (pestaña 1) rotula «$2.925 USD» (antes «2.925»); «Bandas salariales por experiencia» (pestaña 2) rotula la mediana como «$7.500 USD» (antes «7.500»), y «Seniority por modalidad» rotula «43,7%» (antes «43,7»). Los valores no cambian.
+- **Validador externo:** regla nueva R140 (la conversión a dólares de los ingresos del INE se escribe con un solo redondeo, en dólares enteros, en todo lo publicado); falla 11 veces sobre la versión 1.21.5. Los rótulos del tablero se dibujan como imagen y ninguna regla puede leerlos: se revisaron a la vista en las 2 pestañas publicadas.
+
+---
+
 ## [1.21.5] - 2026-12-14 — Gráfico 07, versiones en Kaggle y tablero de Tableau (auditoría de Antigravity de la versión 1.21.4)
 
 ### Corregido

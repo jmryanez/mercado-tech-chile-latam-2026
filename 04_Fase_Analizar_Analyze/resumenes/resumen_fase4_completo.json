@@ -1,7 +1,7 @@
 {
   "cifras_oficiales_resumen": {
     "meta_fecha_estudio": "2026-12-14",
-    "meta_version": "1.21.5",
+    "meta_version": "1.21.6",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
     "gob_crudo_archivo": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json",
@@ -26,9 +26,9 @@
     "dss_total": "6.599",
     "dss_eeuu_total": "5.305",
     "ine_mediana_clp": "$680.000",
-    "ine_mediana_usd": "$701,18",
+    "ine_mediana_usd": "$701",
     "ine_media_clp": "$962.945",
-    "ine_media_usd": "$992,93",
+    "ine_media_usd": "$993",
     "ine_mediana_usd_ref": "$701",
     "ine_esi_mediana_clp": "$680.000 CLP",
     "ine_esi_mediana_usd": "$701 USD",

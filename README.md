@@ -2,7 +2,7 @@
 
 *Caso de estudio con cliente y partes interesadas simulados (ejercicio académico)*
 
-🏷️ **Versión del estudio:** v1.21.5 (2026-12-14) • [Registro de cambios](CHANGELOG.md)
+🏷️ **Versión del estudio:** v1.21.6 (2026-12-14) • [Registro de cambios](CHANGELOG.md)
 
 🌐 **Sitio Web Oficial (GitHub Pages):** [https://jmryanez.github.io/mercado-tech-chile-latam-2026/](https://jmryanez.github.io/mercado-tech-chile-latam-2026/)  
 📁 **Repositorio en GitHub:** [https://github.com/jmryanez/mercado-tech-chile-latam-2026](https://github.com/jmryanez/mercado-tech-chile-latam-2026)  
@@ -17,7 +17,7 @@
 
 ## Síntesis Ejecutiva
 
-Este proyecto investiga qué tecnologías concentran la demanda en las ofertas vigentes de Get on Board para Chile Local y remotas sin país declarado (**Get on Board API v0**, corte 2026-11-10, zona America/Santiago, N=679 ofertas / N=235 salarios válidos) frente a la adopción técnica declarada en Chile y Latinoamérica (**Stack Overflow Developer Survey 2024**, 19 países, N=3.074 encuestados / N=1.341 salarios válidos; Chile N=133 / N=46 salarios), contextualizadas contra la serie internacional **Data Science Salaries 2020–2024** (N=6.599 registros en total; N=5.305 residentes en EE.UU.) y la línea base nacional chilena **INE ESI 2025** ($680.000 CLP/mes mediana = $701 USD al Dólar Observado BCCh de $969,80 CLP/USD al 2026-11-10; media $962.945 CLP = $992,93 USD).
+Este proyecto investiga qué tecnologías concentran la demanda en las ofertas vigentes de Get on Board para Chile Local y remotas sin país declarado (**Get on Board API v0**, corte 2026-11-10, zona America/Santiago, N=679 ofertas / N=235 salarios válidos) frente a la adopción técnica declarada en Chile y Latinoamérica (**Stack Overflow Developer Survey 2024**, 19 países, N=3.074 encuestados / N=1.341 salarios válidos; Chile N=133 / N=46 salarios), contextualizadas contra la serie internacional **Data Science Salaries 2020–2024** (N=6.599 registros en total; N=5.305 residentes en EE.UU.) y la línea base nacional chilena **INE ESI 2025** ($680.000 CLP/mes mediana = $701 USD al Dólar Observado BCCh de $969,80 CLP/USD al 2026-11-10; media $962.945 CLP = $993 USD).
 
 **Datos de Get on Board:** las ofertas vienen de la API pública de [Get on Board](https://www.getonbrd.com) (corte 2026-11-10). Sus términos no permiten publicar esas ofertas como dataset, así que este repositorio publica solo estadísticas agregadas (este README, el sitio, el [dataset agregado en Kaggle](https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026) y el tablero de Tableau Public). El archivo original de la descarga se conserva fuera del repositorio y se puede verificar con su huella sha256, publicada en DATA_LICENSES.md; el script `02_Fase_Preparar_Prepare/scripts/02_descargar_getonboard.py` muestra cómo se descargó y repite la descarga con las ofertas vigentes del día en que se ejecuta.
 
@@ -172,7 +172,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   ├── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (46,0 KB)
 │   └── kaggle_notebook_portafolio.ipynb (303,4 KB)
 ├── apple-touch-icon.png (41,3 KB)
-├── CHANGELOG.md (72,4 KB)
+├── CHANGELOG.md (73,7 KB)
 ├── DATA_LICENSES.md (4,2 KB)
 ├── descargas/ (12 elementos)
 │   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.221,2 KB)
@@ -223,7 +223,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     ├── generar_descargas.py (31,5 KB)
     ├── generar_y_ejecutar_cuaderno.py (7,0 KB)
     ├── kaggle_descripcion_dataset.md (3,4 KB)
-    ├── kaggle_pagina_publicada.json (38,1 KB)
+    ├── kaggle_pagina_publicada.json (38,6 KB)
     ├── kaggle_procedencia.json (1,3 KB)
     ├── plantillas/ (10 elementos)
     │   ├── 01_Fase_Preguntar_Ask/ (2 elementos)
@@ -245,7 +245,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     │   └── README.md (12,6 KB)
     ├── politica_publicacion.py (33,0 KB)
     ├── tableau_fuentes_de_datos.json (0,7 KB)
-    ├── tableau_textos_publicados.json (7,2 KB)
+    ├── tableau_textos_publicados.json (8,4 KB)
     └── validar_consistencia.py (8,5 KB)
 ```
 

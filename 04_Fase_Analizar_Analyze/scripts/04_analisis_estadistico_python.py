@@ -808,7 +808,7 @@ def main() -> None:
 
     # Metadata
     cifras["meta_fecha_estudio"] = {"val": "2026-12-14", "str": "2026-12-14"}
-    cifras["meta_version"] = {"val": "1.21.5", "str": "1.21.5"}
+    cifras["meta_version"] = {"val": "1.21.6", "str": "1.21.6"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),
@@ -890,7 +890,7 @@ def main() -> None:
     }
     cifras["ine_mediana_usd"] = {
         "val": ine_mediana_usd,
-        "str": _fm(ine_mediana_usd, 2),
+        "str": _fm(ine_mediana_usd, 0),
         "tipo": "constante_externa",
         "fuente": "02_Fase_Preparar_Prepare/datos_crudos_raw/INE_ESI_2025_ReferenciaNacional_20261110_v01_raw.csv / BCCh"
     }
@@ -902,7 +902,7 @@ def main() -> None:
     }
     cifras["ine_media_usd"] = {
         "val": ine_media_usd,
-        "str": _fm(ine_media_usd, 2),
+        "str": _fm(ine_media_usd, 0),
         "tipo": "constante_externa",
         "fuente": "02_Fase_Preparar_Prepare/datos_crudos_raw/INE_ESI_2025_ReferenciaNacional_20261110_v01_raw.csv / BCCh"
     }
