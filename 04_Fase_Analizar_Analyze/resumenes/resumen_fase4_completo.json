@@ -1,7 +1,7 @@
 {
   "cifras_oficiales_resumen": {
-    "meta_fecha_estudio": "2026-12-14",
-    "meta_version": "1.21.6",
+    "meta_fecha_estudio": "2026-12-16",
+    "meta_version": "1.21.7",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
     "gob_crudo_archivo": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json",

@@ -4,6 +4,14 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.21.7] - 2026-12-16 — Salidas del cuaderno con «$», rótulos de los 7 países del mapa y eje sin selección en el tablero (auditoría de Antigravity de la versión 1.21.6)
+
+### Corregido
+- **Cuaderno (Jupyter y Kaggle):** la salida impresa de la celda 3 escribe «$680.000 CLP ($701 USD aprox., …)» como el resto del proyecto (antes «680.000 CLP (701 USD aprox., …)»). Las celdas de texto del cuaderno siguen escribiendo los montos sin «$» a propósito: en Kaggle el «$» abre una fórmula matemática (regla R95, ronda 21).
+- **Tablero de Tableau Public, mapa de la pestaña 2:** los 7 países con N ≥ 30 muestran su rótulo; Uruguay ($6.416 USD) y Colombia ($2.500 USD) no lo mostraban porque chocaban con otros rótulos.
+- **Tablero de Tableau Public, ejes seleccionados:** el eje de «Seniority por modalidad» (pestaña 2) y el de «Demanda vs adopción» (pestaña 1) se habían publicado seleccionados (franja celeste); ahora se publican sin selección.
+- **Validador externo:** regla nueva R141 (las salidas impresas del cuaderno escriben los montos con «$»); falla 2 veces sobre la versión 1.21.6. Los rótulos y el eje del tablero se dibujan como imagen y ninguna regla puede leerlos: se revisaron a la vista en las 2 pestañas publicadas.
+
 ## [1.21.6] - 2026-12-14 — Mediana del INE en dólares enteros y rótulos de barras del tablero con moneda y % (auditoría de Antigravity de la versión 1.21.5)
 
 ### Corregido

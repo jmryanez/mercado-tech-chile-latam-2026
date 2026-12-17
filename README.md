@@ -2,7 +2,7 @@
 
 *Caso de estudio con cliente y partes interesadas simulados (ejercicio académico)*
 
-🏷️ **Versión del estudio:** v1.21.6 (2026-12-14) • [Registro de cambios](CHANGELOG.md)
+🏷️ **Versión del estudio:** v1.21.7 (2026-12-16) • [Registro de cambios](CHANGELOG.md)
 
 🌐 **Sitio Web Oficial (GitHub Pages):** [https://jmryanez.github.io/mercado-tech-chile-latam-2026/](https://jmryanez.github.io/mercado-tech-chile-latam-2026/)  
 📁 **Repositorio en GitHub:** [https://github.com/jmryanez/mercado-tech-chile-latam-2026](https://github.com/jmryanez/mercado-tech-chile-latam-2026)  
@@ -172,7 +172,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
 │   ├── 06_Plan_de_Accion_y_Conclusiones_Finales.docx (46,0 KB)
 │   └── kaggle_notebook_portafolio.ipynb (303,4 KB)
 ├── apple-touch-icon.png (41,3 KB)
-├── CHANGELOG.md (73,7 KB)
+├── CHANGELOG.md (74,9 KB)
 ├── DATA_LICENSES.md (4,2 KB)
 ├── descargas/ (12 elementos)
 │   ├── 05_Presentacion_Ejecutiva_30min.pdf (3.221,2 KB)
@@ -223,7 +223,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     ├── generar_descargas.py (31,5 KB)
     ├── generar_y_ejecutar_cuaderno.py (7,0 KB)
     ├── kaggle_descripcion_dataset.md (3,4 KB)
-    ├── kaggle_pagina_publicada.json (38,6 KB)
+    ├── kaggle_pagina_publicada.json (39,1 KB)
     ├── kaggle_procedencia.json (1,3 KB)
     ├── plantillas/ (10 elementos)
     │   ├── 01_Fase_Preguntar_Ask/ (2 elementos)
@@ -245,7 +245,7 @@ A partir de los hallazgos con N ≥ 30, se establece la siguiente matriz de impl
     │   └── README.md (12,6 KB)
     ├── politica_publicacion.py (33,0 KB)
     ├── tableau_fuentes_de_datos.json (0,7 KB)
-    ├── tableau_textos_publicados.json (8,4 KB)
+    ├── tableau_textos_publicados.json (9,4 KB)
     └── validar_consistencia.py (8,5 KB)
 ```
 
