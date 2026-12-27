@@ -27,6 +27,18 @@ DESC_DIR.mkdir(parents=True, exist_ok=True)
 CIFRAS = json.loads((RES_DIR / "cifras_oficiales.json").read_text(encoding="utf-8"))
 
 
+def descripcion_kaggle(version: str) -> str:
+    """Descripción del dataset de Kaggle con la versión vigente del estudio (decisión D1): el renglón de la versión lo
+    escribe este script, no se teclea, y el archivo queda igual al texto que se copia a la página."""
+    ruta = BASE_DIR / "scripts" / "kaggle_descripcion_dataset.md"
+    texto, n = re.subn(r"^Versión del estudio: \d+\.\d+\.\d+\.$", f"Versión del estudio: {version}.",
+                       ruta.read_text(encoding="utf-8"), flags=re.M)
+    if n != 1:
+        raise RuntimeError(f"{ruta.name}: debe tener un renglón «Versión del estudio: X.Y.Z.» y tiene {n}")
+    ruta.write_text(texto, encoding="utf-8")
+    return texto
+
+
 def _c(clave: str, campo: str = "str"):
     return CIFRAS[clave][campo]
 
@@ -118,10 +130,10 @@ def generar_explorador_y_descargas():
             "nivel": lvl,
             "fuente": "Get on Board 2026",
             "n": n_val,
-            "p25": redondear(float(p25_val), 1) if p25_val is not None else None,
-            "mediana": redondear(float(med_val), 1) if med_val is not None else None,
-            "p75": redondear(float(p75_val), 1) if p75_val is not None else None,
-            "iqr": redondear(float(iqr_val), 1) if iqr_val is not None else None,
+            "p25_usd": redondear(float(p25_val), 1) if p25_val is not None else None,
+            "mediana_usd": redondear(float(med_val), 1) if med_val is not None else None,
+            "p75_usd": redondear(float(p75_val), 1) if p75_val is not None else None,
+            "iqr_usd": redondear(float(iqr_val), 1) if iqr_val is not None else None,
             "salto": salto_txt,
             "clp": int(redondear(clp_val, 0)) if clp_val is not None else None,
             "regla_n30": "✓ Válido (N ≥ 30)" if n_val >= 30 else "Exploratorio (N < 30)",
@@ -156,10 +168,10 @@ def generar_explorador_y_descargas():
             "nivel": lvl,
             "fuente": "Get on Board 2026",
             "n": n_val,
-            "p25": redondear(float(p25_val), 1) if p25_val is not None else None,
-            "mediana": redondear(float(med_val), 1) if med_val is not None else None,
-            "p75": redondear(float(p75_val), 1) if p75_val is not None else None,
-            "iqr": redondear(float(iqr_val), 1) if iqr_val is not None else None,
+            "p25_usd": redondear(float(p25_val), 1) if p25_val is not None else None,
+            "mediana_usd": redondear(float(med_val), 1) if med_val is not None else None,
+            "p75_usd": redondear(float(p75_val), 1) if p75_val is not None else None,
+            "iqr_usd": redondear(float(iqr_val), 1) if iqr_val is not None else None,
             "salto": salto_txt,
             "clp": int(redondear(clp_val, 0)) if clp_val is not None else None,
             "regla_n30": "✓ Válido (N ≥ 30)" if n_val >= 30 else "Exploratorio (N < 30)",
@@ -193,10 +205,10 @@ def generar_explorador_y_descargas():
                 "nivel": tramo_label,
                 "fuente": "Stack Overflow LatAm 2024",
                 "n": int(len(sub)),
-                "p25": redondear(float(p25), 1),
-                "mediana": redondear(float(med), 1),
-                "p75": redondear(float(p75), 1),
-                "iqr": redondear(float(p75 - p25), 1),
+                "p25_usd": redondear(float(p25), 1),
+                "mediana_usd": redondear(float(med), 1),
+                "p75_usd": redondear(float(p75), 1),
+                "iqr_usd": redondear(float(p75 - p25), 1),
                 "salto": salto_txt,
                 "clp": int(redondear(med * float(_c("dolar_observado_bcch", "val")), 0)),
                 "regla_n30": "✓ Válido (N ≥ 30)" if len(sub) >= 30 else "Exploratorio (N < 30)",
@@ -234,10 +246,10 @@ def generar_explorador_y_descargas():
                 "nivel": label,
                 "fuente": "Data Science Salaries, residentes en EE.UU.",
                 "n": int(len(sub)),
-                "p25": redondear(float(p25), 1),
-                "mediana": redondear(float(med), 1),
-                "p75": redondear(float(p75), 1),
-                "iqr": redondear(float(p75 - p25), 1),
+                "p25_usd": redondear(float(p25), 1),
+                "mediana_usd": redondear(float(med), 1),
+                "p75_usd": redondear(float(p75), 1),
+                "iqr_usd": redondear(float(p75 - p25), 1),
                 "salto": salto_real,
                 "clp": int(redondear(med * float(_c("dolar_observado_bcch", "val")), 0)),
                 "regla_n30": "✓ Válido (N ≥ 30)" if len(sub) >= 30 else "Exploratorio (N < 30)",
@@ -534,7 +546,7 @@ def generar_paquete_kaggle():
         # descripción dice la licencia de cada grupo de archivos (scripts/kaggle_descripcion_dataset.md).
         "licenses": [{"name": "other"}],
         # La misma descripción (Markdown) que muestra la página del dataset en Kaggle (regla R39 del validador)
-        "description": (BASE_DIR / "scripts" / "kaggle_descripcion_dataset.md").read_text(encoding="utf-8"),
+        "description": descripcion_kaggle(_c("meta_version")),
         "resources": resources
     }
 

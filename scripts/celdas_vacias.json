@@ -431,7 +431,7 @@
       }
     },
     "Bandas_Salariales_y_Saltos_Seniority.csv": {
-      "p25": {
+      "p25_usd": {
         "condicion": {
           "columna": "n",
           "operador": "menor_que",
@@ -439,7 +439,7 @@
         },
         "texto": "Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N."
       },
-      "mediana": {
+      "mediana_usd": {
         "condicion": {
           "columna": "n",
           "operador": "menor_que",
@@ -447,7 +447,7 @@
         },
         "texto": "Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N."
       },
-      "p75": {
+      "p75_usd": {
         "condicion": {
           "columna": "n",
           "operador": "menor_que",
@@ -455,7 +455,7 @@
         },
         "texto": "Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N."
       },
-      "iqr": {
+      "iqr_usd": {
         "condicion": {
           "columna": "n",
           "operador": "menor_que",
@@ -525,7 +525,7 @@
       }
     },
     "gob_agregado_control_integridad.csv": {
-      "media_con_duplicacion_join_1aN": {
+      "media_con_duplicacion_join_1aN_usd": {
         "condicion": {
           "columna": "poblacion",
           "operador": "empieza_con",

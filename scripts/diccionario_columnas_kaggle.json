@@ -114,10 +114,10 @@
   "gob_agregado_control_integridad.csv": {
     "__archivo__": "Control de la relación 1:N oferta–tecnología: registros únicos, filas expandidas y efecto de contar duplicados en la media salarial.",
     "poblacion": "Población revisada: Get on Board 2026 (Chile/Remoto), que suma Chile Local y Remoto sin país, o Stack Overflow 2024 (LatAm 19), los 19 países de Latinoamérica (texto).",
-    "registros_unicos": "Cantidad de registros únicos de la población, una fila por oferta o por encuestado (conteo).",
-    "filas_expandidas_1aN": "Filas que resultan al unir cada registro con sus tecnologías en una relación 1 a N (conteo). Muestra cuánto se multiplica la tabla.",
-    "registros_sin_tecnologia_coalesce": "Registros sin ninguna tecnología declarada, que se conservan en la unión gracias a COALESCE (conteo).",
-    "media_con_duplicacion_join_1aN": "Media salarial que resultaría si se calculara sobre las filas expandidas por la unión 1 a N (USD mensual). Se muestra solo para evidenciar el sesgo por duplicación; no es la media válida.",
+    "n_registros_unicos": "Cantidad de registros únicos de la población, una fila por oferta o por encuestado (conteo).",
+    "n_filas_expandidas_1aN": "Filas que resultan al unir cada registro con sus tecnologías en una relación 1 a N (conteo). Muestra cuánto se multiplica la tabla.",
+    "n_registros_sin_tecnologia_coalesce": "Registros sin ninguna tecnología declarada, que se conservan en la unión gracias a COALESCE (conteo).",
+    "media_con_duplicacion_join_1aN_usd": "Media salarial que resultaría si se calculara sobre las filas expandidas por la unión 1 a N (USD mensual). Se muestra solo para evidenciar el sesgo por duplicación; no es la media válida.",
     "fuente_url": "Enlaces a las fuentes de los datos de cada fila (el generador escribe aquí los enlaces que de verdad trae el archivo)."
   },
   "gob_agregado_ic_diferencias.csv": {

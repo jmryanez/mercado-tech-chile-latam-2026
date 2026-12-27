@@ -43,20 +43,20 @@ FROM so_encuestados;
 -- [QUERY: q01_control_integridad_left_join]
 SELECT
     'Get on Board 2026 (Chile/Remoto)' AS poblacion,
-    COUNT(DISTINCT v.job_id) AS registros_unicos,
-    COUNT(h.tecnologia) AS filas_expandidas_1aN,
-    COUNT(DISTINCT CASE WHEN h.tecnologia IS NULL THEN v.job_id END) AS registros_sin_tecnologia_coalesce,
-    ROUND(AVG(CASE WHEN (v.salario_valido_flag = 1 OR v.salario_valido_flag = 'True') THEN v.salario_mensual_usd END), 2) AS media_con_duplicacion_join_1aN
+    COUNT(DISTINCT v.job_id) AS n_registros_unicos,
+    COUNT(h.tecnologia) AS n_filas_expandidas_1aN,
+    COUNT(DISTINCT CASE WHEN h.tecnologia IS NULL THEN v.job_id END) AS n_registros_sin_tecnologia_coalesce,
+    ROUND(AVG(CASE WHEN (v.salario_valido_flag = 1 OR v.salario_valido_flag = 'True') THEN v.salario_mensual_usd END), 2) AS media_con_duplicacion_join_1aN_usd
 FROM vacantes AS v
 LEFT JOIN vacante_habilidades AS h
     ON v.job_id = h.job_id
 UNION ALL
 SELECT
     'Stack Overflow 2024 (LatAm 19)' AS poblacion,
-    COUNT(DISTINCT s.ResponseId) AS registros_unicos,
-    COUNT(t.tecnologia) AS filas_expandidas_1aN,
-    COUNT(DISTINCT CASE WHEN COALESCE(t.tecnologia, 'SIN_TECNOLOGIA') = 'SIN_TECNOLOGIA' THEN s.ResponseId END) AS registros_sin_tecnologia_coalesce,
-    ROUND(AVG(CASE WHEN (s.salario_valido_flag = 1 OR s.salario_valido_flag = 'True') THEN s.salario_mensual_usd END), 2) AS media_con_duplicacion_join_1aN
+    COUNT(DISTINCT s.ResponseId) AS n_registros_unicos,
+    COUNT(t.tecnologia) AS n_filas_expandidas_1aN,
+    COUNT(DISTINCT CASE WHEN COALESCE(t.tecnologia, 'SIN_TECNOLOGIA') = 'SIN_TECNOLOGIA' THEN s.ResponseId END) AS n_registros_sin_tecnologia_coalesce,
+    ROUND(AVG(CASE WHEN (s.salario_valido_flag = 1 OR s.salario_valido_flag = 'True') THEN s.salario_mensual_usd END), 2) AS media_con_duplicacion_join_1aN_usd
 FROM so_encuestados AS s
 LEFT JOIN so_tecnologias AS t
     ON s.ResponseId = t.ResponseId;

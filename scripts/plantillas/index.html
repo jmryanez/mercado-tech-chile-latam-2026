@@ -956,7 +956,7 @@
       }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1140px) {
       .navbar {
         padding: 0.5rem 1rem;
       }
@@ -1311,7 +1311,7 @@
       align-items: center;
       gap: 0.3rem;
       padding: 0.2rem 0.55rem;
-      border-radius: 999px;
+      border-radius: 0.9rem;
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -1740,15 +1740,15 @@
     /* CELULAR: el menú muestra sus 6 secciones en dos líneas, y las tablas del explorador avisan que se deslizan y
        dejan fija su primera columna (auditoría Antigravity de la 1.21.2 y de la 1.21.3, m1) */
     .dt-scroll-hint {
-      display: none;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 0 0 0.45rem;
+    }
+    .dt-scroll-hint-angosta { display: none; }  /* la tabla del plan de acción cabe entera en pantallas anchas */
+    @media (max-width: 860px) {
+      .dt-scroll-hint-angosta { display: block; }
     }
     @media (max-width: 960px) {
-      .dt-scroll-hint {
-        display: block;
-        font-size: 0.78rem;
-        color: var(--text-secondary);
-        margin: 0 0 0.45rem;
-      }
       .dt-table th:first-child,
       .dt-table td:first-child {
         position: sticky;
@@ -1791,6 +1791,17 @@
       .dt-table th,
       .dt-table td {
         padding: 0.6rem 0.65rem;
+      }
+      .dt-table th:first-child,
+      .dt-table td:first-child {
+        min-width: 7.75rem;
+        max-width: 7.75rem;
+      }
+      .dt-table th:nth-child(2),
+      .dt-table td:nth-child(2) {
+        white-space: normal;
+        min-width: 7rem;
+        max-width: 7rem;
       }
     }
 
@@ -2004,7 +2015,7 @@
         </div>
 
         <!-- TABLE -->
-        <p class="dt-scroll-hint">↔ Desliza la tabla hacia el lado para ver todas sus columnas; la primera queda fija.</p>
+        <p class="dt-scroll-hint">↔ Desliza la tabla hacia el lado para ver todas sus columnas.</p>
         <div class="dt-table-wrapper">
           <table class="dt-table" id="n30Table">
             <thead>
@@ -2065,7 +2076,7 @@
         </div>
 
         <!-- TABLE -->
-        <p class="dt-scroll-hint">↔ Desliza la tabla hacia el lado para ver todas sus columnas; la primera queda fija.</p>
+        <p class="dt-scroll-hint">↔ Desliza la tabla hacia el lado para ver todas sus columnas.</p>
         <div class="dt-table-wrapper">
           <table class="dt-table" id="salTable">
             <thead>
@@ -2074,10 +2085,10 @@
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('nivel')">Seniority / Experiencia <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('fuente')">Fuente de Datos <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('n')">Muestra (N) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('p25')">Cuartil 25 (USD) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('mediana')">Mediana (USD) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('p75')">Cuartil 75 (USD) <span class="sort-icon">↕</span></th>
-                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('iqr')">Amplitud IQR USD <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('p25_usd')">Cuartil 25 (USD) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('mediana_usd')">Mediana (USD) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('p75_usd')">Cuartil 75 (USD) <span class="sort-icon">↕</span></th>
+                <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('iqr_usd')">Amplitud IQR USD <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('salto')">Salto Salarial % <span class="sort-icon">↕</span></th>
                 <th scope="col" class="sortable" aria-sort="none" onclick="sortSalTable('clp')">Mediana Ref. CLP <span class="sort-icon">↕</span></th>
                 <th scope="col">Regla N ≥ 30</th>
@@ -2112,7 +2123,7 @@
         <div class="dt-toolbar" style="justify-content: flex-end; margin-bottom: 0.75rem;">
           <button class="dt-btn-action" onclick="exportValCSV()">📥 Exportar Matriz Validación CSV</button>
         </div>
-        <p class="dt-scroll-hint">↔ Desliza la tabla hacia el lado para ver todas sus columnas; la primera queda fija.</p>
+        <p class="dt-scroll-hint">↔ Desliza la tabla hacia el lado para ver todas sus columnas.</p>
         <div class="dt-table-wrapper">
           <table class="dt-table" id="valTable">
             <thead>
@@ -2658,7 +2669,7 @@
           <div class="pillar-card">
             <div class="pillar-card-title">🗺️ Tablero Interactivo</div>
             <p style="padding: 1rem 0; color: #94a3b8; font-size: 0.95rem; line-height: 1.5;">
-              Tablero en Tableau Public: <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios" target="_blank" rel="noopener noreferrer">abrir el tablero interactivo</a> (pestaña 1, «Brecha de habilidades y salarios»; pestaña 2, <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/2_ExperienciamodalidadymapaLatAm" target="_blank" rel="noopener noreferrer">«Experiencia, modalidad y mapa LatAm»</a>) (datos en Datos_Consolidados_Tableau_Public.xlsx). Cuaderno y dataset en Kaggle: <a href="https://www.kaggle.com/code/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026-analisis" target="_blank" rel="noopener noreferrer">cuaderno</a> y <a href="https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026" target="_blank" rel="noopener noreferrer">dataset agregado</a>.
+              Tablero en Tableau Public: <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/1_Brechadehabilidadesysalarios" target="_blank" rel="noopener noreferrer">abrir el tablero interactivo</a> (pestaña 1, «Brecha de habilidades y salarios»; pestaña 2, <a href="https://public.tableau.com/app/profile/manuel.y.ez/viz/MercadoTechChileyLatAm2024-2026/2_ExperienciamodalidadymapaLatAm" target="_blank" rel="noopener noreferrer">«Experiencia, modalidad y mapa LatAm»</a>) (datos en Datos_Consolidados_<wbr>Tableau_Public.xlsx). Cuaderno y dataset en Kaggle: <a href="https://www.kaggle.com/code/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026-analisis" target="_blank" rel="noopener noreferrer">cuaderno</a> y <a href="https://www.kaggle.com/datasets/manuelyanezorellana/mercado-tech-chile-y-latam-2024-2026" target="_blank" rel="noopener noreferrer">dataset agregado</a>.
             </p>
           </div>
         </div>
@@ -3050,6 +3061,7 @@
       </p>
     </div>
 
+    <p class="dt-scroll-hint dt-scroll-hint-angosta">↔ Desliza la tabla hacia el lado para ver todas sus columnas.</p>
     <div class="table-container">
       <table>
         <thead>
@@ -3450,8 +3462,9 @@
   <script>
     let _modalTrigger = null;
     function openModal(imgSrc, altText) {
-      _modalTrigger = document.activeElement;
       const modal = document.getElementById('imageModal');
+      if (modal.style.display === 'block') return;  // ya está abierta: no perder qué gráfico la abrió
+      _modalTrigger = document.activeElement;
       const modalImg = document.getElementById('modalImg');
       modal.style.display = 'block';
       modalImg.src = imgSrc;
@@ -3471,8 +3484,13 @@
     }
 
     document.addEventListener('keydown', function(e) {
+      const abierta = document.getElementById('imageModal').style.display === 'block';
+      if (!abierta) return;
       if (e.key === 'Escape') {
         closeModal();
+      } else if (e.key === 'Tab') {  // el foco no sale de la ampliación mientras está abierta
+        e.preventDefault();
+        document.querySelector('#imageModal .modal-close').focus();
       }
     });
   </script>
@@ -3481,6 +3499,10 @@
     // Montos con el signo menos antes del "$", igual que scripts/formato_dinero.py (regla R38 del validador)
     // Regla R96 (ronda 22): un dato vacío nunca se escribe como monto ($0); se muestra el motivo que viene en los datos
     // (campo "motivos" de cada fila, calculado en scripts/generar_descargas.py con las reglas N ≥ 15 y N ≥ 30).
+    // La búsqueda no distingue mayúsculas ni tildes: «peru» encuentra «Perú»
+    function paraBuscar(s) {
+      return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
     function dinero(v) {
       if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
       return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('es-CL', { maximumFractionDigits: 0 });
@@ -3645,12 +3667,12 @@
           : '<span class="dt-badge badge-n30-warn">⚠ N < 30 (Exploratorio)</span>';
 
         const medUsdText = monto(r, 'med_usd', 'font-family: var(--font-mono); font-weight: 700; color: #34D399;', ' USD');
-        const iqrRangeText = (r.p25_usd != null && r.p75_usd != null) ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${dinero(r.p25_usd)} – ${dinero(r.p75_usd)}</span>` : vacio(r, 'p25_usd');
-        const iqrText = monto(r, 'iqr_usd', 'font-family: var(--font-mono); color: #93C5FD;');
-        const medClpText = monto(r, 'med_clp', 'font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;');
+        const iqrRangeText = (r.p25_usd != null && r.p75_usd != null) ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${dinero(r.p25_usd)} – ${dinero(r.p75_usd)} USD</span>` : vacio(r, 'p25_usd');
+        const iqrText = monto(r, 'iqr_usd', 'font-family: var(--font-mono); color: #93C5FD;', ' USD');
+        const medClpText = monto(r, 'med_clp', 'font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;', ' CLP');
 
         const ic95Text = (r.ic95_mediana_inf_usd != null && r.ic95_mediana_sup_usd != null)
-          ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #93C5FD;">[${dinero(r.ic95_mediana_inf_usd)} – ${dinero(r.ic95_mediana_sup_usd)}]</span>`
+          ? `<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #93C5FD;">[${dinero(r.ic95_mediana_inf_usd)} – ${dinero(r.ic95_mediana_sup_usd)}] USD</span>`
           : vacio(r, 'ic95_mediana_inf_usd');
         
         tr.innerHTML = `
@@ -3670,11 +3692,11 @@
     }
 
     function filterN30Table() {
-      const q = (document.getElementById('n30Search')?.value || '').toLowerCase().trim();
+      const q = paraBuscar(document.getElementById('n30Search')?.value || '');
       const status = document.getElementById('n30StatusFilter')?.value || 'ALL';
 
       n30Filtered = n30Data.filter(r => {
-        if (q && !r.pais.toLowerCase().includes(q)) return false;
+        if (q && !paraBuscar(r.pais).includes(q)) return false;
         if (status === 'OK' && !r.cumple_n30) return false;
         if (status === 'WARN' && r.cumple_n30) return false;
         return true;
@@ -3714,21 +3736,25 @@
         const clean = val.replace('%', '').replace('±', '').replace('+', '').replace(',', '.').trim();
         const num = parseFloat(clean);
         if (!isNaN(num) && clean.match(/^-?\d+(\.\d+)?$/)) return num;
-        return val.toLowerCase();
+        return val;
       }
       return val;
     }
 
+    // Orden de una celda: los textos sin su bandera inicial, con tildes y con los números como números («2 a 4» antes
+    // que «10+»); las celdas sin dato van siempre al final
+    const ORDEN_TEXTO = new Intl.Collator('es', { numeric: true, sensitivity: 'base' });
+    function comparar(a, b, ascendente) {
+      const [x, y] = [parseSortValue(a), parseSortValue(b)];
+      const sinX = x === null || x === undefined, sinY = y === null || y === undefined;
+      if (sinX || sinY) return sinX - sinY;
+      const limpio = s => String(s).replace(/^[^\p{L}\d]+/u, '');
+      const orden = typeof x === 'number' && typeof y === 'number' ? x - y : ORDEN_TEXTO.compare(limpio(x), limpio(y));
+      return ascendente ? orden : -orden;
+    }
+
     function sortN30DataInternal() {
-      n30Filtered.sort((a, b) => {
-        let valA = parseSortValue(a[n30SortCol]);
-        let valB = parseSortValue(b[n30SortCol]);
-        if (valA === null || valA === undefined) valA = n30SortAsc ? Infinity : -Infinity;
-        if (valB === null || valB === undefined) valB = n30SortAsc ? Infinity : -Infinity;
-        if (valA < valB) return n30SortAsc ? -1 : 1;
-        if (valA > valB) return n30SortAsc ? 1 : -1;
-        return 0;
-      });
+      n30Filtered.sort((a, b) => comparar(a[n30SortCol], b[n30SortCol], n30SortAsc));
     }
 
     // Regla R96 (ronda 22) y ronda 24: todas las descargas del explorador salen de una sola función, que baja el CSV
@@ -3787,12 +3813,12 @@
           <td style="font-weight: 700; color: #60A5FA;">${r.nivel}</td>
           <td style="font-size: 0.8rem; color: #94A3B8;">${r.fuente}</td>
           <td style="font-family: var(--font-mono); font-weight: 600; text-align: right; color: #CBD5E1;">${r.n.toLocaleString('es-CL')}</td>
-          <td>${monto(r, 'p25', 'font-family: var(--font-mono); color: #94A3B8;')}</td>
-          <td>${monto(r, 'mediana', 'font-family: var(--font-mono); font-weight: 700; color: #34D399; font-size: 0.95rem;', ' USD')}</td>
-          <td>${monto(r, 'p75', 'font-family: var(--font-mono); color: #94A3B8;')}</td>
-          <td>${monto(r, 'iqr', 'font-family: var(--font-mono); color: #93C5FD;')}</td>
+          <td>${monto(r, 'p25_usd', 'font-family: var(--font-mono); color: #94A3B8;', ' USD')}</td>
+          <td>${monto(r, 'mediana_usd', 'font-family: var(--font-mono); font-weight: 700; color: #34D399; font-size: 0.95rem;', ' USD')}</td>
+          <td>${monto(r, 'p75_usd', 'font-family: var(--font-mono); color: #94A3B8;', ' USD')}</td>
+          <td>${monto(r, 'iqr_usd', 'font-family: var(--font-mono); color: #93C5FD;', ' USD')}</td>
           <td>${saltoText}</td>
-          <td>${monto(r, 'clp', 'font-family: var(--font-mono); font-size: 0.82rem; color: #CBD5E1;')}</td>
+          <td>${monto(r, 'clp', 'font-family: var(--font-mono); font-size: 0.82rem; color: #CBD5E1;', ' CLP')}</td>
           <td>${n30Badge}</td>
         `;
         tbody.appendChild(tr);
@@ -3800,11 +3826,11 @@
     }
 
     function filterSalTable() {
-      const q = (document.getElementById('salSearch')?.value || '').toLowerCase().trim();
+      const q = paraBuscar(document.getElementById('salSearch')?.value || '');
       const fuente = document.getElementById('salFuenteFilter')?.value || 'ALL';
 
       salFiltered = salData.filter(r => {
-        const text = (r.ambito + ' ' + r.nivel + ' ' + r.fuente + ' ' + r.salto).toLowerCase();
+        const text = paraBuscar(r.ambito + ' ' + r.nivel + ' ' + r.fuente + ' ' + r.salto);
         if (q && !text.includes(q)) return false;
         if (fuente !== 'ALL' && !r.fuente.includes(fuente)) return false;
         return true;
@@ -3837,15 +3863,7 @@
     }
 
     function sortSalDataInternal() {
-      salFiltered.sort((a, b) => {
-        let valA = parseSortValue(a[salSortCol]);
-        let valB = parseSortValue(b[salSortCol]);
-        if (valA === null || valA === undefined) valA = salSortAsc ? Infinity : -Infinity;
-        if (valB === null || valB === undefined) valB = salSortAsc ? Infinity : -Infinity;
-        if (valA < valB) return salSortAsc ? -1 : 1;
-        if (valA > valB) return salSortAsc ? 1 : -1;
-        return 0;
-      });
+      salFiltered.sort((a, b) => comparar(a[salSortCol], b[salSortCol], salSortAsc));
     }
 
     function exportValCSV() {
@@ -3859,6 +3877,8 @@
     }
 
     // RENDER VALIDACION TABLE
+    const fechasEnteras = txt => String(txt).replace(/\d{4}-\d{2}-\d{2}/g, '<span style="white-space: nowrap;">$&</span>');
+
     function renderValTable() {
       const tbody = document.getElementById('valTableBody');
       if (!tbody) return;
@@ -3869,7 +3889,7 @@
         tr.innerHTML = `
           <td style="font-weight: 700; color: #60A5FA;">${r.tipo}</td>
           <td><span class="dt-badge badge-latam">${r.ambito}</span></td>
-          <td style="font-size: 0.82rem; color: #E2E8F0; max-width: 280px; white-space: normal;">${r.descripcion}</td>
+          <td style="font-size: 0.82rem; color: #E2E8F0; max-width: 280px; white-space: normal;">${fechasEnteras(r.descripcion)}</td>
           <td style="font-family: var(--font-mono); font-size: 0.8rem; color: #CBD5E1;">${r.poblacion}</td>
           <td style="font-family: var(--font-mono); font-size: 0.8rem; color: #FBBF24;">${r.excluidos}</td>
           <td style="font-size: 0.82rem; color: #34D399; font-weight: 600;">✓ ${r.resultado}</td>
@@ -3977,13 +3997,6 @@
       document.querySelectorAll('.vis-media').forEach(media => {
         media.setAttribute('tabindex', '0');
         media.setAttribute('role', 'button');
-        media.setAttribute('aria-label', 'Ampliar visualización en alta resolución');
-        media.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            media.click();
-          }
-        });
       });
     });
   </script>

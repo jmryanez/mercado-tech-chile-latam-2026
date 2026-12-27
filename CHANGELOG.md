@@ -4,6 +4,21 @@ Este archivo registra cronológicamente los cambios realizados en los datos, scr
 
 ---
 
+## [1.21.8] - 2026-12-26 — Revisión completa contra el estándar de publicación (auditoría de Antigravity de la versión 1.21.7)
+
+### Corregido
+- **Gráfico 01 y diapositiva 4:** MongoDB aparece en 8,2% de las ofertas (56 de 679); decía 8,3% porque el porcentaje se redondeaba dos veces.
+- **Moneda en cada monto:** los rótulos de los gráficos, las figuras del cuaderno y las celdas de las tablas del explorador y de los documentos dicen «$… USD» o «$… CLP». En las escalas de los ejes la moneda va en el título del eje.
+- **Nombres de columnas con su unidad:** 4 columnas de `gob_agregado_control_integridad.csv` (dataset de Kaggle), `mediana_ft_usd` en la sensibilidad por jornada, los cuartiles de `Bandas_Salariales_y_Saltos_Seniority.csv` y las columnas de la celda 5 del cuaderno.
+- **Versión visible:** la dicen el README, el sitio, los 8 documentos, la portada del PDF, el cuaderno, la hoja LEEME del Excel, el dataset de Kaggle y las 2 pestañas del tablero.
+- **Rótulos legibles:** ningún rótulo de los gráficos ni de las figuras del cuaderno queda pisado por una barra o una línea; ningún número ni palabra queda partido en dos líneas en las tablas de los documentos.
+- **Sitio, pantallas:** la segunda columna de las tablas se lee completa en el celular, el botón «Contacto» no sale de la pantalla en anchos intermedios, toda tabla que se desliza lo avisa y el borde de las etiquetas de la tabla de validación no cruza su texto.
+- **Sitio, uso:** la búsqueda encuentra «Perú» al escribir «peru»; los niveles de experiencia se ordenan por su número («2 a 4 años» antes que «10+ años»); al cerrar un gráfico ampliado, el teclado vuelve a ese gráfico, y cada gráfico se anuncia con su nombre a los lectores de pantalla.
+- **Excel del tablero:** las columnas se abren con el ancho de su contenido y el encabezado queda fijo. Los datos no cambian.
+- **Documentos:** los títulos tienen estilo de título (arman el panel de navegación de Word), el idioma es español y cada sección lleva sus fuentes.
+- **Tablero de Tableau Public:** el celular recibe el tablero completo (antes, un diseño recortado); la línea de la meta del 20% no cruza ningún porcentaje, y las descripciones emergentes dicen los montos con su moneda, sin campos internos.
+- **Portada del dataset en Kaggle:** la genera el pipeline (`portada_kaggle_1600x800.png`) y nombra las 4 fuentes; antes omitía Data Science Salaries.
+
 ## [1.21.7] - 2026-12-16 — Salidas del cuaderno con «$», rótulos de los 7 países del mapa y eje sin selección en el tablero (auditoría de Antigravity de la versión 1.21.6)
 
 ### Corregido

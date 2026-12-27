@@ -12,6 +12,9 @@ import re
 from pathlib import Path
 import sys
 import docx
+from docx.shared import Pt
+from matplotlib.font_manager import FontProperties
+from matplotlib.textpath import TextPath
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -120,6 +123,36 @@ def _parrafo_fuentes(doc, claves):
     return p
 
 
+# Títulos de los documentos: el generador les da su estilo, así se ven como títulos, arman el panel de navegación de Word
+# y cada sección lleva sus fuentes (sin estilo, un documento entero contaba como una sola sección)
+LARGO_MAXIMO_TITULO = 130
+RX_TITULOS = (
+    ("Heading 1", re.compile(r"^(?:v\d[\d.]* \(.*?\) - )?(?:FASE \d: |Fase \d: |ALCANCE DEL TRABAJO|DIARIO DE DATOS)")),
+    ("Heading 2", re.compile(r"^(?:\d+\. |Entrada \d+: |Definición Oficial de N, |Revisiones del Alcance )")),
+    ("Heading 3", re.compile(r"^(?:\d+\.\d+ |Estratificación por )")),
+)
+
+
+def dar_estilo_a_titulos(doc) -> None:
+    for p in doc.paragraphs:
+        texto = p.text.strip()
+        if p.style.name != "Normal" or len(texto) > LARGO_MAXIMO_TITULO or texto.endswith("."):
+            continue
+        for estilo, rx in RX_TITULOS:
+            if rx.search(texto):
+                p.style = doc.styles[estilo]
+                break
+
+
+def declarar_idioma_y_titulo(doc) -> None:
+    """Español de Chile (con inglés, Word subraya cada palabra como falta) y título del documento en sus propiedades."""
+    for lang in doc.styles.element.iter(qn("w:lang")):
+        lang.set(qn("w:val"), "es-CL")
+    doc.core_properties.language = "es-CL"
+    doc.core_properties.title = next(p.text for p in doc.paragraphs if p.style.name == "Heading 1")
+    doc.core_properties.comments = ""
+
+
 def agregar_fuentes_por_seccion(doc) -> None:
     """Regla R81 (ronda 22): cada sección del documento (de un título al siguiente) que nombra una fuente termina con
     su renglón «Fuentes:» con enlace, como los bloques del sitio, las celdas del cuaderno y las secciones del README."""
@@ -140,6 +173,11 @@ def agregar_fuentes_por_seccion(doc) -> None:
             sec[-1].addnext(_parrafo_fuentes(doc, claves))
 
 
+MARGEN_CELDA_PT = 12.0  # márgenes laterales de la celda (5,4 pt por lado) y holgura
+LETRA = FontProperties(family="DejaVu Sans", weight="bold")  # más ancha que la del documento: la medida es conservadora
+RX_TECNICO = re.compile(r"[/_\\@]|https?:|\.(?:csv|json|py|xlsx|docx|png|ipynb|com|cl)\b|[a-z][A-Z]|.{26,}")
+# «Chile/Remoto» no es una ruta: tampoco se parte
+RX_CON_BARRA = re.compile(r"[(«\"'\[]*[^\W\d_]{2,}(?:/[^\W\d_]{2,})+[)»\"'\],.;:]*")
 MARCA_PESTANAS = "[[PESTANAS_DEL_TABLERO]]"
 
 
@@ -177,6 +215,55 @@ def rotular_hojas_del_tablero(doc, nombre: str) -> None:
         raise ValueError(f"{nombre}: la tabla de hojas no trae hojas que usa el tablero de Tableau Public: {faltan}")
 
 
+def poner_version(doc, cifras: dict) -> None:
+    """Versión del estudio en el primer párrafo de cada documento (decisión D1); el SOW y la bitácora ya la traen."""
+    version = cifras["meta_version"]["str"]
+    if not any(version in p.text for p in doc.paragraphs[:4]):
+        p = doc.paragraphs[0].insert_paragraph_before(f"Versión del estudio: v{version} ({cifras['meta_fecha_estudio']['str']})")
+        p.runs[0].font.size = Pt(9)
+
+
+def ajustar_columnas(doc) -> None:
+    """Reparte el ancho de cada tabla para que ninguna palabra ni número quede partido (decisión D8): cada columna recibe
+    al menos el ancho de su pieza más larga y el resto se reparte según el texto; si no cabe, baja el tamaño de letra."""
+    seccion = doc.sections[0]
+    util = (seccion.page_width - seccion.left_margin - seccion.right_margin) / 12700  # puntos
+    for t in doc.tables:
+        ncol = len(t.columns)
+        if ncol < 2 or any(len(f.cells) != ncol for f in t.rows):
+            continue
+        for tam in (None, 9, 8.5, 8, 7.5, 7, 6.5):
+            minimos, pesos = [0.0] * ncol, [1.0] * ncol
+            for fila in t.rows:
+                for i, c in enumerate(fila.cells):
+                    for p in c.paragraphs:
+                        base = p.style.font.size.pt if p.style.font.size else 11
+                        # la pieza se mide en el párrafo: puede estar repartida en varios tramos («(+» y «$120,50»)
+                        pt = tam or max((r.font.size.pt if r.font.size else base for r in p.runs), default=base)
+                        for pieza in p.text.split():
+                            if RX_CON_BARRA.fullmatch(pieza) or not RX_TECNICO.search(pieza):
+                                ancho = TextPath((0, 0), pieza, size=pt, prop=LETRA).get_extents().width
+                                minimos[i] = max(minimos[i], ancho + MARGEN_CELDA_PT)
+                    pesos[i] += len(c.text)
+            if sum(minimos) <= util:
+                break
+        else:
+            raise ValueError(f"una tabla de {ncol} columnas no cabe sin partir palabras: {t.rows[0].cells[0].text[:40]}")
+        libre = util - sum(minimos)
+        anchos = [m + libre * w / sum(pesos) for m, w in zip(minimos, pesos)]
+        t.autofit = False
+        for i, a in enumerate(anchos):
+            t.columns[i].width = Pt(a)
+            for fila in t.rows:
+                fila.cells[i].width = Pt(a)
+        if tam:
+            for fila in t.rows:
+                for c in fila.cells:
+                    for p in c.paragraphs:
+                        for r in p.runs:
+                            r.font.size = Pt(tam)
+
+
 def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
     doc = docx.Document(str(origen))
     for p in doc.paragraphs:
@@ -190,6 +277,9 @@ def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
                         p.text = render_texto(p.text, cifras)
     rotular_hojas_del_tablero(doc, destino.name)
     poner_pestanas_del_tablero(doc, destino.name)
+    poner_version(doc, cifras)
+    dar_estilo_a_titulos(doc)
+    ajustar_columnas(doc)
     agregar_fuentes_por_seccion(doc)
     # Atribución que exigen los términos de la API pública de Get on Board (regla R42 del validador)
     textos = [p.text for p in doc.paragraphs] + [c.text for t in doc.tables for row in t.rows for c in row.cells]
@@ -202,6 +292,7 @@ def render_documento(origen: Path, destino: Path, cifras: dict) -> None:
         _todo += [p.text for p in sec.header.paragraphs] + [p.text for p in sec.footer.paragraphs]
     exigir_urls_seguras("\n".join(_todo), f"docx {destino.name}")
     doc.core_properties.author = "Manuel Yáñez Orellana"
+    declarar_idioma_y_titulo(doc)
     destino.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(destino))
 

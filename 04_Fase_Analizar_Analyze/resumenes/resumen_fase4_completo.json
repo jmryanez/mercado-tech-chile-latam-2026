@@ -1,7 +1,7 @@
 {
   "cifras_oficiales_resumen": {
-    "meta_fecha_estudio": "2026-12-16",
-    "meta_version": "1.21.7",
+    "meta_fecha_estudio": "2026-12-26",
+    "meta_version": "1.21.8",
     "dolar_observado_bcch": "$969,80",
     "gob_total_raw": "759",
     "gob_crudo_archivo": "GetOnBoard_OfertasTech_2026_20261110_v01_raw.json",
@@ -343,18 +343,18 @@
   "denominadores": [
     {
       "poblacion": "Get on Board 2026 (Chile/Remoto)",
-      "registros_unicos": 679,
-      "filas_expandidas_1aN": 1749,
-      "registros_sin_tecnologia_coalesce": 165,
-      "media_con_duplicacion_join_1aN": null,
+      "n_registros_unicos": 679,
+      "n_filas_expandidas_1aN": 1749,
+      "n_registros_sin_tecnologia_coalesce": 165,
+      "media_con_duplicacion_join_1aN_usd": null,
       "n": 235
     },
     {
       "poblacion": "Stack Overflow 2024 (LatAm 19)",
-      "registros_unicos": 3074,
-      "filas_expandidas_1aN": 31759,
-      "registros_sin_tecnologia_coalesce": 72,
-      "media_con_duplicacion_join_1aN": 3455.35,
+      "n_registros_unicos": 3074,
+      "n_filas_expandidas_1aN": 31759,
+      "n_registros_sin_tecnologia_coalesce": 72,
+      "media_con_duplicacion_join_1aN_usd": 3455.35,
       "n": 1341
     }
   ],

@@ -480,8 +480,8 @@ def main() -> None:
 
     # (c) Medianas por país en SO solo con Employment = "Employed, full-time"
     so_ft = so_sal[so_sal["empleo_raw"] == "Employed, full-time"]
-    med_ft_by_country = so_ft.groupby("pais")["salario_mensual_usd"].agg(n_ft="count", mediana_ft="median").reset_index()
-    med_ft_by_country["mediana_ft"] = redondear(med_ft_by_country["mediana_ft"], 2)
+    med_ft_by_country = so_ft.groupby("pais")["salario_mensual_usd"].agg(n_ft="count", mediana_ft_usd="median").reset_index()
+    med_ft_by_country["mediana_ft_usd"] = redondear(med_ft_by_country["mediana_ft_usd"], 2)
     escribir_csv_publico(med_ft_by_country, RES_DIR / "resumen_sensibilidad_so_full_time.csv")
 
     # =========================================================================
@@ -807,8 +807,8 @@ def main() -> None:
     cifras: dict[str, dict[str, object]] = {}
 
     # Metadata
-    cifras["meta_fecha_estudio"] = {"val": "2026-12-16", "str": "2026-12-16"}
-    cifras["meta_version"] = {"val": "1.21.7", "str": "1.21.7"}
+    cifras["meta_fecha_estudio"] = {"val": "2026-12-26", "str": "2026-12-26"}
+    cifras["meta_version"] = {"val": "1.21.8", "str": "1.21.8"}
     cifras["dolar_observado_bcch"] = {
         "val": DOLAR_OBSERVADO_BCCH,
         "str": _fm(DOLAR_OBSERVADO_BCCH, 2),

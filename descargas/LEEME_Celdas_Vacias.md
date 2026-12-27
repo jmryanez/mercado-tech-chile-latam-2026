@@ -49,10 +49,10 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 
 ### Bandas_Salariales_y_Saltos_Seniority.csv
 
-- `p25`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
-- `mediana`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
-- `p75`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
-- `iqr`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
+- `p25_usd`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
+- `mediana_usd`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
+- `p75_usd`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
+- `iqr_usd`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
 - `clp`: Vacío en grupos con menos de 15 ofertas con sueldo válido: solo se publica su N.
 - `ic95_mediana_inf_usd`: Vacío en Get on Board (se publica agregada) o en grupos con menos de 5 salarios válidos.
 - `ic95_mediana_sup_usd`: Vacío en Get on Board (se publica agregada) o en grupos con menos de 5 salarios válidos.
@@ -68,7 +68,7 @@ Las celdas vacías no son datos perdidos: cada columna con celdas vacías tiene 
 
 ### gob_agregado_control_integridad.csv
 
-- `media_con_duplicacion_join_1aN`: Vacía en la fila de Get on Board: sus promedios no se publican en las tablas (combinando promedios se deducen grupos pequeños). El efecto de la duplicación 1:N se muestra en la fila de Stack Overflow; en Get on Board se aplicó el mismo control (cálculo por oferta única) sin publicar sus promedios.
+- `media_con_duplicacion_join_1aN_usd`: Vacía en la fila de Get on Board: sus promedios no se publican en las tablas (combinando promedios se deducen grupos pequeños). El efecto de la duplicación 1:N se muestra en la fila de Stack Overflow; en Get on Board se aplicó el mismo control (cálculo por oferta única) sin publicar sus promedios.
 
 *Fuentes: [Get on Board](https://www.getonbrd.com) (API pública, corte 2026-11-10) • [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/) (ODbL 1.0 / DbCL 1.0).*
 

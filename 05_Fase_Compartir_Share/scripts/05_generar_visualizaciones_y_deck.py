@@ -33,6 +33,7 @@ import matplotlib.ticker as mtick
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
+from openpyxl.styles import Alignment
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
@@ -98,7 +99,16 @@ DESPEJE_PCT = 0.7  # aire (en puntos porcentuales del eje) entre una etiqueta y 
 _P1_META = pd.read_csv(RES_DIR / "resumen_p1_tecnologias_gob_vs_so.csv").sort_values("pct_demanda_gob_total", ascending=False)
 _P1_META = _P1_META[_P1_META["pct_demanda_gob_total"] >= float(CIFRAS["meta_mejora_pct"]["val"])]
 N_TOP_META = len(_P1_META)
-_ITEMS_META = [f"{r.tecnologia} ({fmt_es_num(r.pct_demanda_gob_total, 1)}%)" for r in _P1_META.itertuples()]
+DENOMINADOR_P1 = {"gob_n_ofertas": "gob_total_scope", "so_n_chile": "so_chile_total", "so_n_latam": "so_latam_total"}
+
+
+def pct_exacto(fila, col_n: str) -> float:
+    """Porcentaje desde el conteo y su denominador: los % del CSV ya van a 2 decimales y redondearlos otra vez a 1
+    daba 8,3% donde 56/679 = 8,247% es 8,2%."""
+    return 100.0 * float(fila[col_n]) / float(CIFRAS[DENOMINADOR_P1[col_n]]["val"])
+
+
+_ITEMS_META = [f"{r.tecnologia} ({fmt_es_num(pct_exacto(r._asdict(), 'gob_n_ofertas'), 1)}%)" for r in _P1_META.itertuples()]
 LISTA_TOP_META = ", ".join(_ITEMS_META[:-1]) + (" y " if len(_ITEMS_META) > 1 else "") + _ITEMS_META[-1]
 
 
@@ -260,9 +270,22 @@ FUENTES_PNG = {}  # fuentes que nombra cada PNG (las hereda la diapositiva que l
 # Fracción superior de cada PNG que ocupa su título: la diapositiva que lo incrusta ya trae ese título en su
 # encabezado y lo recorta, para no repetirlo dos veces en la misma lámina (auditoría externa, m7).
 RECORTE_TITULO_PNG = {}
-CAJAS_OG = []  # cajas de texto de og_image (regla R117 del validador: contraste medido en la imagen)
+CAJAS_IMAGEN = {}  # cajas de texto de og_image y de la portada de Kaggle (regla R117 del validador: contraste medido en la imagen)
 GEOMETRIA_FIG = {}  # obstáculos que midió verificar_sin_solapes en cada PNG (barras, bigotes, líneas de referencia, marcadores)
+MARCAS_EJE = {}  # montos de las escalas: su moneda va en el título del eje (decisión D6)
 TEXTOS_FIG = {}  # todos los textos dibujados en cada PNG (regla R98: cada monto escrito debe salir de los datos publicados)
+
+
+def marcas_de_eje(fig) -> list:
+    """Marcas «$…» de las escalas cuyo título de eje (o de panel) dice USD o CLP."""
+    out = []
+    for ax in fig.axes:
+        for eje, titulo in ((ax.xaxis, ax.get_xlabel()), (ax.yaxis, ax.get_ylabel())):
+            if ax.axison and ("USD" in titulo or "CLP" in titulo):
+                v0, v1 = sorted(eje.get_view_interval())
+                out += [tl.get_text() for loc, tl in zip(eje.get_ticklocs(), eje.get_ticklabels())
+                        if tl.get_visible() and "$" in tl.get_text() and v0 - 1e-9 <= loc <= v1 + 1e-9]
+    return out
 
 
 def textos_dibujados(fig) -> list:
@@ -392,6 +415,7 @@ def verificar_sin_solapes(fig, nombre: str, margen: float = 1.0) -> None:
     if choques:
         raise RuntimeError(f"{nombre}: textos superpuestos o incompletos: " + " | ".join(choques[:6]))
     TEXTOS_FIG[nombre] = textos_dibujados(fig)
+    MARCAS_EJE[nombre] = marcas_de_eje(fig)
     GEOMETRIA_FIG[nombre] = geo
 
 
@@ -421,6 +445,9 @@ def _tapa_en_parte_una_barra(ax, caja, rend) -> bool:
     return False
 
 
+AIRE_LINEA_PX = 8  # a 300 ppp, casi 2 pt: con medio píxel el rótulo de Oracle rozaba la meta (decisión D8)
+
+
 def despejar_linea_vertical(fig, ax, t, x_linea: float, x_ancla: float, intentos, nombre: str) -> None:
     """La etiqueta de una barra queda entera del mismo lado de una línea de referencia vertical que el valor que
     rotula (x_ancla: el final de la barra o de su bigote). Prueba las ubicaciones de «intentos» en orden (cada una
@@ -433,7 +460,7 @@ def despejar_linea_vertical(fig, ax, t, x_linea: float, x_ancla: float, intentos
         fig.canvas.draw()
         caja = _caja_con_recuadro(t, rend)
         linea_px = ax.transData.transform((x_linea, 0))[0]
-        del_lado = caja.x1 < linea_px - 0.5 if x_ancla < x_linea else caja.x0 > linea_px + 0.5
+        del_lado = caja.x1 < linea_px - AIRE_LINEA_PX if x_ancla < x_linea else caja.x0 > linea_px + AIRE_LINEA_PX
         if del_lado and not _tapa_en_parte_una_barra(ax, caja, rend):
             LADO_DE_SU_VALOR[nombre] = LADO_DE_SU_VALOR.get(nombre, 0) + 1
             return
@@ -720,9 +747,9 @@ def fig_01_demanda_vs_adopcion() -> Path:
             rows.append(
                 {
                     "label": f"{item['tecnologia']}  [{tipo[:3].upper()}]",
-                    "gob": item["pct_demanda_gob_total"],
-                    "so_cl": item["pct_adopcion_chile"],
-                    "so_lat": item["pct_adopcion_latam"],
+                    "gob": pct_exacto(item, "gob_n_ofertas"),
+                    "so_cl": pct_exacto(item, "so_n_chile"),
+                    "so_lat": pct_exacto(item, "so_n_latam"),
                     "inf_cl": item["ic95_wilson_inf_pct_chile"],
                     "sup_cl": item["ic95_wilson_sup_pct_chile"],
                 }
@@ -829,7 +856,7 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     so = q11_csv[q11_csv["fuente"] == "Stack Overflow LatAm 2024"].copy()
 
     cat_colors = {"Lenguaje": BLUE, "Cloud": ORANGE, "Base de datos": TEAL}
-    fig, axes = plt.subplots(1, 2, figsize=(12.8, 6.0), dpi=300)
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 7.2), dpi=300)
 
     med_gob_ref = float(CIFRAS["q11_mediana_referencia_gob"]["val"])  # publicada en cifras_oficiales (regla R98)
     med_so_ref = float(CIFRAS["q11_mediana_referencia_so"]["val"])
@@ -897,10 +924,10 @@ def fig_02_matriz_volumen_vs_salario() -> Path:
     ajustar_con_pie(fig, 0.91)
     leg_a, leg_b = ax.get_legend(), ax2.get_legend()
     colocar_etiquetas(fig, ax, list(zip(gob["pct_demanda_gob_total"], gob["mediana_usd"])),
-                      [f"{t}\n({dinero(m)}, N={int(n)})" for t, m, n in zip(gob["tecnologia"], gob["mediana_usd"], gob["n"])],
+                      [f"{t} (N={int(n)})\n{dinero(m)} USD" for t, m, n in zip(gob["tecnologia"], gob["mediana_usd"], gob["n"])],
                       list(gob["n"] * 4.5), obstaculos=ref_a + [leg_a])
     colocar_etiquetas(fig, ax2, list(zip(so["pct_adopcion_latam"], so["mediana_usd"])),
-                      [f"{t}\n({dinero(m)}, N={int(n)})" for t, m, n in zip(so["tecnologia"], so["mediana_usd"], so["n"])],
+                      [f"{t} (N={int(n)})\n{dinero(m)} USD" for t, m, n in zip(so["tecnologia"], so["mediana_usd"], so["n"])],
                       list(so["n"] * 0.45), obstaculos=ref_b + [leg_b])
     out = VIZ_DIR / "02_matriz_volumen_vs_salario_q11.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
@@ -1003,7 +1030,7 @@ def fig_04_bandas_experiencia() -> Path:
             ax.barh(idx, r["p75_usd"] - r["p25_usd"], left=r["p25_usd"], height=0.45, color=c_bar, alpha=0.35, edgecolor=c_bar, linewidth=1.3, zorder=3)
             ax.scatter([r["mediana_usd"]], [idx], color=c_dot, s=90, zorder=5)
             tag = f"N={int(r['n'])}"
-            ax.text(r["p75_usd"] + 85, idx, f"Med: {dinero(r['mediana_usd'])}\n({tag})", va="center", fontsize=8.3, color=NAVY, fontweight="bold")
+            ax.text(r["p75_usd"] + 85, idx, f"Med: {dinero(r['mediana_usd'])} USD\n({tag})", va="center", fontsize=8.3, color=NAVY, fontweight="bold")
     ax.set_yticks([0, 1])
     ax.set_yticklabels(["Junior + Trainee +\nSemi-Senior", "Senior + Lead"], fontsize=9.0, fontweight="bold", color=GRAY_DARK)
     ax.set_xlim(0, ax.dataLim.x1 * 1.25)  # el eje sale de los datos (barras y etiquetas)
@@ -1025,7 +1052,7 @@ def fig_04_bandas_experiencia() -> Path:
         t_med = ax2.text(
             r["p75_usd"] + DESPEJE_USD,
             idx,
-            f"Med: {dinero(r['mediana_usd'])}\n(N={r['n']})",
+            f"Med: {dinero(r['mediana_usd'])} USD\n(N={r['n']})",
             va="center",
             fontsize=8.2,
             color=NAVY,
@@ -1035,16 +1062,16 @@ def fig_04_bandas_experiencia() -> Path:
         )
         def _sobre_la_banda(t, tam, med=r["mediana_usd"], fila=idx, n=r["n"]):
             # en una línea, centrada sobre su mediana y en el espacio libre encima de su banda
-            t.set_text(f"Med: {dinero(med)} (N={n})")
-            t.set_position((med, fila + 0.27))
-            t.set_ha("center")
+            t.set_text(f"Med: {dinero(med)} USD (N={n})")
+            t.set_position((ax2.get_xlim()[1] * 0.012, fila + 0.27))  # desde el borde del panel: centrado cruzaba el eje
+            t.set_ha("left")
             t.set_va("bottom")
             t.set_bbox(None)
             t.set_fontsize(tam)
         por_despejar.append((t_med, r["p75_usd"], [lambda t: None] + [lambda t, k=k, f=_sobre_la_banda: f(t, k) for k in (8.2, 7.6)]))
 
     # el rótulo de la mediana de Chile va en el espacio libre entre las dos primeras filas, sin tocar ninguna barra
-    ax2.text(cl_med + DESPEJE_USD, 0.5, va="center", s=f"Mediana Chile SO\n{dinero(cl_med)} (N={CIFRAS['so_chile_salarios_validos']['str']})", color=ORANGE_TEXTO, fontsize=8.3, fontweight="bold", zorder=6, bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92))
+    ax2.text(cl_med + DESPEJE_USD, 0.5, va="center", s=f"Mediana Chile SO\n{dinero(cl_med)} USD (N={CIFRAS['so_chile_salarios_validos']['str']})", color=ORANGE_TEXTO, fontsize=8.3, fontweight="bold", zorder=6, bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.92))
     ax2.set_yticks(range(4))
     ax2.set_yticklabels(so_order, fontsize=9.2, fontweight="bold", color=GRAY_DARK)
     ax2.set_xlim(0, ax2.dataLim.x1 * 1.22)
@@ -1106,7 +1133,7 @@ def fig_05_modalidades_y_causalidad() -> Path:
     ax.axvline(ine_usd, color="#991B1B", linestyle="--", linewidth=1.6, zorder=4)
     ax.text(ine_usd + 60, 6.72, f"INE ESI 2025 ref.: {dinero(ine_usd)} USD ({CIFRAS['ine_esi_mediana_clp']['str']})", color="#991B1B", fontsize=7.8, fontweight="bold")
     for idx, (_, v, _) in enumerate(items):
-        ax.text(v + 70, idx, dinero(v), va="center", fontsize=8.0, fontweight="bold", color=GRAY_DARK)
+        ax.text(v + 70, idx, f"{dinero(v)} USD", va="center", fontsize=8.0, fontweight="bold", color=GRAY_DARK)
     ax.axhline(2.5, color=GRAY_LIGHT, linewidth=1.2, linestyle="-")
     ax.set_yticks(y)
     ax.set_yticklabels([x[0] for x in items], fontsize=8.4, fontweight="bold", color=GRAY_DARK)
@@ -1224,11 +1251,11 @@ def fig_06_latam_y_tamano_empresa() -> Path:
                     ecolor=AMBER if cols_p[i] == NAVY else NAVY, elinewidth=1.4, capsize=3.5, capthick=1.4, zorder=4)
     for i, r in paises.iterrows():
         # a continuación de su tapa, separado en puntos tipográficos (no en dólares): el aire no depende de la escala
-        ax.annotate(f"{dinero(r['mediana_usd'])} (N={r['n']})", xy=(r["mediana_usd"] + xerr[1][i], i),
+        ax.annotate(f"{dinero(r['mediana_usd'])} USD (N={r['n']})", xy=(r["mediana_usd"] + xerr[1][i], i),
                     xytext=(DESPEJE_TAPA_PT, 0), textcoords="offset points", gid="rotulo_ic", va="center", fontsize=8.0, fontweight="bold", color=ORANGE_TEXTO if r["pais"] == "Chile" else GRAY_DARK)
     ax.set_yticks(range(len(paises)))
     ax.set_yticklabels(paises["pais"], fontsize=9.2, fontweight="bold", color=GRAY_DARK)
-    ax.set_xlim(0, ax.dataLim.x1 * 1.25)
+    ax.set_xlim(0, ax.dataLim.x1 * 1.4)
     ax.xaxis.set_major_formatter(FuncFormatter(axis_fmt_usd))
     ax.set_title(f"A. Los {len(paises)} países LatAm con N ≥ 30 [IC 95% de la mediana (bootstrap)]", fontsize=9.8, fontweight="bold", color=NAVY, loc="left")
     ax.set_xlabel("Mediana Salarial Mensual USD (SO 2024)", fontsize=8.8)
@@ -1243,7 +1270,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
         ax2.text(
             i,
             r["mediana_usd"] + 75,
-            f"{dinero(r['mediana_usd'])}\n(N={r['n']})",
+            f"{dinero(r['mediana_usd'])}\nUSD\n(N={r['n']})",
             ha="center",
             va="bottom",
             fontsize=7.2,
@@ -1259,7 +1286,7 @@ def fig_06_latam_y_tamano_empresa() -> Path:
                 "Grande (1.000+)": ["1k–4,9k", "5k–9,9k", "10k+"]}
     nombre_grupo = {"Freelancer o pequeña (1-99)": "Freelancer y 1–99", "Mediana (100-999)": "Medianas (100–999)", "Grande (1.000+)": "Grandes (1.000+)"}
     cortos = [short_org[s] for s in org["segmento"]]
-    techo = float(org["mediana_usd"].max()) * 1.2
+    techo = float(org["mediana_usd"].max()) * 1.3
     for g, ms in miembros.items():
         idx = [cortos.index(m) for m in ms if m in cortos]
         if not idx or g not in grupos_tam.index:
@@ -1307,7 +1334,7 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
     tot_y = pd.read_csv(RES_DIR / "resumen_p4_dss_eeuu_temporal.csv").set_index("work_year")
     n_small_2024 = int(((dss_us["work_year"] == 2024) & (dss_us["tamano_es"] == "Pequeña (Small)")).sum())
 
-    fig, ax = plt.subplots(figsize=(10.8, 5.5), dpi=300)
+    fig, ax = plt.subplots(figsize=(12.8, 6.4), dpi=300)
     years = [2020, 2021, 2022, 2023, 2024]
 
     n_tam = dss_us.groupby(["work_year", "tamano_es"]).size()
@@ -1376,7 +1403,7 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
                       # un punto exploratorio dice su N real, como el eje («N=28, explor.»), no solo «N<30» (Antigravity 1.21.4, m4)
                       [etiqueta_punto_dss(float(tot_y.loc[yr, "mediana_usd"]), int(tot_y.loc[yr, "n"])) for yr in years],
                       [60] * len(years), obstaculos=[ax.get_legend()], lineas=series,
-                      estilo=dict(fontsize=8.5, fontweight="bold", color=NAVY))
+                      estilo=dict(fontsize=8.0, fontweight="bold", color=NAVY))
     out = VIZ_DIR / "07_evolucion_dss_2020_2024_p4.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
     verificar_sin_solapes(fig, out.name)
@@ -1388,11 +1415,23 @@ def fig_07_evolucion_dss_2020_2024() -> Path:
 
 def etiqueta_punto_dss(mediana: float, n: int) -> str:
     """Rótulo de un punto de la serie DSS: un año con N < 30 dice su N real y que es exploratorio, igual que el eje."""
-    return f"{dinero(mediana)}\n(N={fmt_es_num(n, 0)}, explor.)" if n < 30 else dinero(mediana)
+    return f"{dinero(mediana)} USD\n(N={fmt_es_num(n, 0)}, explor.)" if n < 30 else f"{dinero(mediana)} USD"
 
 # =============================================================================
 # GENERAR IMAGEN OG:IMAGE (1200x630)
 # =============================================================================
+def cajas_de_textos(fig, ax) -> list:
+    """Cajas de cada texto en píxeles (origen arriba a la izquierda), con su color y tamaño: el validador (R117) mide en
+    la imagen guardada el fondo real de cada caja y el contraste del texto."""
+    fig.canvas.draw()
+    rend, alto = fig.canvas.get_renderer(), fig.bbox.height
+    return [{"texto": t.get_text(),
+             "caja": [float(redondear(v, 1)) for v in (b.x0, alto - b.y1, b.x1, alto - b.y0)],
+             "color": mcolors.to_hex(t.get_color()), "tamano_pt": float(t.get_fontsize()),
+             "negrita": str(t.get_fontweight()) in ("bold", "700", "heavy", "black")}
+            for t in ax.texts for b in [t.get_window_extent(rend)]]
+
+
 def generar_og_image() -> Path:
     """Genera og_image_1200x630.png para Open Graph social preview."""
     fig = plt.figure(figsize=(12.0, 6.3), dpi=100, facecolor=NAVY)
@@ -1429,17 +1468,38 @@ def generar_og_image() -> Path:
 
     out = BASE_DIR / "og_image_1200x630.png"
     FUENTES_PNG[out.name] = fuentes_en_texto(fig)
-    # cajas de cada texto en píxeles (origen arriba a la izquierda), con su color y tamaño: el validador (R117) mide en
-    # la imagen guardada el fondo real de cada caja y el contraste del texto
-    fig.canvas.draw()
-    _r = fig.canvas.get_renderer()
-    _alto = fig.bbox.height
-    CAJAS_OG.clear()
-    for _t in ax.texts:
-        _b = _t.get_window_extent(_r)
-        CAJAS_OG.append({"texto": _t.get_text(), "caja": [float(redondear(v, 1)) for v in (_b.x0, _alto - _b.y1, _b.x1, _alto - _b.y0)],
-                         "color": mcolors.to_hex(_t.get_color()), "tamano_pt": float(_t.get_fontsize()),
-                         "negrita": str(_t.get_fontweight()) in ("bold", "700", "heavy", "black")})
+    CAJAS_IMAGEN[out.name] = cajas_de_textos(fig, ax)
+    verificar_sin_solapes(fig, out.name)
+    fig.savefig(out, dpi=100)
+    plt.close(fig)
+    return out
+
+
+def generar_portada_kaggle() -> Path:
+    """Genera la portada del dataset de Kaggle (1600x800). Nombra las 4 fuentes con su cita (decisión D4): la portada
+    hecha a mano omitía Data Science Salaries y no estaba en el repositorio."""
+    fig = plt.figure(figsize=(16.0, 8.0), dpi=100, facecolor=NAVY)
+    ax = fig.add_axes([0, 0, 1, 1], facecolor=NAVY)
+    ax.set_xlim(0, fig.bbox.width)  # el lienzo mide lo que la imagen, en píxeles
+    ax.set_ylim(0, fig.bbox.height)
+    ax.axis("off")
+    ax.add_patch(FancyBboxPatch((720, 690), 160, 8, boxstyle="square,pad=0", facecolor=AMBER, edgecolor="none"))
+    fuentes = {"so", "gob", "ine", "dss"}
+    nombres = "Stack Overflow  •  Get on Board  •  INE  •  Data Science Salaries"
+    for y, texto, tam, color, negrita in (
+        (620, "ESTUDIO DE CASO  •  ANÁLISIS DE DATOS", 24, AMBER, "bold"),
+        (500, "Mercado Laboral y Salarios Tech", 54, "white", "bold"),
+        (395, "Chile y Latinoamérica 2024–2026", 42, "#93C5FD", "bold"),
+        (285, nombres, 27, "#E2E8F0", "bold"),
+    ):
+        ax.text(800, y, texto, ha="center", va="center", fontsize=tam, color=color, fontweight=negrita)
+    ax.text(800, 60, exigir_urls_seguras(renglon_texto(fuentes).replace(" • ", "\n"), "portada_kaggle"), ha="center",
+            va="bottom", fontsize=13, color="#CBD5E1", linespacing=1.45)
+    out = BASE_DIR / "portada_kaggle_1600x800.png"
+    FUENTES_PNG[out.name] = fuentes_en_texto(fig)
+    if FUENTES_PNG[out.name] != fuentes:
+        raise RuntimeError(f"{out.name}: debe nombrar las 4 fuentes y nombra {sorted(FUENTES_PNG[out.name])}")
+    CAJAS_IMAGEN[out.name] = cajas_de_textos(fig, ax)
     verificar_sin_solapes(fig, out.name)
     fig.savefig(out, dpi=100)
     plt.close(fig)
@@ -1514,6 +1574,7 @@ def exportar_excel_tableau() -> Path:
                 "6. Licencias: Stack Overflow y Data Science Salaries se comparten con ODbL 1.0 (la base) / DbCL 1.0 (los contenidos); de Get on Board solo se publican estadísticas agregadas, por los términos de su API pública. Detalle de cada fuente: descargas/LEEME_Licencias.txt del repositorio.",
                 f"7. El tablero publicado en Tableau Public usa como fuentes de datos las hojas {_lista_es(HOJAS_TABLERO)}; las demás hojas son tablas complementarias para quien descargue este archivo (por ejemplo, P4_Tamano_DSS trae la serie anual 2020-2024 del dataset Data Science Salaries 2024 (Kaggle), solo residentes en EE.UU.).",
                 "8. Data Science Salaries (hojas P2_Experiencia y P4_Tamano_DSS): los salarios de 2020 a 2024 van en dólares nominales de cada año, sin ajustar por inflación, y 2024 es un año parcial. Las bandas por experiencia que juntan esos años sirven para comparar niveles entre sí, no como sueldo actual.",
+                f"9. Versión del estudio: {CIFRAS['meta_version']['str']} ({CIFRAS['meta_fecha_estudio']['str']}).",
             ]
         }
     )
@@ -1606,6 +1667,7 @@ def exportar_excel_tableau() -> Path:
     with pd.ExcelWriter(xlsx_path, engine="openpyxl") as writer:
         for name, dframe in sheets.items():
             dframe.to_excel(writer, sheet_name=name[:31], index=False)
+            _dar_formato_de_lectura(writer.sheets[name[:31]])
         # Ronda 25 (revisión del plan, corrección 18): autor y título del libro (openpyxl dejaba «openpyxl» como autor)
         writer.book.properties.creator = "Manuel Yáñez Orellana"
         writer.book.properties.lastModifiedBy = "Manuel Yáñez Orellana"
@@ -1614,6 +1676,24 @@ def exportar_excel_tableau() -> Path:
     _fijar_fecha_xlsx(xlsx_path)
     shutil.copyfile(xlsx_path, DESC_DIR / "Datos_Consolidados_Tableau_Public.xlsx")
     return xlsx_path
+
+
+ANCHO_MAXIMO_COLUMNA = 60  # caracteres; los textos más largos se reparten en varias líneas
+ANCHO_LEEME = 120
+
+
+def _dar_formato_de_lectura(hoja) -> None:
+    """Cada columna se abre con el ancho de su texto más largo y el encabezado queda fijo; no cambia ningún dato."""
+    maximo = ANCHO_LEEME if hoja.max_column == 1 else ANCHO_MAXIMO_COLUMNA
+    for columna in hoja.iter_cols():
+        textos = [numero(c.value, 2) if isinstance(c.value, float) else str(c.value)
+                  for c in columna if c.value is not None]
+        largo = max(map(len, textos), default=0) + 2
+        hoja.column_dimensions[columna[0].column_letter].width = min(largo, maximo)
+        if largo > maximo:
+            for c in columna:
+                c.alignment = Alignment(wrap_text=True, vertical="top", horizontal=c.alignment.horizontal)
+    hoja.freeze_panes = "A2"
 
 
 # =============================================================================
@@ -1678,7 +1758,7 @@ def render_deck_ejecutivo_pdf(viz_paths: list[Path]) -> Path:
         ax.text(7.5, 67, "ESTUDIO DE CASO  •  CERTIFICADO PROFESIONAL DE ANÁLISIS DE DATOS DE GOOGLE", fontsize=12.0, fontweight="bold", color=AMBER)
         ax.text(7.5, 52, "Mercado Laboral y Salarios en Tecnología:\nChile y Latinoamérica (2024–2026)", fontsize=27, fontweight="bold", color="white", linespacing=1.25)
         ax.text(7.5, 39, "Demanda y Adopción de Tecnologías, Bandas Salariales por Experiencia, Modalidad y Tamaño de Empresa", fontsize=14, color="#E2E8F0")
-        ax.text(7.5, 25, f"Presentado por: Manuel Yáñez Orellana   |   Caso de estudio simulado (ejercicio académico)\nFecha: {CIFRAS['meta_fecha_estudio']['str']}   |   Exposición Ejecutiva: 30 minutos", fontsize=11.5, color="#CBD5E1", linespacing=1.5)
+        ax.text(7.5, 25, f"Presentado por: Manuel Yáñez Orellana   |   Caso de estudio simulado (ejercicio académico)\nFecha: {CIFRAS['meta_fecha_estudio']['str']}   |   Versión {CIFRAS['meta_version']['str']}   |   Exposición Ejecutiva: 30 minutos", fontsize=11.5, color="#CBD5E1", linespacing=1.5)
         ax.text(7.5, 10, f"Tablero interactivo: {URL_TABLEAU}\nSitio del estudio: {URL_SITIO}", fontsize=10, color="#CBD5E1", linespacing=1.5)
         guardar_diapo(pdf, f, ax)
 
@@ -1969,6 +2049,11 @@ def generar_manifiesto_graficos() -> Path:
                 "series": [
                     {"nombre": "Métricas Portada", "fuente": "Get on Board 2026", "puntos": og_pts},
                 ]
+            },
+            {
+                "archivo": "portada_kaggle_1600x800.png",  # portada del dataset de Kaggle: solo títulos y fuentes, sin datos
+                "usa_get_on_board": True,
+                "series": []
             }
         ]
     }
@@ -1978,14 +2063,15 @@ def generar_manifiesto_graficos() -> Path:
         g["fuentes"] = claves
         g["usa_get_on_board"] = "gob" in claves
         g["textos"] = TEXTOS_FIG.get(Path(g["archivo"]).name, [])
+        g["marcas_eje"] = MARCAS_EJE.get(Path(g["archivo"]).name, [])
         # R130: qué obstáculos midió verificar_sin_solapes en el PNG y con qué resultado (barras, bigotes, líneas de
         # referencia, marcadores y etiquetas de serie); sin esa comprobación el pipeline no escribe el manifiesto
         if Path(g["archivo"]).name not in GEOMETRIA_FIG:
             raise RuntimeError(f"{g['archivo']}: no pasó por verificar_sin_solapes")
         g["comprobacion_geometrica"] = GEOMETRIA_FIG[Path(g["archivo"]).name]
         g["texto_fuente"] = renglon_texto(claves)  # R108: el mismo productor que docx, diapositivas y Kaggle
-        if g["archivo"] == "og_image_1200x630.png":
-            g["cajas_texto"] = list(CAJAS_OG)  # R117: contraste de cada texto medido en la imagen
+        if g["archivo"] in CAJAS_IMAGEN:
+            g["cajas_texto"] = CAJAS_IMAGEN[g["archivo"]]  # R117: contraste de cada texto medido en la imagen
         for _t in g["textos"]:
             exigir_urls_seguras(_t, g["archivo"])
     man_path = VIZ_DIR / "manifiesto_graficos.json"
@@ -2005,6 +2091,7 @@ def main() -> None:
         fig_07_evolucion_dss_2020_2024(),
     ]
     og_img = generar_og_image()
+    portada = generar_portada_kaggle()
     xlsx_path = exportar_excel_tableau()
     pdf_path = render_deck_ejecutivo_pdf(viz_paths)
     man_path = generar_manifiesto_graficos()
@@ -2012,6 +2099,7 @@ def main() -> None:
     summary = {
         "visualizaciones_png": [{"file": p.name, "bytes": p.stat().st_size} for p in viz_paths],
         "og_image": {"file": og_img.name, "bytes": og_img.stat().st_size},
+        "portada_kaggle": {"file": portada.name, "bytes": portada.stat().st_size},
         "excel_tableau": {"file": xlsx_path.name, "bytes": xlsx_path.stat().st_size},
         "presentacion_pdf": {"file": pdf_path.name, "bytes": pdf_path.stat().st_size},
         "manifiesto_graficos": {"file": man_path.name, "bytes": man_path.stat().st_size},
